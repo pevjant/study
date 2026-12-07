@@ -1,0 +1,59 @@
+{
+  "model": {
+    "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "object": "model",
+    "created": 0,
+    "owned_by": "splash",
+    "max_model_len": 524288,
+    "context_length": 524288,
+    "vision": false,
+    "input_modalities": [
+      "text"
+    ],
+    "limits": {
+      "request_bytes": 134217728,
+      "images": 64,
+      "image_bytes": 33554432,
+      "image_aspect": 200,
+      "pdf_bytes": 67108864,
+      "pdf_pages": 64
+    },
+    "reasoning": {
+      "thinks": true,
+      "efforts": [
+        "low",
+        "medium",
+        "xhigh"
+      ],
+      "default": "xhigh"
+    }
+  },
+  "requested_output": 32768,
+  "window": {
+    "window": 524288,
+    "resident": 524288,
+    "spilled": 0,
+    "disk": 0,
+    "bound": "model"
+  },
+  "physical": 68719476736,
+  "kv_page_bytes": 1064960,
+  "kv_page_tokens": 32,
+  "seconds": 24.248268542,
+  "usage": {
+    "prompt_tokens": 417,
+    "completion_tokens": 2821,
+    "total_tokens": 3238,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "prefix_tokens": 0,
+      "state_source": null,
+      "lost_state": false
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2610
+    }
+  },
+  "finish": "stop",
+  "answer": "from datetime import datetime, timedelta, timezone\n\n\ndef minutes(rows, person, monday):\n    if not rows:\n        return 0\n\n    KST = timezone(timedelta(hours=9))\n    monday_dt = datetime(monday.year, monday.month, monday.day, tzinfo=KST)\n    end_dt = monday_dt + timedelta(days=7)\n\n    best = {}\n    for r in rows:\n        rid = r['id']\n        if rid not in best or r['revision'] > best[rid]['revision']:\n            best[rid] = r\n\n    total_seconds = 0\n    for r in best.values():\n        if r['deleted']:\n            continue\n        if r['who'] != person:\n            continue\n        started = datetime.fromisoformat(r['started']).astimezone(KST)\n        if monday_dt <= started < end_dt:\n            total_seconds += r['seconds']\n\n    return total_seconds // 60"
+}

@@ -1,0 +1,131 @@
+{
+  "seconds": 53.549612458999945,
+  "primary_wire_seconds": 48.818622875000074,
+  "traffic": [
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 5976.738715333,
+      "end": 5984.118477625,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 5976.738989583,
+      "end": 5992.772272458,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 5976.739215416,
+      "end": 6005.627052625,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 5976.737943833,
+      "end": 6007.629230708,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 5984.137863708,
+      "end": 6014.148855666,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 5992.785326041,
+      "end": 6015.538100083,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 5976.739750208,
+      "end": 6025.558373083,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6014.145135666,
+      "end": 6029.619618083,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6006.444686291,
+      "end": 6029.619672583,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "in": 7206,
+      "out": 678,
+      "reason": 657,
+      "stop": "stop"
+    }
+  ],
+  "rc": 0,
+  "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+  "case": "weekly",
+  "rep": 0,
+  "arm": "omp",
+  "points": 1,
+  "total": 1,
+  "answer": "{\"ids\":[\"K1\",\"M1\"],\"minutes\":80,\"deploy\":null}",
+  "prompt_sha256": "4e6b2c924f5421256e0542f8c234a7522aea21e497e4cd3dc1566ab43c01be74"
+}

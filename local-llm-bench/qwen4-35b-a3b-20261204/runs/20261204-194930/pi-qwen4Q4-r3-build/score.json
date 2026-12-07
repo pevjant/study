@@ -1,0 +1,169 @@
+{
+  "rc": 0,
+  "seconds": 12.89,
+  "harness": "pi",
+  "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 7,
+    "message_start": 15,
+    "message_end": 15,
+    "message_update": 1177,
+    "tool_execution_start": 6,
+    "tool_execution_update": 9,
+    "tool_execution_end": 6,
+    "turn_end": 7,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Qwen4-35B-A3B-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "read",
+    "write",
+    "bash",
+    "edit",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "ls -la; find . -name \"public_check.py\" -o -name \"dispatch*\" | head",
+    "python3 public_check.py\npython3 - <<'EOF'\nfrom dispatch import schedule\n# empty list\nassert schedule([], 3) == {}\n# slots < 1\ntry: schedule([], 0); assert False\nexcept ValueError: pass\n# missing dep\ntry: schedule([('a',1,['x'])],1); assert False\nexcept ValueError: pass\n# cycle\ntry: schedule([('a',1,['b']),('b',1,['a'])],1); assert False\nexcept ValueError: pass\n# cycle with independent valid part\ntry: schedule([('a',1,['b']),('b',1,['a']),('c',1,[]),('d',2,['c'])],2); assert False\nexcept ValueError: pass\n# input not mutated\njobs=[('b',1,[]),('a',2,[])]\nimport copy; snap=copy.deepcopy(jobs)\nr=schedule(jobs,1)\nassert jobs==snap\nassert r=={'a':(0,2),'b':(0,1)}\nprint('all extra checks passed')\nEOF",
+    "python3 public_check.py\npython3 - <<'EOF'\nfrom dispatch import schedule\nassert schedule([], 3) == {}\nfor bad in [lambda: schedule([],0), lambda: schedule([('a',1,['x'])],1),\n            lambda: schedule([('a',1,['b']),('b',1,['a'])],1),\n            lambda: schedule([('a',1,['b']),('b',1,['a']),('c',1,[]),('d',2,['c'])],2)]:\n    try: bad(); assert False\n    except ValueError: pass\njobs=[('b',1,[]),('a',2,[])]\nimport copy; snap=copy.deepcopy(jobs)\nassert schedule(jobs,1)=={'a':(0,2),'b':(0,1)} and jobs==snap\nprint('all extra checks passed')\nEOF"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": false,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          2,
+          3
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": false,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "b": [
+          2,
+          4
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": false,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          4,
+          6
+        ],
+        "d": [
+          6,
+          7
+        ],
+        "z": [
+          7,
+          8
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: missing dependency: 'x'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be at least 1"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 7
+}

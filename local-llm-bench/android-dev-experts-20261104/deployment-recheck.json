@@ -1,0 +1,64 @@
+{
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "images": true,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "request": {
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply exactly: ANDROID_PLACEMENT_ACTIVE"
+      }
+    ],
+    "max_tokens": 64,
+    "temperature": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-fcc275dbdbdc421ca55d1028",
+    "object": "chat.completion",
+    "created": 1793742056,
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "ANDROID_PLACEMENT_ACTIVE"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 20,
+      "completion_tokens": 5,
+      "total_tokens": 25,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 20,
+      "prompt_ms": 586.9,
+      "prompt_per_token_ms": 29.345,
+      "prompt_per_second": 34.1,
+      "predicted_n": 5,
+      "predicted_ms": 164.1,
+      "predicted_per_token_ms": 32.82,
+      "predicted_per_second": 30.5,
+      "draft_n": 5,
+      "draft_n_accepted": 5
+    }
+  },
+  "verification": "Live Windows configuration and strata.exe command line use expert-profile-android-dev-20261104.bin; remote SHA256 matches stored profile. No configuration write or restart needed."
+}

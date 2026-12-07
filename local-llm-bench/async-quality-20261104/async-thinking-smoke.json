@@ -1,0 +1,102 @@
+[
+  {
+    "started": 1793747301.3698757,
+    "wall": 4.346901900004013,
+    "tokens": 56,
+    "e2e": 12.882738393509248,
+    "decode": 23.5,
+    "prompt_ms": 1939.6,
+    "prompt_tokens": 68,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"answer\": 391}",
+    "response": {
+      "id": "chatcmpl-d04da4257322416c9f6cf543",
+      "object": "chat.completion",
+      "created": 1793747301,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"answer\": 391}",
+            "reasoning_content": "We need answer user's request: Compute 17*23. Return only JSON {\"answer\": integer}. Need final only JSON. 17*23=391. Ensure no extra text.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 68,
+        "completion_tokens": 56,
+        "total_tokens": 124,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 68,
+        "prompt_ms": 1939.6,
+        "prompt_per_token_ms": 28.524,
+        "prompt_per_second": 35.1,
+        "predicted_n": 56,
+        "predicted_ms": 2387.5,
+        "predicted_per_token_ms": 42.634,
+        "predicted_per_second": 23.5,
+        "draft_n": 60,
+        "draft_n_accepted": 45
+      }
+    }
+  },
+  {
+    "started": 1793747305.7176356,
+    "wall": 5.366874600003939,
+    "tokens": 171,
+    "e2e": 31.862119528537985,
+    "decode": 43.1,
+    "prompt_ms": 1385.4,
+    "prompt_tokens": 89,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"answer\": 2}",
+    "response": {
+      "id": "chatcmpl-f4bcfbbf412b4bd4aa68a468",
+      "object": "chat.completion",
+      "created": 1793747305,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"answer\": 2}",
+            "reasoning_content": "We need answer user's request. Need think. User: \"In one coroutine collect the same cold Flow twice sequentially to completion. Its builder increments an initially zero counter once per collection. Return only JSON {\"answer\": integer} for the final counter.\"\n\nWe need infer likely Kotlin Flow behavior. Cold Flow builder increments counter once per collection. If collect same cold Flow twice sequentially in one coroutine to completion, each collection triggers builder once? Need final counter = 2. But need consider if same cold Flow instance? \"same cold Flow twice sequentially to completion. Its builder increments an initially zero counter once per collection.\" Cold flow builder lambda executed per collection. So counter increments once per collection, two collections => 2. Return only JSON. Need ensure no extra text. final {\"answer\": 2}.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 89,
+        "completion_tokens": 171,
+        "total_tokens": 260,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 89,
+        "prompt_ms": 1385.4,
+        "prompt_per_token_ms": 15.566,
+        "prompt_per_second": 64.2,
+        "predicted_n": 171,
+        "predicted_ms": 3967.2,
+        "predicted_per_token_ms": 23.2,
+        "predicted_per_second": 43.1,
+        "draft_n": 118,
+        "draft_n_accepted": 98
+      }
+    }
+  }
+]

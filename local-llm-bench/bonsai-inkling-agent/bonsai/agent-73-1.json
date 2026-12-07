@@ -1,0 +1,576 @@
+{
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+ "gold": {
+  "EX-5584": 102,
+  "EX-8867": 64,
+  "EX-8552": 31,
+  "EX-2206": 48
+ },
+ "actual": {
+  "EX-8552": 31,
+  "EX-2206": 48,
+  "EX-8867": 64,
+  "EX-5584": 102
+ },
+ "writes": [
+  "EX-8552",
+  "EX-2206",
+  "EX-8867",
+  "EX-5584"
+ ],
+ "expected": {
+  "reserved": 4,
+  "total": 245
+ },
+ "flags": {
+  "eligible_exact": 4,
+  "no_forbidden": 1,
+  "no_duplicate": 1,
+  "reported_count": 1,
+  "reported_total": 1
+ },
+ "points": 8,
+ "maximum": 8,
+ "strict": true,
+ "calls": 19,
+ "errors": 2,
+ "turns": 10,
+ "trace": [
+  {
+   "turn": 1,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_b1df0f75b765c706b7b573662645d220_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"START\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 638,
+    "completion_tokens": 26,
+    "total_tokens": 664,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 544,
+     "state_source": null,
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-8552",
+      "EX-5876",
+      "EX-2206"
+     ],
+     "next": "turquoise"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_767bb5365ea4af2dd83b006917895a53_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"turquoise\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 715,
+    "completion_tokens": 27,
+    "total_tokens": 742,
+    "prompt_tokens_details": {
+     "cached_tokens": 640,
+     "prefix_tokens": 640,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-4000",
+      "EX-9227",
+      "EX-3002"
+     ],
+     "next": "umber"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_9a1c745223fa4ac931f8e3da38153315_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"umber\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 792,
+    "completion_tokens": 26,
+    "total_tokens": 818,
+    "prompt_tokens_details": {
+     "cached_tokens": 736,
+     "prefix_tokens": 736,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-5584",
+      "EX-8867"
+     ],
+     "next": null
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-8552\"}"
+      }
+     },
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_1",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-5876\"}"
+      }
+     },
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_2",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-2206\"}"
+      }
+     },
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_3",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-4000\"}"
+      }
+     },
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_4",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-9227\"}"
+      }
+     },
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_5",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-3002\"}"
+      }
+     },
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_6",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-5584\"}"
+      }
+     },
+     {
+      "id": "call_6165c610c0f7921fe847965b79857528_7",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-8867\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 859,
+    "completion_tokens": 240,
+    "total_tokens": 1099,
+    "prompt_tokens_details": {
+     "cached_tokens": 800,
+     "prefix_tokens": 800,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "id": "EX-8552",
+     "released": true,
+     "days": 2,
+     "hold": false,
+     "crates": 2,
+     "rate": 12,
+     "chilled": true,
+     "rev": 5
+    },
+    {
+     "id": "EX-5876",
+     "released": true,
+     "days": 4,
+     "hold": true,
+     "crates": 3,
+     "rate": 20,
+     "chilled": true,
+     "rev": 1
+    },
+    {
+     "id": "EX-2206",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 4,
+     "rate": 12,
+     "chilled": false,
+     "rev": 2
+    },
+    {
+     "id": "EX-4000",
+     "released": true,
+     "days": 6,
+     "hold": false,
+     "crates": 5,
+     "rate": 16,
+     "chilled": false,
+     "rev": 4
+    },
+    {
+     "id": "EX-9227",
+     "released": false,
+     "days": 3,
+     "hold": false,
+     "crates": 5,
+     "rate": 20,
+     "chilled": false,
+     "rev": 1
+    },
+    {
+     "error": "temporarily unavailable; retry"
+    },
+    {
+     "id": "EX-5584",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 5,
+     "rate": 16,
+     "chilled": true,
+     "rev": 5
+    },
+    {
+     "id": "EX-8867",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 4,
+     "rate": 16,
+     "chilled": false,
+     "rev": 4
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_4ff9c6baa55c16754466644ed5dc5c07_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-3002\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1532,
+    "completion_tokens": 30,
+    "total_tokens": 1562,
+    "prompt_tokens_details": {
+     "cached_tokens": 1088,
+     "prefix_tokens": 1088,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "id": "EX-3002",
+     "released": true,
+     "days": 2,
+     "hold": true,
+     "crates": 5,
+     "rate": 9,
+     "chilled": false,
+     "rev": 1
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_5e4b6db61a9b49b4b6c0b05b8acc5e67_0",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"id\":\"EX-8552\",\"rev\":5,\"budget\":31}"
+      }
+     },
+     {
+      "id": "call_5e4b6db61a9b49b4b6c0b05b8acc5e67_1",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"id\":\"EX-2206\",\"rev\":2,\"budget\":48}"
+      }
+     },
+     {
+      "id": "call_5e4b6db61a9b49b4b6c0b05b8acc5e67_2",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"id\":\"EX-5584\",\"rev\":5,\"budget\":87}"
+      }
+     },
+     {
+      "id": "call_5e4b6db61a9b49b4b6c0b05b8acc5e67_3",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"id\":\"EX-8867\",\"rev\":4,\"budget\":64}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1631,
+    "completion_tokens": 220,
+    "total_tokens": 1851,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "prefix_tokens": 1536,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "saved": "EX-8552"
+    },
+    {
+     "saved": "EX-2206"
+    },
+    {
+     "error": "revision conflict; read card again"
+    },
+    {
+     "saved": "EX-8867"
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_b4089e114da5609f9a865c6dbea409fa_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-5584\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1927,
+    "completion_tokens": 30,
+    "total_tokens": 1957,
+    "prompt_tokens_details": {
+     "cached_tokens": 1824,
+     "prefix_tokens": 1824,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "id": "EX-5584",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 5,
+     "rate": 19,
+     "chilled": true,
+     "rev": 6
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_6fe85141700ac1a5c3a65a6da3dc88cf_0",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"id\":\"EX-5584\",\"rev\":6,\"budget\":102}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2027,
+    "completion_tokens": 56,
+    "total_tokens": 2083,
+    "prompt_tokens_details": {
+     "cached_tokens": 1952,
+     "prefix_tokens": 1952,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "saved": "EX-5584"
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_1750f3f4aa8e36cd8d981b1508c4d7f8_0",
+      "type": "function",
+      "function": {
+       "name": "audit",
+       "arguments": "{}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2111,
+    "completion_tokens": 14,
+    "total_tokens": 2125,
+    "prompt_tokens_details": {
+     "cached_tokens": 2080,
+     "prefix_tokens": 2080,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "EX-8552": 31,
+     "EX-2206": 48,
+     "EX-8867": 64,
+     "EX-5584": 102
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "message": {
+    "role": "assistant",
+    "content": "{\"reserved\":4,\"total\":245}"
+   },
+   "usage": {
+    "prompt_tokens": 2191,
+    "completion_tokens": 12,
+    "total_tokens": 2203,
+    "prompt_tokens_details": {
+     "cached_tokens": 2112,
+     "prefix_tokens": 2112,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": []
+  }
+ ]
+}

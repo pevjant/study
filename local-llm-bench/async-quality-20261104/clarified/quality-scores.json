@@ -1,0 +1,32 @@
+[
+  {
+    "arm": "baseline-before",
+    "merge": {
+      "tests": 34,
+      "passed": 34,
+      "failures": []
+    },
+    "flow_correct": true,
+    "flow_json_fenced": true
+  },
+  {
+    "arm": "async",
+    "merge": {
+      "tests": 34,
+      "passed": 34,
+      "failures": []
+    },
+    "flow_correct": true,
+    "flow_json_fenced": true
+  },
+  {
+    "arm": "baseline-after",
+    "merge": {
+      "tests": 34,
+      "passed": 34,
+      "failures": []
+    },
+    "flow_correct": true,
+    "flow_json_fenced": true
+  }
+]

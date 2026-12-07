@@ -1,0 +1,19 @@
+{
+  "outputs": 48,
+  "quality_passed": 56,
+  "quality_total": 56,
+  "requests_per_arm": 27,
+  "sampling_errors": 0,
+  "baseline_mean_e2e": 61.9750479652929,
+  "gain_async_percent": 16.420486934722135,
+  "exact_output_matches_vs_before": {
+    "pcie-auto": 0,
+    "adapt-async": 1,
+    "baseline-after": 12
+  },
+  "restored_model": "qwen3.8-flash-next-nvfp4-gptq",
+  "restored_context": 262144,
+  "restored_smoke": "ENGINE_REVIEW_RESTORED",
+  "promoted": false,
+  "review": "APPROVED, packet-only; no independent source/runtime check"
+}

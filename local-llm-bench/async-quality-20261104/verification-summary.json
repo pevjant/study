@@ -1,0 +1,33 @@
+{
+  "verdict": "No additional quality regression observed in this finite sample; not general equivalence",
+  "thinking": false,
+  "production_promoted": false,
+  "initial_per_arm": {
+    "code_checks_passed": 136,
+    "code_checks_total": 137,
+    "android_passed": 3,
+    "android_total": 6,
+    "long_lookup_passed": 2,
+    "long_lookup_total": 2,
+    "long_prompt_tokens": [
+      36934,
+      147526
+    ]
+  },
+  "clarified_per_arm": {
+    "merge_passed": 34,
+    "merge_total": 34,
+    "sequential_flow_answer_correct": true,
+    "strict_json_format_passed": false
+  },
+  "total_model_responses": 42,
+  "restoration": "ASYNC_QUALITY_RESTORED",
+  "production_sha256": "c0d608dd08c3082f188a172fdc79be12a46549224caa8b4adad7884af4f4ffe6",
+  "profile_sha256": "a552555099dcf9a769a766bb171d57d813b7baf693fa02f417bfe6ff229ba595",
+  "limits": [
+    "No actual Android app build/device test",
+    "No thinking-enabled test",
+    "No full 262K input test",
+    "No long-running stability or statistical equivalence proof"
+  ]
+}

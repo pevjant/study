@@ -1,0 +1,7 @@
+{
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+ "ok": true,
+ "expected": "NEED_ID",
+ "text": "NEED_ID",
+ "history": []
+}

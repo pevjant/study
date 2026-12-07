@@ -1,0 +1,49 @@
+{
+  "started": 1793744364.3069463,
+  "wall": 1.4445183999996516,
+  "tokens": 7,
+  "e2e": 4.845905735781343,
+  "decode": 13.6,
+  "prompt_ms": 924.7,
+  "prompt_tokens": 20,
+  "cached_tokens": 0,
+  "finish": "stop",
+  "text": "ENGINE_REVIEW_RESTORED",
+  "response": {
+    "id": "chatcmpl-a87de8b7701e4d1fa84b7bd7",
+    "object": "chat.completion",
+    "created": 1793744364,
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "ENGINE_REVIEW_RESTORED"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 20,
+      "completion_tokens": 7,
+      "total_tokens": 27,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 20,
+      "prompt_ms": 924.7,
+      "prompt_per_token_ms": 46.235,
+      "prompt_per_second": 21.6,
+      "predicted_n": 7,
+      "predicted_ms": 515.4,
+      "predicted_per_token_ms": 73.629,
+      "predicted_per_second": 13.6,
+      "draft_n": 8,
+      "draft_n_accepted": 8
+    }
+  }
+}

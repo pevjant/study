@@ -1,0 +1,443 @@
+[
+  {
+    "started": 1793717137.9508183,
+    "wall": 4.0724702999978035,
+    "tokens": 384,
+    "e2e": 94.29166371089487,
+    "decode": 102.2,
+    "prompt_ms": 293.8,
+    "prompt_tokens": 38,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: reads chunks of data from the current position.\n- Rotation handling: detects when the inode changes or file size shrinks,\n  indicating rotation, and resets state accordingly.\n- UTF-8 safety: buffers incomplete multi-byte sequences at chunk boundaries.\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            line = reader.readline()\n            if line is None:\n                break  # EOF reached, no more data currently available\n            process(line)\n        \n        # To continue reading after new data is appended:\n        reader.read_more()  # or just call readline again\n    \n    Rotation detection:\n        - If the file's inode changes, we assume rotation occurred.\n        - If the file size becomes smaller than our current position, \n          we also assume rotation (or truncation).\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._file = None  # type: Optional[object]\n        self._fd = None  # type: Optional[int]\n        self._pos = 0  # Current byte",
+    "response": {
+      "id": "chatcmpl-068d943897ee455aba14fae6",
+      "object": "chat.completion",
+      "created": 1793717137,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: reads chunks of data from the current position.\n- Rotation handling: detects when the inode changes or file size shrinks,\n  indicating rotation, and resets state accordingly.\n- UTF-8 safety: buffers incomplete multi-byte sequences at chunk boundaries.\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            line = reader.readline()\n            if line is None:\n                break  # EOF reached, no more data currently available\n            process(line)\n        \n        # To continue reading after new data is appended:\n        reader.read_more()  # or just call readline again\n    \n    Rotation detection:\n        - If the file's inode changes, we assume rotation occurred.\n        - If the file size becomes smaller than our current position, \n          we also assume rotation (or truncation).\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._file = None  # type: Optional[object]\n        self._fd = None  # type: Optional[int]\n        self._pos = 0  # Current byte"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 384,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 38,
+        "prompt_ms": 293.8,
+        "prompt_per_token_ms": 7.732,
+        "prompt_per_second": 129.3,
+        "predicted_n": 384,
+        "predicted_ms": 3756.9,
+        "predicted_per_token_ms": 9.784,
+        "predicted_per_second": 102.2,
+        "draft_n": 308,
+        "draft_n_accepted": 219
+      }
+    }
+  },
+  {
+    "started": 1793717142.0240161,
+    "wall": 2.895417700001417,
+    "tokens": 384,
+    "e2e": 132.6233517187562,
+    "decode": 148.5,
+    "prompt_ms": 293.6,
+    "prompt_tokens": 36,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.commonPrefix\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.isDeletable\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path",
+    "response": {
+      "id": "chatcmpl-5c4b5866e5a045339fc8b5f0",
+      "object": "chat.completion",
+      "created": 1793717142,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.commonPrefix\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.isDeletable\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 36,
+        "prompt_ms": 293.6,
+        "prompt_per_token_ms": 8.156,
+        "prompt_per_second": 122.6,
+        "predicted_n": 384,
+        "predicted_ms": 2585.1,
+        "predicted_per_token_ms": 6.732,
+        "predicted_per_second": 148.5,
+        "draft_n": 328,
+        "draft_n_accepted": 288
+      }
+    }
+  },
+  {
+    "started": 1793717144.9199288,
+    "wall": 3.384607700001652,
+    "tokens": 384,
+    "e2e": 113.45480304846336,
+    "decode": 123.9,
+    "prompt_ms": 261.2,
+    "prompt_tokens": 36,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Adds a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Validates that the dependency graph has no cycles.\n   * Uses DFS with coloring to detect cycles.\n   */\n  validateNoCycles(): void {\n    const WHITE = 0; // unvisited\n    const GRAY = 1;  // visiting (in current DFS stack)\n    const BLACK = 2; // fully processed\n\n    const color: Map<string, number> = new Map();\n    for (const id of this.jobDefinitions.keys()) {\n      color.set(id, WHITE);\n    }\n\n    const dfs = (nodeId",
+    "response": {
+      "id": "chatcmpl-c4b3cf10ddd746748eff7c6d",
+      "object": "chat.completion",
+      "created": 1793717144,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Adds a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Validates that the dependency graph has no cycles.\n   * Uses DFS with coloring to detect cycles.\n   */\n  validateNoCycles(): void {\n    const WHITE = 0; // unvisited\n    const GRAY = 1;  // visiting (in current DFS stack)\n    const BLACK = 2; // fully processed\n\n    const color: Map<string, number> = new Map();\n    for (const id of this.jobDefinitions.keys()) {\n      color.set(id, WHITE);\n    }\n\n    const dfs = (nodeId"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 36,
+        "prompt_ms": 261.2,
+        "prompt_per_token_ms": 7.256,
+        "prompt_per_second": 137.8,
+        "predicted_n": 384,
+        "predicted_ms": 3098.3,
+        "predicted_per_token_ms": 8.068,
+        "predicted_per_second": 123.9,
+        "draft_n": 340,
+        "draft_n_accepted": 274
+      }
+    }
+  },
+  {
+    "started": 1793717148.3056428,
+    "wall": 3.662625699998898,
+    "tokens": 384,
+    "e2e": 104.84281809088914,
+    "decode": 109.4,
+    "prompt_ms": 148.0,
+    "prompt_tokens": 38,
+    "cached_tokens": 31,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally, handling:\n1. UTF-8 encoding (including multi-byte characters split across reads)\n2. Log rotation detection and handling\n3. Partial line buffering\n4. Error recovery for malformed UTF-8 sequences\n\nThe reader maintains state between calls to `read_lines()` so it can be used\nin a streaming fashion, e.g., in a tail -f style loop.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom collections import deque\nfrom typing import Optional, List, Tuple\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalLogReader(\"/var/log/app.log\")\n        while True:\n            lines = reader.read_lines()\n            for line in lines:\n                process(line)\n            time.sleep(1)\n    \"\"\"\n\n    def __init__(self, filepath: str, max_line_length: int = 10_000_000):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n        Args:\n            filepath: Path to the log file.\n            max_line_length: Maximum allowed line length in bytes (to prevent memory issues).\n        \"\"\"\n        self.filepath = filepath\n        self.max_line_length = max_line_length\n        \n        # State tracking\n        self.inode: Optional[int] = None\n        self.offset: int = 0\n        self.partial_line: str = \"\"  # Buffer for incomplete lines (decoded UTF-8)\n        self.byte_buffer: bytes = b\"\"  # Raw byte buffer for handling split multi-byte chars\n        \n        # Try to get initial file",
+    "response": {
+      "id": "chatcmpl-238c2cbe5d37494a812a6a0f",
+      "object": "chat.completion",
+      "created": 1793717148,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally, handling:\n1. UTF-8 encoding (including multi-byte characters split across reads)\n2. Log rotation detection and handling\n3. Partial line buffering\n4. Error recovery for malformed UTF-8 sequences\n\nThe reader maintains state between calls to `read_lines()` so it can be used\nin a streaming fashion, e.g., in a tail -f style loop.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom collections import deque\nfrom typing import Optional, List, Tuple\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalLogReader(\"/var/log/app.log\")\n        while True:\n            lines = reader.read_lines()\n            for line in lines:\n                process(line)\n            time.sleep(1)\n    \"\"\"\n\n    def __init__(self, filepath: str, max_line_length: int = 10_000_000):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n        Args:\n            filepath: Path to the log file.\n            max_line_length: Maximum allowed line length in bytes (to prevent memory issues).\n        \"\"\"\n        self.filepath = filepath\n        self.max_line_length = max_line_length\n        \n        # State tracking\n        self.inode: Optional[int] = None\n        self.offset: int = 0\n        self.partial_line: str = \"\"  # Buffer for incomplete lines (decoded UTF-8)\n        self.byte_buffer: bytes = b\"\"  # Raw byte buffer for handling split multi-byte chars\n        \n        # Try to get initial file"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 384,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      },
+      "timings": {
+        "cache_n": 31,
+        "prompt_n": 7,
+        "prompt_ms": 148.0,
+        "prompt_per_token_ms": 21.143,
+        "prompt_per_second": 47.3,
+        "predicted_n": 384,
+        "predicted_ms": 3510.3,
+        "predicted_per_token_ms": 9.141,
+        "predicted_per_second": 109.4,
+        "draft_n": 314,
+        "draft_n_accepted": 243
+      }
+    }
+  },
+  {
+    "started": 1793717151.9688275,
+    "wall": 2.75033170000097,
+    "tokens": 384,
+    "e2e": 139.6195229833058,
+    "decode": 146.8,
+    "prompt_ms": 110.2,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.name\nimport kotlin.io.path.parent\nimport kotlin.io.path.resolve\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.withName\nimport kotlin.io.path.withoutExtension\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.stat\nimport kotlin.io.path.touch\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.unlink\nimport kotlin.io.path.chmod\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.rename\nimport kotlin.io.path.replace\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendText\nimport kotlin.io.path.prependText\nimport kotlin.io.path.readLines\nimport kotlin.io.path.writeLines\nimport kotlin.io.path.readAllText\nimport kotlin.io.path.writeAllText\nimport kotlin.io.path.readBytes\nimport kotlin.io.path.writeBytes\nimport kotlin.io.path.readByte\nimport kotlin.io.path.writeByte\nimport kotlin.io.path.readChar\nimport kotlin.io.path.writeChar\nimport kotlin.io.path.readShort\nimport kotlin.io.path.writeShort\nimport kotlin.io.path.readInt\nimport kotlin.io.path.writeInt\nimport kotlin.io.path.readLong\nimport kotlin.io.path.writeLong\nimport kotlin.io.path.readFloat\nimport kotlin.io.path.writeFloat\nimport kotlin.io.path.readDouble\nimport kotlin.io.path.writeDouble\nimport kotlin.io.path.readBoolean\nimport kotlin.io.path.writeBoolean\nimport kotlin",
+    "response": {
+      "id": "chatcmpl-9f3d5e0232c8498392ba5e31",
+      "object": "chat.completion",
+      "created": 1793717151,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.name\nimport kotlin.io.path.parent\nimport kotlin.io.path.resolve\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.withName\nimport kotlin.io.path.withoutExtension\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.stat\nimport kotlin.io.path.touch\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.unlink\nimport kotlin.io.path.chmod\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.rename\nimport kotlin.io.path.replace\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendText\nimport kotlin.io.path.prependText\nimport kotlin.io.path.readLines\nimport kotlin.io.path.writeLines\nimport kotlin.io.path.readAllText\nimport kotlin.io.path.writeAllText\nimport kotlin.io.path.readBytes\nimport kotlin.io.path.writeBytes\nimport kotlin.io.path.readByte\nimport kotlin.io.path.writeByte\nimport kotlin.io.path.readChar\nimport kotlin.io.path.writeChar\nimport kotlin.io.path.readShort\nimport kotlin.io.path.writeShort\nimport kotlin.io.path.readInt\nimport kotlin.io.path.writeInt\nimport kotlin.io.path.readLong\nimport kotlin.io.path.writeLong\nimport kotlin.io.path.readFloat\nimport kotlin.io.path.writeFloat\nimport kotlin.io.path.readDouble\nimport kotlin.io.path.writeDouble\nimport kotlin.io.path.readBoolean\nimport kotlin.io.path.writeBoolean\nimport kotlin"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 110.2,
+        "prompt_per_token_ms": 15.743,
+        "prompt_per_second": 63.5,
+        "predicted_n": 384,
+        "predicted_ms": 2616.4,
+        "predicted_per_token_ms": 6.814,
+        "predicted_per_second": 146.8,
+        "draft_n": 351,
+        "draft_n_accepted": 276
+      }
+    }
+  },
+  {
+    "started": 1793717154.71975,
+    "wall": 3.196181700001034,
+    "tokens": 384,
+    "e2e": 120.14335730658735,
+    "decode": 124.3,
+    "prompt_ms": 103.7,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add",
+    "response": {
+      "id": "chatcmpl-1ac310c6c4a14671a1be4209",
+      "object": "chat.completion",
+      "created": 1793717154,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 103.7,
+        "prompt_per_token_ms": 14.814,
+        "prompt_per_second": 67.5,
+        "predicted_n": 384,
+        "predicted_ms": 3088.4,
+        "predicted_per_token_ms": 8.043,
+        "predicted_per_second": 124.3,
+        "draft_n": 350,
+        "draft_n_accepted": 277
+      }
+    }
+  },
+  {
+    "started": 1793717157.916768,
+    "wall": 3.7679458999991766,
+    "tokens": 384,
+    "e2e": 101.91229125664567,
+    "decode": 105.0,
+    "prompt_ms": 108.4,
+    "prompt_tokens": 38,
+    "cached_tokens": 31,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: maintains state between calls to `read()`\n- Rotation detection: detects when the inode changes or file size shrinks\n- UTF-8 safety: buffers incomplete multi-byte sequences at end of chunk\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors\n\"\"\"\n\nimport os\nimport errno\nimport stat\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            chunk = reader.read()\n            if chunk is None:\n                break  # EOF reached, no more data\n            process(chunk)\n        \n        # Later, after rotation:\n        new_chunk = reader.read()  # automatically picks up rotated file\n    \n    The read() method returns a string (decoded UTF-8 text) or None if at EOF.\n    It maintains internal state so subsequent calls continue from where it left off.\n    \n    Rotation handling:\n    - If the file is replaced (different inode), the reader detects this and \n      starts reading from the beginning of the new file.\n    - If the file size shrinks without inode change (truncation), it resets position.\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._fd: Optional[int] = None\n",
+    "response": {
+      "id": "chatcmpl-2c29d100a0a04c8cb8777d3b",
+      "object": "chat.completion",
+      "created": 1793717157,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: maintains state between calls to `read()`\n- Rotation detection: detects when the inode changes or file size shrinks\n- UTF-8 safety: buffers incomplete multi-byte sequences at end of chunk\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors\n\"\"\"\n\nimport os\nimport errno\nimport stat\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            chunk = reader.read()\n            if chunk is None:\n                break  # EOF reached, no more data\n            process(chunk)\n        \n        # Later, after rotation:\n        new_chunk = reader.read()  # automatically picks up rotated file\n    \n    The read() method returns a string (decoded UTF-8 text) or None if at EOF.\n    It maintains internal state so subsequent calls continue from where it left off.\n    \n    Rotation handling:\n    - If the file is replaced (different inode), the reader detects this and \n      starts reading from the beginning of the new file.\n    - If the file size shrinks without inode change (truncation), it resets position.\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._fd: Optional[int] = None\n"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 384,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      },
+      "timings": {
+        "cache_n": 31,
+        "prompt_n": 7,
+        "prompt_ms": 108.4,
+        "prompt_per_token_ms": 15.486,
+        "prompt_per_second": 64.6,
+        "predicted_n": 384,
+        "predicted_ms": 3655.7,
+        "predicted_per_token_ms": 9.52,
+        "predicted_per_second": 105.0,
+        "draft_n": 285,
+        "draft_n_accepted": 228
+      }
+    }
+  },
+  {
+    "started": 1793717161.6852965,
+    "wall": 2.825656999997591,
+    "tokens": 384,
+    "e2e": 135.8975983285754,
+    "decode": 143.0,
+    "prompt_ms": 115.2,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.sameFileAs\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isBlockDevice\nimport kotlin.io.path.isCharacterDevice\nimport kotlin.io.path.isFifo\nimport kotlin.io.path.isSocket\nimport kotlin.io.path.isNamedPipe\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.getPermissions\nimport kotlin.io.path.setPermissions\nimport kotlin.io.path.chmod\nimport kotlin.io.path.touch\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.removeFile\nimport kotlin.io.path.rename\nimport kotlin.io.path.move\nimport kotlin.io.path.copy\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.hardLinkTo\nimport kotlin.io.path.symlinkTo\nimport kotlin.io.path.stat\nimport kotlin.io.path.lstat\nimport kotlin.io.path.utime\nimport kotlin.io.path.chown\nimport kotlin.io.path.chgrp\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendAllBytes\nimport kotlin.io.path.writeText",
+    "response": {
+      "id": "chatcmpl-aaf505dee9fe44a7975376b4",
+      "object": "chat.completion",
+      "created": 1793717161,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.sameFileAs\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isBlockDevice\nimport kotlin.io.path.isCharacterDevice\nimport kotlin.io.path.isFifo\nimport kotlin.io.path.isSocket\nimport kotlin.io.path.isNamedPipe\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.getPermissions\nimport kotlin.io.path.setPermissions\nimport kotlin.io.path.chmod\nimport kotlin.io.path.touch\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.removeFile\nimport kotlin.io.path.rename\nimport kotlin.io.path.move\nimport kotlin.io.path.copy\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.hardLinkTo\nimport kotlin.io.path.symlinkTo\nimport kotlin.io.path.stat\nimport kotlin.io.path.lstat\nimport kotlin.io.path.utime\nimport kotlin.io.path.chown\nimport kotlin.io.path.chgrp\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendAllBytes\nimport kotlin.io.path.writeText"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 115.2,
+        "prompt_per_token_ms": 16.457,
+        "prompt_per_second": 60.8,
+        "predicted_n": 384,
+        "predicted_ms": 2686.0,
+        "predicted_per_token_ms": 6.995,
+        "predicted_per_second": 143.0,
+        "draft_n": 336,
+        "draft_n_accepted": 267
+      }
+    }
+  },
+  {
+    "started": 1793717164.5115025,
+    "wall": 3.1858007999981055,
+    "tokens": 384,
+    "e2e": 120.53484323320791,
+    "decode": 124.9,
+    "prompt_ms": 96.9,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add",
+    "response": {
+      "id": "chatcmpl-fc68bb2baa3d49b599f1c01b",
+      "object": "chat.completion",
+      "created": 1793717164,
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 96.9,
+        "prompt_per_token_ms": 13.843,
+        "prompt_per_second": 72.2,
+        "predicted_n": 384,
+        "predicted_ms": 3075.5,
+        "predicted_per_token_ms": 8.009,
+        "predicted_per_second": 124.9,
+        "draft_n": 350,
+        "draft_n_accepted": 277
+      }
+    }
+  }
+]

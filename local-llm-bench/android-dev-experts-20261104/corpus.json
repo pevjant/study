@@ -1,0 +1,57 @@
+{
+  "training": [
+    ["android-os", "Trace Android cold boot from init and Zygote to system_server, SystemServiceManager and an app process. Explain ordering, Binder registration, failure boundaries and diagnostic commands with concrete examples."],
+    ["android-os", "Implement an Android framework Binder service in Java and its AIDL client. Check caller UID and permission before clearing identity, restore identity in finally, avoid locks across remote calls, and handle binder death."],
+    ["android-os", "Diagnose an Android system_server ANR involving ActivityManagerService and WindowManagerService lock contention. Explain Binder thread pools, lock ordering, traces and a safe source-level fix."],
+    ["android-os", "Explain Android activity launch through ActivityTaskManagerService, ActivityManagerService, Zygote and ActivityThread. Show how to instrument lifecycle ordering and distinguish process launch from activity reuse."],
+    ["android-os", "Design an Android HAL service boundary using stable AIDL, vendor partition constraints, VINTF and SELinux. Include minimal native C++ service and Java framework client code with error handling."],
+    ["android-os", "Diagnose Android SurfaceFlinger jank: explain BufferQueue, fences, Choreographer, RenderThread and vsync. Show Perfetto evidence that distinguishes app CPU delay from GPU or compositor stalls."],
+    ["android-os", "Explain Android package installation and package visibility through PackageManagerService, permission grants, UID assignment and intent resolution. Design a regression test for an exported service permission boundary."],
+    ["android-os", "Debug Android process death under memory pressure. Explain LMKD, oom_score_adj, cached process state, RSS versus PSS, and how to preserve user state without relying on onDestroy."],
+    ["android-os", "Design a cancellable Android Binder callback registration protocol with process death cleanup. Provide Java service and Kotlin client snippets, including unregister races and callback execution outside locks."],
+    ["android-os", "Explain Android InputDispatcher, InputReader and window focus during an input-dispatch timeout. Propose a source-level investigation using dumpsys input, main-thread traces and Binder wait chains."],
+    ["kotlin", "Implement Kotlin structured concurrency for a repository that merges disk and network data using Flow. Preserve cancellation, distinguish recoverable failures, and prove no coroutine outlives its owner."],
+    ["kotlin", "Implement a Kotlin StateFlow state reducer for Android lifecycle events. Handle duplicate events, immutable state, process recreation and concurrent updates with deterministic tests."],
+    ["kotlin", "Review Kotlin Java interoperability around platform nullability, checked exceptions, variance and SAM conversion. Give concrete APIs and repair a null dereference without swallowing errors."],
+    ["kotlin", "Implement a Kotlin channel worker pool with bounded capacity and explicit shutdown. Test cancellation during send and ensure each accepted job has exactly one terminal outcome."],
+    ["kotlin", "Diagnose a Kotlin Flow pipeline that drops failures and repeats upstream work. Compare flowOn, buffer, shareIn, stateIn and supervisorScope using executable examples."],
+    ["kotlin", "Write Kotlin tests for a mutex-protected Android settings repository. Cover concurrent writes, cancellation while waiting, transaction rollback and avoiding nested lock deadlock."],
+    ["java", "Implement a Java concurrent cache using CompletableFuture to coalesce in-flight loads. Handle failed loads, cancellation ownership, invalidation races and executor shutdown."],
+    ["java", "Explain the Java memory model using volatile, synchronized, final fields and happens-before. Fix unsafe publication in a multithreaded Android service with a focused test."],
+    ["java", "Implement Java resource-safe parsing of a length-prefixed binary stream. Reject truncation and oversized frames, handle partial reads, and test byte order and EOF boundaries."],
+    ["java", "Review Java ExecutorService lifecycle and interruption handling in a Binder-backed service. Avoid blocking the main thread and preserve interrupt status at the correct boundary."],
+    ["java", "Implement a Java graph traversal for dependency resolution with cycle detection and deterministic ordering. Explain complexity and provide edge-case tests."],
+    ["java", "Debug an Android JNI Java-to-C++ lifetime bug involving local and global references, thread attachment and exceptions. Show correct ownership and cleanup on all exit paths."],
+    ["rust", "Implement a Rust bounded worker queue with ownership, Send and Sync constraints, cancellation and clean shutdown. Explain Result propagation and test a full queue and dropped receiver."],
+    ["rust", "Write Rust FFI bindings for a C callback API with explicit ownership and lifetime rules. Explain unsafe invariants, panic containment and unregister races."],
+    ["rust", "Implement a Rust incremental parser for fragmented binary frames using slices. Reject invalid lengths and preserve incomplete bytes without excessive copying."],
+    ["rust", "Explain Android native service development in Rust using Binder AIDL. Discuss service lifecycle, thread pools, error conversion and interoperability with a Java framework client."],
+    ["python", "Implement a Python build dependency analyzer using a directed graph. Detect cycles, preserve stable ordering and test missing nodes and duplicate edges."],
+    ["typescript", "Implement a TypeScript cancellable async task scheduler with a concurrency bound, typed errors and deterministic completion accounting."],
+    ["cpp", "Implement a C++ RAII wrapper around a POSIX file descriptor for Android native code. Cover move semantics, partial writes, EINTR and safe error reporting."],
+    ["go", "Implement a Go context-aware fan-out worker pool. Prevent goroutine leaks, propagate the first error and close channels only from their owner."],
+    ["sql", "Design SQL transactions for idempotent event processing with unique constraints and atomic balance updates. Explain isolation, deadlocks and retries at transaction boundaries."],
+    ["swift", "Implement a Swift actor-backed data store using async await. Explain actor reentrancy, cancellation, Sendable boundaries and stale response suppression."]
+  ],
+  "languages": ["Kotlin", "Java", "Rust", "Python", "TypeScript", "C++"],
+  "matched_tasks": [
+    "Implement an LRU cache with integer keys and values, capacity validation, O(1) get and put, and tests for eviction and updates. Explain the invariants.",
+    "Implement a streaming parser for unsigned 32-bit big-endian length-prefixed messages. Reject frames larger than 1 MiB, retain incomplete bytes, and test arbitrary chunk boundaries."
+  ],
+  "performance": [
+    ["android-os", "Write a detailed Android framework investigation of a synchronous Binder call causing system_server deadlock during service reconnect. Include Java service code, calling identity handling, lock ordering, death recipients, trace interpretation and regression tests. Include full implementation details."],
+    ["kotlin", "Implement in Kotlin an Android repository that merges database invalidation and paginated network updates, survives lifecycle restarts and rejects stale responses. Include full code and cancellation race tests."],
+    ["java", "Implement in Java a bounded background command processor for an Android service, with explicit acceptance, deduplication, interruption, result delivery and shutdown semantics. Include full code and race tests."],
+    ["rust", "Implement in Rust a dependency-aware build executor with bounded concurrency, deterministic cycle errors and cooperative cancellation. Include complete code, ownership explanations and error tests."],
+    ["python", "Implement a Python incremental source-index updater with file rename handling, immutable snapshots and concurrent readers. Include full code, recovery logic and tests."],
+    ["typescript", "Implement a TypeScript resumable upload state machine with abort handling, chunk acknowledgements and duplicate acknowledgement protection. Include full code and transition tests."]
+  ],
+  "quality": [
+    ["binder-identity", "For an Android synchronous Binder transaction, a service must authorize the original caller and clear identity for privileged internal work. Return only JSON {\"order\":[...]} using these exact labels in safe order: restore_in_finally, check_caller_permission, clear_calling_identity, privileged_work.", {"order":["check_caller_permission","clear_calling_identity","privileged_work","restore_in_finally"]}],
+    ["binder-deadlock", "Two Android Binder services A and B call each other synchronously. A holds mutex M while calling B; B calls back into A and needs M. Return only JSON {\"deadlock_risk\": boolean, \"release_before_remote_call\": boolean} for this design and its safe fix.", {"deadlock_risk":true,"release_before_remote_call":true}],
+    ["kotlin-alias", "Kotlin: val a=mutableListOf(1,2); val b=a; val c=a.toList(); b.add(3). Return only JSON {\"a\":[...],\"c\":[...]} with final values.", {"a":[1,2,3],"c":[1,2]}],
+    ["java-overflow", "Java: int a=Integer.MAX_VALUE; int b=a+1; long c=(long)a+1; Return only JSON {\"b\":number,\"c\":number}.", {"b":-2147483648,"c":2147483648}],
+    ["rust-ownership", "Rust: let s=String::from(\"hi\"); let t=s; println!(\"{}\",s); Does this compile without cloning or borrowing? Return only JSON {\"compiles\":boolean,\"reason\":\"moved_value\"}.", {"compiles":false,"reason":"moved_value"}],
+    ["java-reference", "Java: int[] a={1,2}; int[] b=a; int[] c=a.clone(); b[0]=7; Return only JSON {\"a\":[...],\"c\":[...]}.", {"a":[7,2],"c":[1,2]}]
+  ]
+}

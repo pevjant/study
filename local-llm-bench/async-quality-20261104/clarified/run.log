@@ -1,0 +1,23 @@
+STOP 33268
+STOP 38292
+STOP-ENGINE 25920
+START cfg=baseline-before-config.json pid=23004 rc=0
+{"arm": "baseline-before", "id": "merge", "prompt_tokens": 158, "finish": "stop", "seconds": 14.838717699996778}
+{"arm": "baseline-before", "id": "flow", "prompt_tokens": 72, "finish": "stop", "seconds": 1.450053200002003}
+STOP 23004
+STOP 45132
+STOP-ENGINE 28828
+START cfg=async-config.json pid=17824 rc=0
+{"arm": "async", "id": "merge", "prompt_tokens": 158, "finish": "stop", "seconds": 14.103024399999413}
+{"arm": "async", "id": "flow", "prompt_tokens": 72, "finish": "stop", "seconds": 1.4590404000045964}
+STOP 17824
+STOP 6140
+STOP-ENGINE 39088
+START cfg=baseline-after-config.json pid=31728 rc=0
+{"arm": "baseline-after", "id": "merge", "prompt_tokens": 158, "finish": "stop", "seconds": 12.977496300001803}
+{"arm": "baseline-after", "id": "flow", "prompt_tokens": 72, "finish": "stop", "seconds": 1.4640696000060416}
+STOP 31728
+STOP 40116
+STOP-ENGINE 8052
+START cfg=strata-nvfp4.json pid=31860 rc=0
+QUALITY_COLLECTION_COMPLETE_PRODUCTION_RESTORED

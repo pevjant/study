@@ -1,0 +1,461 @@
+{
+  "seconds": 218.10697241700018,
+  "primary_wire_seconds": 213.2205653330002,
+  "traffic": [
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6341.219956083,
+      "end": 6348.410336083,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6341.220082125,
+      "end": 6357.23784425,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6341.219839333,
+      "end": 6368.088976,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6341.220025666,
+      "end": 6371.696618166,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6348.427005541,
+      "end": 6378.591692708,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6357.268984583,
+      "end": 6383.649090125,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6378.443952333,
+      "end": 6393.220898333,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6370.940961958,
+      "end": 6394.081639791,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6368.109237833,
+      "end": 6398.250878,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6383.655680416,
+      "end": 6412.316619,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6398.115856833,
+      "end": 6412.64603625,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6393.231767875,
+      "end": 6414.726807625,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6394.097246125,
+      "end": 6424.166660583,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6412.652961416,
+      "end": 6426.339606708,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6412.320789,
+      "end": 6429.303945125,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6426.349532083,
+      "end": 6442.586925666,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6414.734352333,
+      "end": 6443.977523333,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6424.114807125,
+      "end": 6445.56716,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6443.981423166,
+      "end": 6450.58594075,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6429.308552333,
+      "end": 6458.28518,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6445.576194083,
+      "end": 6463.603025458,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6442.600754125,
+      "end": 6467.375788458,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6458.289846833,
+      "end": 6477.732527083,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6450.595992,
+      "end": 6479.54296125,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6463.608287583,
+      "end": 6484.139041875,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6479.549223541,
+      "end": 6490.170479,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6477.7651985,
+      "end": 6495.29704475,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6467.380542875,
+      "end": 6497.541348958,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6484.151617166,
+      "end": 6501.806718708,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6490.18352875,
+      "end": 6504.800981166,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6501.821841375,
+      "end": 6515.018466333,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6495.321150125,
+      "end": 6519.556468375,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6504.806156708,
+      "end": 6526.268079291,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6497.420098583,
+      "end": 6527.494157333,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6515.027926791,
+      "end": 6545.1699725,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6519.563460875,
+      "end": 6546.231304958,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6527.413740791,
+      "end": 6548.844348625,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 6341.220245125,
+      "end": 6554.440810458,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 6526.279012666,
+      "end": 6556.3992225,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "in": 7475,
+      "out": 6436,
+      "reason": 6239,
+      "stop": "stop"
+    }
+  ],
+  "rc": 0,
+  "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+  "case": "coding",
+  "rep": 0,
+  "arm": "omp",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, timedelta, timezone\n\nKST = timezone(timedelta(hours=9))\n\n\ndef minutes(rows, person, monday):\n    best = {}\n    for r in rows:\n        cur = best.get(r['id'])\n        if cur is None or r['revision'] > cur['revision']:\n            best[r['id']] = r\n    start = datetime(monday.year, monday.month, monday.day, tzinfo=KST)\n    end = start + timedelta(days=7)\n    total = 0\n    for r in best.values():\n        if r['deleted'] or r['who'] != person:\n            continue\n        dt = datetime.fromisoformat(r['started'].replace('Z', '+00:00'))\n        if start <= dt.astimezone(KST) < end:\n            total += r['seconds']\n    return total // 60",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

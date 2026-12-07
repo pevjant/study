@@ -1,0 +1,167 @@
+{
+  "rc": 0,
+  "seconds": 119.64,
+  "harness": "pi",
+  "model": "local/Inkling-2-Mini-Q8_0",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 6,
+    "message_start": 13,
+    "message_end": 13,
+    "message_update": 7928,
+    "tool_execution_start": 5,
+    "tool_execution_update": 11,
+    "tool_execution_end": 5,
+    "turn_end": 6,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-Q8_0"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "ls -la && cat public_check.py 2>/dev/null",
+    "cat public_check.py",
+    "cat > dispatch.py << 'EOF'\n\"\"\"Simple integer-time job scheduler.\n\nschedule(jobs, slots) maps each job id to (start, end).\nJobs are tuples of (id, duration, dependencies).\n\"\"\"\n\n\ndef schedule(jobs, slots):\n    if not isinstance(slots, int) or isinstance(slots, bool) or slots < 1:\n        raise ValueError(\"slots must be a positive integer\")\n\n    if not isinstance(jobs, (list, tuple)):\n        raise ValueError(\"jobs must be a list of (id, duration, dependencies)\")\n\n    ids = set()\n    durations = {}\n    deps = {}\n    for job in jobs:\n        try:\n            jid, duration, dependencies = job\n        except Exception:\n            raise ValueError(\"each job must be a (id, duration, dependencies) triple\")\n        if not isinstance(jid, str) or not jid:\n            raise ValueError(\"job id must be a non-empty string\")\n        if jid in ids:\n            raise ValueError(\"duplicate job id: %r\" % jid)\n        if not isinstance(duration, int) or isinstance(duration, bool) or duration < 1:\n            raise ValueError(\"duration must be a positive integer for job %r\" % jid)\n        if not isinstance(dependencies, (list, tuple)):\n            raise ValueError(\"dependencies must be a list of ids for job %r\" % jid)\n        dlist = list(dict.fromkeys(dependencies))  # dedupe, keep order\n        for d in dlist:\n            if not isinstance(d, str):\n                raise ValueError(\"dependency ids must be strings for job %r\" % jid)\n        ids.add(jid)\n        durations[jid] = duration\n        deps[jid] = dlist\n\n    # missing dependency check\n    for jid, dlist in deps.items():\n        for d in dlist:\n            if d not in ids:\n                raise ValueError(\"job %r has missing dependency %r\" % (jid, d))\n\n    # cycle detection (any cycle anywhere, even with independent acyclic parts)\n    WHITE, GRAY, BLACK = 0, 1, 2\n    color = {jid: WHITE for jid in ids}\n    for start in ids:\n        if color[start] != WHITE:\n            continue\n        color[start] = GRAY\n        stack = [(start, 0)]\n        while stack:\n            node, idx = stack[-1]\n            if idx < len(deps[node]):\n                d = deps[node][idx]\n                stack[-1] = (node, idx + 1)\n                if color[d] == GRAY:\n                    raise ValueError(\"dependency cycle detected\")\n                if color[d] == WHITE:\n                    color[d] = GRAY\n                    stack.append((d, 0))\n            else:\n                color[node] = BLACK\n                stack.pop()\n\n    # build reverse mapping: dependents of each job\n    dependents = {jid: [] for jid in ids}\n    for jid, dlist in deps.items():\n        for d in dlist:\n            dependents[d].append(jid)\n\n    remaining = {jid: len(deps[jid]) for jid in ids}\n    ready = set(jid for jid in ids if not deps[jid])\n    result = {}\n    running = {}          # jid -> end time\n    to_start = set(ids)\n    t = 0\n\n    while to_start:\n        # apply all jobs ending at time t first\n        finished = [jid for jid, end in list(running.items()) if end == t]\n        for jid in finished:\n            del running[jid]\n            for other in dependents[jid]:\n                remaining[other] -= 1\n                if remaining[other] == 0:\n                    ready.add(other)\n\n        empty_slots = slots - len(running)\n        for _ in range(empty_slots):\n            if not ready:\n                break\n            jid = min(ready)\n            ready.remove(jid)\n            start = t\n            end = t + durations[jid]\n            result[jid] = (start, end)\n            running[jid] = end\n            to_start.discard(jid)\n\n        t += 1\n\n    return result\nEOF\npython3 public_check.py"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: job 'a' has missing dependency 'x'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be a positive integer"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

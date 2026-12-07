@@ -1,0 +1,169 @@
+{
+  "rc": 0,
+  "seconds": 90.54,
+  "harness": "pi",
+  "model": "local/Inkling-2-Mini-pi-adapted-Q8_0",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 6,
+    "message_start": 13,
+    "message_end": 13,
+    "message_update": 6517,
+    "tool_execution_start": 5,
+    "tool_execution_update": 11,
+    "tool_execution_end": 5,
+    "turn_end": 6,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-pi-adapted-Q8_0"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "bash",
+    "write",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [
+    "bash"
+  ],
+  "public_commands": [
+    "ls -la && cat public_check.py 2>/dev/null || true",
+    "cat public_check.py",
+    "python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\n\n# empty list\nassert schedule([], 1) == {}\n\n# missing dependency\ntry: schedule([('a',1,['b'])],1); assert False\nexcept ValueError: pass\n\n# cycle even with independent normal part\ntry: schedule([('a',1,['b']),('b',1,['a']),('c',2,[])],1); assert False\nexcept ValueError: pass\n\n# self dependency\ntry: schedule([('a',1,['a'])],1); assert False\nexcept ValueError: pass\n\n# slots < 1\ntry: schedule([('a',1,[])],0); assert False\nexcept ValueError: pass\n\n# duplicate id\ntry: schedule([('a',1,[]),('a',1,[])],1); assert False\nexcept ValueError: pass\n\n# input not mutated\nj = [('c',1,['a']),('a',3,[]),('b',1,[])]\nsnap = [(i,d,list(dp)) for i,d,dp in j]\nr = schedule(j,2)\nassert [[(i,d,list(dp)) for i,d,dp in x] for x in [j]][0] == snap and j == [[('c',1,['a']),('a',3,[]),('b',1,[])]] and snap\n# no future-empty slots / greedy lexicographic start\nr = schedule([('b',2,[]),('a',1,[]),('c',1,['a'])],2)\nassert r == {'a':(0,1),'b':(0,2),'c':(1,2)}, r\nprint('extra checks passed')\nEOF"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "z": [
+          0,
+          1
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "a": [
+          0,
+          4
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: unknown dependency: x"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be an integer >= 1"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

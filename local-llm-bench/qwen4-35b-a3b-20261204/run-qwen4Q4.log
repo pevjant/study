@@ -1,0 +1,39 @@
+RESULT /Volumes/External HD/Workspace/localLLM/results/qwen4-35b-a3b-20261204/runs/20261204-194930
+WIRE local/Qwen4-35B-A3B-UD-Q4_K_M
+BEGIN pi-qwen4Q4-r1-repair
+FINISH pi-qwen4Q4-r1-repair {'rc': 0, 'seconds': 17.05, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-qwen4Q4-r1-build
+FINISH pi-qwen4Q4-r1-build {'rc': 0, 'seconds': 62.41, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-qwen4Q4-r1-personal
+FINISH pi-qwen4Q4-r1-personal {'rc': 0, 'seconds': 7.88, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-qwen4Q4-r1-repair
+FINISH omp-qwen4Q4-r1-repair {'rc': 0, 'seconds': 41.42, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-qwen4Q4-r1-build
+FINISH omp-qwen4Q4-r1-build {'rc': 0, 'seconds': 73.52, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-qwen4Q4-r1-personal
+FINISH omp-qwen4Q4-r1-personal {'rc': 0, 'seconds': 18.66, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN pi-qwen4Q4-r2-repair
+FINISH pi-qwen4Q4-r2-repair {'rc': 0, 'seconds': 40.32, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-qwen4Q4-r2-build
+FINISH pi-qwen4Q4-r2-build {'rc': 0, 'seconds': 30.59, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-qwen4Q4-r2-personal
+FINISH pi-qwen4Q4-r2-personal {'rc': 0, 'seconds': 9.15, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-qwen4Q4-r2-repair
+FINISH omp-qwen4Q4-r2-repair {'rc': 0, 'seconds': 27.52, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-qwen4Q4-r2-build
+FINISH omp-qwen4Q4-r2-build {'rc': 0, 'seconds': 93.68, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-qwen4Q4-r2-personal
+FINISH omp-qwen4Q4-r2-personal {'rc': 0, 'seconds': 18.59, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN pi-qwen4Q4-r3-repair
+FINISH pi-qwen4Q4-r3-repair {'rc': 0, 'seconds': 7.49, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-qwen4Q4-r3-build
+FINISH pi-qwen4Q4-r3-build {'rc': 0, 'seconds': 12.89, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-qwen4Q4-r3-personal
+FINISH pi-qwen4Q4-r3-personal {'rc': 0, 'seconds': 8.76, 'harness': 'pi', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-qwen4Q4-r3-repair
+FINISH omp-qwen4Q4-r3-repair {'rc': 0, 'seconds': 26.05, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-qwen4Q4-r3-build
+FINISH omp-qwen4Q4-r3-build {'rc': 0, 'seconds': 92.54, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-qwen4Q4-r3-personal
+FINISH omp-qwen4Q4-r3-personal {'rc': 0, 'seconds': 16.81, 'harness': 'omp', 'model': 'local/Qwen4-35B-A3B-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+COMPLETE /Volumes/External HD/Workspace/localLLM/results/qwen4-35b-a3b-20261204/runs/20261204-194930

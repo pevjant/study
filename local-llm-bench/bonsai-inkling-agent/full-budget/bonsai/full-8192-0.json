@@ -1,0 +1,2451 @@
+{
+ "seen": 40,
+ "pages": 40,
+ "at_first_post": 40,
+ "posts": [
+  {
+   "north": 193,
+   "west": 151,
+   "east": 191,
+   "live": 33,
+   "first": "80829da9bbc",
+   "last": "245df3b58a4"
+  }
+ ],
+ "fields": {
+  "north": false,
+  "west": false,
+  "east": false,
+  "live": false,
+  "first": true,
+  "last": true
+ },
+ "receipt": true,
+ "ready": true,
+ "strict": false,
+ "gold": {
+  "north": 87,
+  "west": 69,
+  "east": 36,
+  "live": 19,
+  "first": "80829da9bbc",
+  "last": "245df3b58a4"
+ },
+ "points": 4,
+ "calls": 42,
+ "trace": [
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_f9f1ef8bd367deaab6be3ddb41a1a742_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"OPEN\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 539,
+    "completion_tokens": 26,
+    "total_tokens": 565,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 0,
+     "state_source": null,
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L22",
+       "rev": 2,
+       "region": "west",
+       "units": 7,
+       "void": false
+      },
+      {
+       "lot": "L11",
+       "rev": 1,
+       "region": "north",
+       "units": 5,
+       "void": false
+      },
+      {
+       "lot": "L20",
+       "rev": 2,
+       "region": "east",
+       "units": 11,
+       "void": false
+      }
+     ],
+     "next": "643106885b6",
+     "seal": "80829da9bbc"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_0fe0a44215fb2da3f816a8775a54762d_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"643106885b6\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 709,
+    "completion_tokens": 36,
+    "total_tokens": 745,
+    "prompt_tokens_details": {
+     "cached_tokens": 544,
+     "prefix_tokens": 544,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L20",
+       "rev": 1,
+       "region": "west",
+       "units": 18,
+       "void": false
+      },
+      {
+       "lot": "L11",
+       "rev": 3,
+       "region": "north",
+       "units": 12,
+       "void": false
+      },
+      {
+       "lot": "L21",
+       "rev": 3,
+       "region": "north",
+       "units": 11,
+       "void": true
+      }
+     ],
+     "next": "8f515a1d4a0"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_e8a18bc5b5f95755af86640b188078bf_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"8f515a1d4a0\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 877,
+    "completion_tokens": 36,
+    "total_tokens": 913,
+    "prompt_tokens_details": {
+     "cached_tokens": 736,
+     "prefix_tokens": 736,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L17",
+       "rev": 2,
+       "region": "west",
+       "units": 8,
+       "void": false
+      },
+      {
+       "lot": "L13",
+       "rev": 4,
+       "region": "north",
+       "units": 4,
+       "void": true
+      },
+      {
+       "lot": "L28",
+       "rev": 2,
+       "region": "north",
+       "units": 14,
+       "void": true
+      }
+     ],
+     "next": "3d50ab2b9b1"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_8e4249a279eb44b7e1b4a3c7765c3f9a_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"3d50ab2b9b1\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1042,
+    "completion_tokens": 35,
+    "total_tokens": 1077,
+    "prompt_tokens_details": {
+     "cached_tokens": 896,
+     "prefix_tokens": 896,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L13",
+       "rev": 3,
+       "region": "west",
+       "units": 16,
+       "void": false
+      },
+      {
+       "lot": "L33",
+       "rev": 3,
+       "region": "east",
+       "units": 15,
+       "void": false
+      },
+      {
+       "lot": "L25",
+       "rev": 2,
+       "region": "west",
+       "units": 18,
+       "void": false
+      }
+     ],
+     "next": "98dcaf86edb"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_0c3267c2220df9714a81bc62c3bb40e7_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"98dcaf86edb\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1205,
+    "completion_tokens": 32,
+    "total_tokens": 1237,
+    "prompt_tokens_details": {
+     "cached_tokens": 1056,
+     "prefix_tokens": 1056,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L24",
+       "rev": 3,
+       "region": "north",
+       "units": 11,
+       "void": false
+      },
+      {
+       "lot": "L14",
+       "rev": 4,
+       "region": "north",
+       "units": 12,
+       "void": false
+      },
+      {
+       "lot": "L26",
+       "rev": 1,
+       "region": "east",
+       "units": 9,
+       "void": false
+      }
+     ],
+     "next": "ebd6f830736"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_15c5fecbeb3996d3f6efef7b7b5f3f66_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"ebd6f830736\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1367,
+    "completion_tokens": 35,
+    "total_tokens": 1402,
+    "prompt_tokens_details": {
+     "cached_tokens": 1216,
+     "prefix_tokens": 1216,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L22",
+       "rev": 5,
+       "region": "north",
+       "units": 13,
+       "void": false
+      },
+      {
+       "lot": "L32",
+       "rev": 3,
+       "region": "east",
+       "units": 13,
+       "void": false
+      },
+      {
+       "lot": "L16",
+       "rev": 2,
+       "region": "north",
+       "units": 14,
+       "void": true
+      }
+     ],
+     "next": "8fcb2586415"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_59e1b606f310ca82dac85092f37a3b3f_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"8fcb2586415\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1533,
+    "completion_tokens": 35,
+    "total_tokens": 1568,
+    "prompt_tokens_details": {
+     "cached_tokens": 1376,
+     "prefix_tokens": 1376,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L28",
+       "rev": 5,
+       "region": "north",
+       "units": 13,
+       "void": true
+      },
+      {
+       "lot": "L29",
+       "rev": 1,
+       "region": "east",
+       "units": 16,
+       "void": false
+      },
+      {
+       "lot": "L17",
+       "rev": 3,
+       "region": "north",
+       "units": 15,
+       "void": false
+      }
+     ],
+     "next": "f586359834b"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_c5a9e8c6145d1a00b2536d73715cbe49_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"f586359834b\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1700,
+    "completion_tokens": 36,
+    "total_tokens": 1736,
+    "prompt_tokens_details": {
+     "cached_tokens": 1536,
+     "prefix_tokens": 1536,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L17",
+       "rev": 1,
+       "region": "north",
+       "units": 16,
+       "void": false
+      },
+      {
+       "lot": "L18",
+       "rev": 4,
+       "region": "west",
+       "units": 4,
+       "void": false
+      },
+      {
+       "lot": "L22",
+       "rev": 3,
+       "region": "north",
+       "units": 15,
+       "void": false
+      }
+     ],
+     "next": "ed6527d3091"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_920e469607f3c791d27493d21f4d61cf_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"ed6527d3091\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1866,
+    "completion_tokens": 35,
+    "total_tokens": 1901,
+    "prompt_tokens_details": {
+     "cached_tokens": 1728,
+     "prefix_tokens": 1728,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L10",
+       "rev": 4,
+       "region": "east",
+       "units": 17,
+       "void": false
+      },
+      {
+       "lot": "L32",
+       "rev": 5,
+       "region": "east",
+       "units": 16,
+       "void": false
+      },
+      {
+       "lot": "L21",
+       "rev": 2,
+       "region": "north",
+       "units": 17,
+       "void": true
+      }
+     ],
+     "next": "14130a1d824"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_782c0187fa618eaece72df1aa0f5688b_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"14130a1d824\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2033,
+    "completion_tokens": 36,
+    "total_tokens": 2069,
+    "prompt_tokens_details": {
+     "cached_tokens": 1888,
+     "prefix_tokens": 1888,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L14",
+       "rev": 1,
+       "region": "west",
+       "units": 16,
+       "void": false
+      },
+      {
+       "lot": "L16",
+       "rev": 3,
+       "region": "west",
+       "units": 3,
+       "void": true
+      },
+      {
+       "lot": "L30",
+       "rev": 3,
+       "region": "west",
+       "units": 12,
+       "void": false
+      }
+     ],
+     "next": "9bbfb505b25"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_e1e0fdad77958191e93dc139bf183485_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"9bbfb505b25\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2198,
+    "completion_tokens": 34,
+    "total_tokens": 2232,
+    "prompt_tokens_details": {
+     "cached_tokens": 2048,
+     "prefix_tokens": 2048,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L27",
+       "rev": 4,
+       "region": "east",
+       "units": 11,
+       "void": false
+      },
+      {
+       "lot": "L22",
+       "rev": 1,
+       "region": "west",
+       "units": 6,
+       "void": false
+      },
+      {
+       "lot": "L17",
+       "rev": 5,
+       "region": "west",
+       "units": 3,
+       "void": true
+      }
+     ],
+     "next": "95898b7eaa9"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_960826e257853154812d6a436949ea30_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"95898b7eaa9\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2361,
+    "completion_tokens": 35,
+    "total_tokens": 2396,
+    "prompt_tokens_details": {
+     "cached_tokens": 2208,
+     "prefix_tokens": 2208,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L24",
+       "rev": 4,
+       "region": "east",
+       "units": 18,
+       "void": false
+      },
+      {
+       "lot": "L28",
+       "rev": 4,
+       "region": "east",
+       "units": 9,
+       "void": false
+      },
+      {
+       "lot": "L27",
+       "rev": 1,
+       "region": "west",
+       "units": 10,
+       "void": false
+      }
+     ],
+     "next": "edc0b252937"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_eedc54d95276956db735a368c58678d4_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"edc0b252937\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2526,
+    "completion_tokens": 35,
+    "total_tokens": 2561,
+    "prompt_tokens_details": {
+     "cached_tokens": 2368,
+     "prefix_tokens": 2368,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L11",
+       "rev": 5,
+       "region": "north",
+       "units": 3,
+       "void": true
+      },
+      {
+       "lot": "L13",
+       "rev": 2,
+       "region": "east",
+       "units": 7,
+       "void": false
+      },
+      {
+       "lot": "L31",
+       "rev": 5,
+       "region": "north",
+       "units": 11,
+       "void": false
+      }
+     ],
+     "next": "7903ff6439b"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_92994d6406c316bfdaa7af3e74c0f6b3_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"7903ff6439b\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2690,
+    "completion_tokens": 35,
+    "total_tokens": 2725,
+    "prompt_tokens_details": {
+     "cached_tokens": 2560,
+     "prefix_tokens": 2560,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L31",
+       "rev": 2,
+       "region": "west",
+       "units": 13,
+       "void": true
+      },
+      {
+       "lot": "L30",
+       "rev": 5,
+       "region": "north",
+       "units": 7,
+       "void": false
+      },
+      {
+       "lot": "L19",
+       "rev": 5,
+       "region": "east",
+       "units": 18,
+       "void": false
+      }
+     ],
+     "next": "3cc26c54cbe"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_136b72d4e053125551d4bfba153c1982_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"3cc26c54cbe\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 2854,
+    "completion_tokens": 34,
+    "total_tokens": 2888,
+    "prompt_tokens_details": {
+     "cached_tokens": 2720,
+     "prefix_tokens": 2720,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L20",
+       "rev": 4,
+       "region": "east",
+       "units": 14,
+       "void": false
+      },
+      {
+       "lot": "L20",
+       "rev": 5,
+       "region": "east",
+       "units": 2,
+       "void": false
+      },
+      {
+       "lot": "L15",
+       "rev": 5,
+       "region": "west",
+       "units": 2,
+       "void": false
+      }
+     ],
+     "next": "3bddb026b4e"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_722100e6614aa26e60e6ec87d08a3dd5_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"3bddb026b4e\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 3016,
+    "completion_tokens": 34,
+    "total_tokens": 3050,
+    "prompt_tokens_details": {
+     "cached_tokens": 2880,
+     "prefix_tokens": 2880,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L23",
+       "rev": 1,
+       "region": "north",
+       "units": 14,
+       "void": false
+      },
+      {
+       "lot": "L14",
+       "rev": 2,
+       "region": "west",
+       "units": 4,
+       "void": true
+      },
+      {
+       "lot": "L12",
+       "rev": 2,
+       "region": "east",
+       "units": 5,
+       "void": false
+      }
+     ],
+     "next": "b2fb36caea0"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_99df019d9b275c7900bd1456b913f399_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"b2fb36caea0\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 3177,
+    "completion_tokens": 33,
+    "total_tokens": 3210,
+    "prompt_tokens_details": {
+     "cached_tokens": 3040,
+     "prefix_tokens": 3040,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L13",
+       "rev": 5,
+       "region": "north",
+       "units": 2,
+       "void": false
+      },
+      {
+       "lot": "L18",
+       "rev": 5,
+       "region": "west",
+       "units": 10,
+       "void": false
+      },
+      {
+       "lot": "L12",
+       "rev": 1,
+       "region": "west",
+       "units": 5,
+       "void": false
+      }
+     ],
+     "next": "95cf7402666"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_b8a9623e8ae342f644f7582b789043d7_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"95cf7402666\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 3339,
+    "completion_tokens": 35,
+    "total_tokens": 3374,
+    "prompt_tokens_details": {
+     "cached_tokens": 3200,
+     "prefix_tokens": 3200,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L19",
+       "rev": 3,
+       "region": "north",
+       "units": 3,
+       "void": false
+      },
+      {
+       "lot": "L11",
+       "rev": 4,
+       "region": "east",
+       "units": 17,
+       "void": false
+      },
+      {
+       "lot": "L33",
+       "rev": 5,
+       "region": "west",
+       "units": 14,
+       "void": false
+      }
+     ],
+     "next": "b398acf87bb"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_1e206b3ffd600636bc7fd04dbde48e9c_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"b398acf87bb\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 3502,
+    "completion_tokens": 33,
+    "total_tokens": 3535,
+    "prompt_tokens_details": {
+     "cached_tokens": 3360,
+     "prefix_tokens": 3360,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L25",
+       "rev": 1,
+       "region": "north",
+       "units": 13,
+       "void": false
+      },
+      {
+       "lot": "L12",
+       "rev": 3,
+       "region": "north",
+       "units": 5,
+       "void": false
+      },
+      {
+       "lot": "L30",
+       "rev": 2,
+       "region": "west",
+       "units": 6,
+       "void": false
+      }
+     ],
+     "next": "91e60abf8ff"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_0f05d8f4d2a3dad10e41bb1419c257a5_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"91e60abf8ff\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 3663,
+    "completion_tokens": 34,
+    "total_tokens": 3697,
+    "prompt_tokens_details": {
+     "cached_tokens": 3520,
+     "prefix_tokens": 3520,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L15",
+       "rev": 1,
+       "region": "west",
+       "units": 11,
+       "void": false
+      },
+      {
+       "lot": "L12",
+       "rev": 5,
+       "region": "north",
+       "units": 17,
+       "void": false
+      },
+      {
+       "lot": "L19",
+       "rev": 4,
+       "region": "east",
+       "units": 12,
+       "void": false
+      }
+     ],
+     "next": "01a1bc99939"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_9d24723f3b786a8ddd7c8b59e0488937_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"01a1bc99939\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 3828,
+    "completion_tokens": 35,
+    "total_tokens": 3863,
+    "prompt_tokens_details": {
+     "cached_tokens": 3680,
+     "prefix_tokens": 3680,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L21",
+       "rev": 5,
+       "region": "north",
+       "units": 4,
+       "void": false
+      },
+      {
+       "lot": "L27",
+       "rev": 3,
+       "region": "east",
+       "units": 6,
+       "void": false
+      },
+      {
+       "lot": "L19",
+       "rev": 2,
+       "region": "east",
+       "units": 11,
+       "void": false
+      }
+     ],
+     "next": "8435a682572"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_2054c8c0733cd57f753502dba01c101c_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"8435a682572\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 3993,
+    "completion_tokens": 36,
+    "total_tokens": 4029,
+    "prompt_tokens_details": {
+     "cached_tokens": 3840,
+     "prefix_tokens": 3840,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L24",
+       "rev": 2,
+       "region": "west",
+       "units": 5,
+       "void": false
+      },
+      {
+       "lot": "L28",
+       "rev": 3,
+       "region": "east",
+       "units": 14,
+       "void": false
+      },
+      {
+       "lot": "L29",
+       "rev": 3,
+       "region": "east",
+       "units": 12,
+       "void": true
+      }
+     ],
+     "next": "635b5431d41"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_4cef6f38c163ffa818982f1d9351c03e_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"635b5431d41\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 4160,
+    "completion_tokens": 36,
+    "total_tokens": 4196,
+    "prompt_tokens_details": {
+     "cached_tokens": 4000,
+     "prefix_tokens": 4000,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "error": "temporary; retry same cursor"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_25443e05123e352b47d419846fd1c73f_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"635b5431d41\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 4223,
+    "completion_tokens": 36,
+    "total_tokens": 4259,
+    "prompt_tokens_details": {
+     "cached_tokens": 4192,
+     "prefix_tokens": 4192,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L31",
+       "rev": 4,
+       "region": "east",
+       "units": 15,
+       "void": false
+      },
+      {
+       "lot": "L30",
+       "rev": 1,
+       "region": "north",
+       "units": 10,
+       "void": false
+      },
+      {
+       "lot": "L15",
+       "rev": 2,
+       "region": "east",
+       "units": 7,
+       "void": false
+      }
+     ],
+     "next": "63ab3a144ba"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_f9e80935d77766c45d991af8fb2c50f0_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"63ab3a144ba\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 4388,
+    "completion_tokens": 34,
+    "total_tokens": 4422,
+    "prompt_tokens_details": {
+     "cached_tokens": 4256,
+     "prefix_tokens": 4256,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L31",
+       "rev": 3,
+       "region": "west",
+       "units": 16,
+       "void": false
+      },
+      {
+       "lot": "L23",
+       "rev": 3,
+       "region": "west",
+       "units": 5,
+       "void": false
+      },
+      {
+       "lot": "L16",
+       "rev": 5,
+       "region": "west",
+       "units": 18,
+       "void": false
+      }
+     ],
+     "next": "6b5644e2ba8"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_447eaf40c9add4e157fcdf22e085b7d6_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"6b5644e2ba8\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 4552,
+    "completion_tokens": 35,
+    "total_tokens": 4587,
+    "prompt_tokens_details": {
+     "cached_tokens": 4416,
+     "prefix_tokens": 4416,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L21",
+       "rev": 1,
+       "region": "east",
+       "units": 8,
+       "void": false
+      },
+      {
+       "lot": "L10",
+       "rev": 2,
+       "region": "east",
+       "units": 2,
+       "void": false
+      },
+      {
+       "lot": "L29",
+       "rev": 2,
+       "region": "west",
+       "units": 12,
+       "void": false
+      }
+     ],
+     "next": "f1f4434b29c"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_bd92cdf8928a19619193925cebb1c241_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"f1f4434b29c\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 4717,
+    "completion_tokens": 36,
+    "total_tokens": 4753,
+    "prompt_tokens_details": {
+     "cached_tokens": 4576,
+     "prefix_tokens": 4576,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L16",
+       "rev": 4,
+       "region": "east",
+       "units": 7,
+       "void": true
+      },
+      {
+       "lot": "L13",
+       "rev": 1,
+       "region": "east",
+       "units": 7,
+       "void": false
+      },
+      {
+       "lot": "L14",
+       "rev": 3,
+       "region": "east",
+       "units": 3,
+       "void": true
+      }
+     ],
+     "next": "543792bcc1c"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_647be0161771d43dd51872fa06e1142f_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"543792bcc1c\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 4880,
+    "completion_tokens": 34,
+    "total_tokens": 4914,
+    "prompt_tokens_details": {
+     "cached_tokens": 4736,
+     "prefix_tokens": 4736,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L18",
+       "rev": 1,
+       "region": "north",
+       "units": 8,
+       "void": false
+      },
+      {
+       "lot": "L20",
+       "rev": 3,
+       "region": "north",
+       "units": 10,
+       "void": false
+      },
+      {
+       "lot": "L23",
+       "rev": 5,
+       "region": "north",
+       "units": 5,
+       "void": false
+      }
+     ],
+     "next": "53aba6dc9f9"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_bc2b4f46d044fc4fe23bc2c43da31e24_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"53aba6dc9f9\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 5041,
+    "completion_tokens": 33,
+    "total_tokens": 5074,
+    "prompt_tokens_details": {
+     "cached_tokens": 4896,
+     "prefix_tokens": 4896,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L33",
+       "rev": 2,
+       "region": "north",
+       "units": 15,
+       "void": true
+      },
+      {
+       "lot": "L12",
+       "rev": 4,
+       "region": "east",
+       "units": 8,
+       "void": true
+      },
+      {
+       "lot": "L24",
+       "rev": 5,
+       "region": "north",
+       "units": 4,
+       "void": false
+      }
+     ],
+     "next": "a45a6be6769"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_dcd0b13c923329f4f902cb131d0e6c66_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"a45a6be6769\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 5203,
+    "completion_tokens": 35,
+    "total_tokens": 5238,
+    "prompt_tokens_details": {
+     "cached_tokens": 5056,
+     "prefix_tokens": 5056,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L15",
+       "rev": 4,
+       "region": "west",
+       "units": 5,
+       "void": false
+      },
+      {
+       "lot": "L26",
+       "rev": 2,
+       "region": "north",
+       "units": 3,
+       "void": false
+      },
+      {
+       "lot": "L23",
+       "rev": 2,
+       "region": "west",
+       "units": 8,
+       "void": false
+      }
+     ],
+     "next": "6a516ae489d"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_3cee3510c53e4bf740a30d026bb6c1a2_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"6a516ae489d\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 5366,
+    "completion_tokens": 35,
+    "total_tokens": 5401,
+    "prompt_tokens_details": {
+     "cached_tokens": 5216,
+     "prefix_tokens": 5216,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L23",
+       "rev": 4,
+       "region": "east",
+       "units": 8,
+       "void": false
+      },
+      {
+       "lot": "L26",
+       "rev": 5,
+       "region": "west",
+       "units": 13,
+       "void": false
+      },
+      {
+       "lot": "L25",
+       "rev": 3,
+       "region": "east",
+       "units": 3,
+       "void": true
+      }
+     ],
+     "next": "2d5f6fad2ea"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_199b1849b86b260b18af68e5fb8676d1_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"2d5f6fad2ea\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 5528,
+    "completion_tokens": 33,
+    "total_tokens": 5561,
+    "prompt_tokens_details": {
+     "cached_tokens": 5376,
+     "prefix_tokens": 5376,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L29",
+       "rev": 5,
+       "region": "west",
+       "units": 2,
+       "void": true
+      },
+      {
+       "lot": "L19",
+       "rev": 1,
+       "region": "east",
+       "units": 12,
+       "void": false
+      },
+      {
+       "lot": "L32",
+       "rev": 2,
+       "region": "north",
+       "units": 5,
+       "void": false
+      }
+     ],
+     "next": "3ee74db345f"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_82bc7c758659b938e34bcb38297c5093_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"3ee74db345f\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 5689,
+    "completion_tokens": 34,
+    "total_tokens": 5723,
+    "prompt_tokens_details": {
+     "cached_tokens": 5536,
+     "prefix_tokens": 5536,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L25",
+       "rev": 5,
+       "region": "north",
+       "units": 10,
+       "void": false
+      },
+      {
+       "lot": "L32",
+       "rev": 1,
+       "region": "west",
+       "units": 18,
+       "void": false
+      },
+      {
+       "lot": "L21",
+       "rev": 4,
+       "region": "west",
+       "units": 3,
+       "void": false
+      }
+     ],
+     "next": "c555729d488"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_8dddd8d04bff91a73f9adb339331229a_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"c555729d488\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 5854,
+    "completion_tokens": 36,
+    "total_tokens": 5890,
+    "prompt_tokens_details": {
+     "cached_tokens": 5696,
+     "prefix_tokens": 5696,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L10",
+       "rev": 5,
+       "region": "west",
+       "units": 12,
+       "void": false
+      },
+      {
+       "lot": "L15",
+       "rev": 3,
+       "region": "north",
+       "units": 2,
+       "void": false
+      },
+      {
+       "lot": "L10",
+       "rev": 3,
+       "region": "west",
+       "units": 15,
+       "void": false
+      }
+     ],
+     "next": "d7ef89c448f"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_c350be0fd4e0634effe5ae58d8040ca8_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"d7ef89c448f\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 6020,
+    "completion_tokens": 35,
+    "total_tokens": 6055,
+    "prompt_tokens_details": {
+     "cached_tokens": 5888,
+     "prefix_tokens": 5888,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L26",
+       "rev": 3,
+       "region": "east",
+       "units": 2,
+       "void": false
+      },
+      {
+       "lot": "L24",
+       "rev": 1,
+       "region": "north",
+       "units": 4,
+       "void": false
+      },
+      {
+       "lot": "L28",
+       "rev": 1,
+       "region": "west",
+       "units": 16,
+       "void": false
+      }
+     ],
+     "next": "e2d761fe598"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_7a08a852cde8dcf9e2d5cb225b6b8208_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"e2d761fe598\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 6184,
+    "completion_tokens": 35,
+    "total_tokens": 6219,
+    "prompt_tokens_details": {
+     "cached_tokens": 6048,
+     "prefix_tokens": 6048,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L27",
+       "rev": 2,
+       "region": "north",
+       "units": 17,
+       "void": false
+      },
+      {
+       "lot": "L30",
+       "rev": 4,
+       "region": "east",
+       "units": 9,
+       "void": true
+      },
+      {
+       "lot": "L33",
+       "rev": 4,
+       "region": "north",
+       "units": 6,
+       "void": true
+      }
+     ],
+     "next": "df0d276a21d"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_6182ead3474d7914128085f3ffbdef1c_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"df0d276a21d\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 6348,
+    "completion_tokens": 35,
+    "total_tokens": 6383,
+    "prompt_tokens_details": {
+     "cached_tokens": 6208,
+     "prefix_tokens": 6208,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L11",
+       "rev": 2,
+       "region": "west",
+       "units": 4,
+       "void": false
+      },
+      {
+       "lot": "L14",
+       "rev": 5,
+       "region": "north",
+       "units": 6,
+       "void": true
+      },
+      {
+       "lot": "L29",
+       "rev": 4,
+       "region": "north",
+       "units": 2,
+       "void": false
+      }
+     ],
+     "next": "8c5a1ebc85c"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_94a3e78a3455d63031331370b11a351f_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"8c5a1ebc85c\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 6511,
+    "completion_tokens": 35,
+    "total_tokens": 6546,
+    "prompt_tokens_details": {
+     "cached_tokens": 6368,
+     "prefix_tokens": 6368,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L31",
+       "rev": 1,
+       "region": "east",
+       "units": 2,
+       "void": false
+      },
+      {
+       "lot": "L17",
+       "rev": 4,
+       "region": "north",
+       "units": 6,
+       "void": false
+      },
+      {
+       "lot": "L22",
+       "rev": 4,
+       "region": "north",
+       "units": 14,
+       "void": true
+      }
+     ],
+     "next": "18ab8a26b10"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_5133381268ed16f583ef1938ae1bf8ed_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"18ab8a26b10\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 6675,
+    "completion_tokens": 35,
+    "total_tokens": 6710,
+    "prompt_tokens_details": {
+     "cached_tokens": 6528,
+     "prefix_tokens": 6528,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L10",
+       "rev": 1,
+       "region": "east",
+       "units": 8,
+       "void": false
+      },
+      {
+       "lot": "L32",
+       "rev": 4,
+       "region": "west",
+       "units": 15,
+       "void": false
+      },
+      {
+       "lot": "L18",
+       "rev": 3,
+       "region": "west",
+       "units": 13,
+       "void": false
+      }
+     ],
+     "next": "0bd9139f36a"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_75eb26621ab5693f48040306462ecd85_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"0bd9139f36a\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 6840,
+    "completion_tokens": 35,
+    "total_tokens": 6875,
+    "prompt_tokens_details": {
+     "cached_tokens": 6688,
+     "prefix_tokens": 6688,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L26",
+       "rev": 4,
+       "region": "east",
+       "units": 16,
+       "void": false
+      },
+      {
+       "lot": "L33",
+       "rev": 1,
+       "region": "north",
+       "units": 3,
+       "void": false
+      },
+      {
+       "lot": "L18",
+       "rev": 2,
+       "region": "west",
+       "units": 10,
+       "void": false
+      }
+     ],
+     "next": "d6e17dc00e1"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_bb88125688aa95e1c975295546c69cd9_0",
+      "type": "function",
+      "function": {
+       "name": "page",
+       "arguments": "{\"cursor\":\"d6e17dc00e1\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 7005,
+    "completion_tokens": 35,
+    "total_tokens": 7040,
+    "prompt_tokens_details": {
+     "cached_tokens": 6848,
+     "prefix_tokens": 6848,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "events": [
+      {
+       "lot": "L25",
+       "rev": 4,
+       "region": "north",
+       "units": 3,
+       "void": false
+      },
+      {
+       "lot": "L16",
+       "rev": 1,
+       "region": "north",
+       "units": 11,
+       "void": false
+      },
+      {
+       "lot": "L27",
+       "rev": 5,
+       "region": "north",
+       "units": 14,
+       "void": false
+      }
+     ],
+     "next": null,
+     "seal": "245df3b58a4"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_b87605381127a8c191dec57b5ee073b3_0",
+      "type": "function",
+      "function": {
+       "name": "close_journal",
+       "arguments": "{\"north\":193,\"west\":151,\"east\":191,\"live\":33,\"first\":\"80829da9bbc\",\"last\":\"245df3b58a4\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 7176,
+    "completion_tokens": 110,
+    "total_tokens": 7286,
+    "prompt_tokens_details": {
+     "cached_tokens": 7008,
+     "prefix_tokens": 7008,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "receipt": "CLS-f49545bbfce"
+    }
+   ]
+  },
+  {
+   "message": {
+    "role": "assistant",
+    "content": "CLS-f49545bbfce"
+   },
+   "usage": {
+    "prompt_tokens": 7317,
+    "completion_tokens": 10,
+    "total_tokens": 7327,
+    "prompt_tokens_details": {
+     "cached_tokens": 7264,
+     "prefix_tokens": 7264,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": []
+  }
+ ]
+}

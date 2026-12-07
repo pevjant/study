@@ -1,0 +1,25 @@
+STOP 17288
+STOP 32372
+STOP-ENGINE 6608
+START cfg=baseline-before-config.json pid=2480 rc=0
+{"arm": "baseline-before", "runs": 12, "mean_e2e": 62.19165749233449, "median_e2e": 63.45181624696946, "aggregate_e2e": 61.07597958824003, "mean_decode": 68.35, "mean_prompt_ms": 547.5083333333333, "correct": 14, "total": 14}
+STOP 2480
+STOP 23512
+STOP-ENGINE 39168
+START cfg=pcie-auto-config.json pid=3308 rc=0
+{"arm": "pcie-auto", "runs": 12, "mean_e2e": 62.84274116734389, "median_e2e": 63.09308850824402, "aggregate_e2e": 61.74033760099462, "mean_decode": 69.225, "mean_prompt_ms": 547.675, "correct": 14, "total": 14}
+STOP 3308
+STOP 44348
+STOP-ENGINE 23348
+START cfg=adapt-async-config.json pid=14404 rc=0
+{"arm": "adapt-async", "runs": 12, "mean_e2e": 72.1516526192216, "median_e2e": 69.12089851512442, "aggregate_e2e": 70.86044730896305, "mean_decode": 80.69166666666666, "mean_prompt_ms": 539.1333333333333, "correct": 14, "total": 14}
+STOP 14404
+STOP 15256
+STOP-ENGINE 17552
+START cfg=baseline-after-config.json pid=26092 rc=0
+{"arm": "baseline-after", "runs": 12, "mean_e2e": 61.75843843825132, "median_e2e": 62.905920758511236, "aggregate_e2e": 60.64796738475181, "mean_decode": 67.8, "mean_prompt_ms": 542.2666666666667, "correct": 14, "total": 14}
+STOP 26092
+STOP 47796
+STOP-ENGINE 29960
+START cfg=strata-nvfp4.json pid=32132 rc=0
+COMPARISON_COMPLETE_PRODUCTION_RESTORED

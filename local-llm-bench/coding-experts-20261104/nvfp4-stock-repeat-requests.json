@@ -1,0 +1,443 @@
+[
+  {
+    "started": 1793715736.4611213,
+    "wall": 8.509720500002004,
+    "tokens": 384,
+    "e2e": 45.12486632197962,
+    "decode": 48.8,
+    "prompt_ms": 614.4,
+    "prompt_tokens": 38,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental UTF-8 Log Reader with Rotation Handling.\n\nThis module provides a robust log reader that:\n1. Reads logs incrementally (tracks position between reads)\n2. Handles UTF-8 encoding properly, including partial multi-byte characters\n3. Detects and handles log rotation (file truncation or replacement)\n4. Provides clear error handling for various failure modes\n\nThe reader maintains state about the current file inode, size, and byte offset\nto detect when a log file has been rotated (truncated or replaced).\n\"\"\"\n\nimport os\nimport stat\nimport errno\nfrom typing import Optional, List, Tuple\n\n\nclass LogRotationError(Exception):\n    \"\"\"Raised when an unrecoverable rotation error occurs.\"\"\"\n    pass\n\n\nclass LogReadError(Exception):\n    \"\"\"Raised when a log read operation fails.\"\"\"\n    pass\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental UTF-8 log reader with rotation handling.\n    \n    This class reads log files incrementally, maintaining state between calls\n    to `read_lines()`. It detects log rotation by monitoring the file's inode\n    and size. When rotation is detected, it resets its position appropriately.\n    \n    Attributes:\n        filepath: Path to the log file being read.\n        _file_handle: The open file handle (None if not currently open).\n        _inode: The inode number of the currently tracked file.\n        _offset: Current byte offset in the file.\n        _buffer: Buffer for incomplete UTF-8 sequences at the end of a read chunk.\n        _partial_line: Buffer for an incomplete line (no newline yet).\n    \"\"\"\n    \n    def __init__(self, filepath: str):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n        Args:\n            filepath: Path to the",
+    "response": {
+      "id": "chatcmpl-fe1b88d3dd2b4038867c39da",
+      "object": "chat.completion",
+      "created": 1793715736,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental UTF-8 Log Reader with Rotation Handling.\n\nThis module provides a robust log reader that:\n1. Reads logs incrementally (tracks position between reads)\n2. Handles UTF-8 encoding properly, including partial multi-byte characters\n3. Detects and handles log rotation (file truncation or replacement)\n4. Provides clear error handling for various failure modes\n\nThe reader maintains state about the current file inode, size, and byte offset\nto detect when a log file has been rotated (truncated or replaced).\n\"\"\"\n\nimport os\nimport stat\nimport errno\nfrom typing import Optional, List, Tuple\n\n\nclass LogRotationError(Exception):\n    \"\"\"Raised when an unrecoverable rotation error occurs.\"\"\"\n    pass\n\n\nclass LogReadError(Exception):\n    \"\"\"Raised when a log read operation fails.\"\"\"\n    pass\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental UTF-8 log reader with rotation handling.\n    \n    This class reads log files incrementally, maintaining state between calls\n    to `read_lines()`. It detects log rotation by monitoring the file's inode\n    and size. When rotation is detected, it resets its position appropriately.\n    \n    Attributes:\n        filepath: Path to the log file being read.\n        _file_handle: The open file handle (None if not currently open).\n        _inode: The inode number of the currently tracked file.\n        _offset: Current byte offset in the file.\n        _buffer: Buffer for incomplete UTF-8 sequences at the end of a read chunk.\n        _partial_line: Buffer for an incomplete line (no newline yet).\n    \"\"\"\n    \n    def __init__(self, filepath: str):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n        Args:\n            filepath: Path to the"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 384,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 38,
+        "prompt_ms": 614.4,
+        "prompt_per_token_ms": 16.168,
+        "prompt_per_second": 61.8,
+        "predicted_n": 384,
+        "predicted_ms": 7876.3,
+        "predicted_per_token_ms": 20.511,
+        "predicted_per_second": 48.8,
+        "draft_n": 328,
+        "draft_n_accepted": 231
+      }
+    }
+  },
+  {
+    "started": 1793715744.9714592,
+    "wall": 8.638482299997122,
+    "tokens": 384,
+    "e2e": 44.45225291485843,
+    "decode": 48.5,
+    "prompt_ms": 686.5,
+    "prompt_tokens": 36,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\npackage com.example.paginatedloader\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicBoolean\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * Represents a page of data with metadata for pagination.\n */\ndata class Page<T>(\n    val items: List<T>,\n    val pageNumber: Int,\n    val hasNextPage: Boolean,\n    val totalItems: Int? = null\n)\n\n/**\n * State sealed class representing the current state of the paginated loader.\n */\nsealed class LoaderState<out T> {\n    object Idle : LoaderState<Nothing>()\n    data class Loading<T>(val page: Page<T>? = null, val isLoadingMore: Boolean = false) : LoaderState<T>()\n    data class Success<T>(val page: Page<T>) : LoaderState<T>()\n    data class Error(val throwable: Throwable, val retryable: Boolean = true) : LoaderState<Nothing>()\n}\n\n/**\n * Interface for fetching a specific page of data.\n */\ninterface PageFetcher<T> {\n    suspend fun fetchPage(pageNumber: Int): Page<T>\n}\n\n/**\n * Lifecycle-safe paginated data loader with cancellation, retry boundaries, and proper coroutine management.\n * \n * Features:\n * - Cancellation support via Job hierarchy\n * - Retry logic with exponential backoff and max retries\n * - Lifecycle awareness (can be tied to a lifecycle owner)\n * - Thread-safe state updates\n * - Proper cleanup on destroy\n */\nclass PaginatedLoader<T>(\n    private val pageFetcher: PageFetcher<T>,\n    private val scope: CoroutineScope,\n    private val initialPageNumber: Int = 1,\n    private val maxRetries: Int = 3,\n    private val retryDelayMs: Long",
+    "response": {
+      "id": "chatcmpl-bfa5877ce07c493a97744c5e",
+      "object": "chat.completion",
+      "created": 1793715744,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\npackage com.example.paginatedloader\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicBoolean\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * Represents a page of data with metadata for pagination.\n */\ndata class Page<T>(\n    val items: List<T>,\n    val pageNumber: Int,\n    val hasNextPage: Boolean,\n    val totalItems: Int? = null\n)\n\n/**\n * State sealed class representing the current state of the paginated loader.\n */\nsealed class LoaderState<out T> {\n    object Idle : LoaderState<Nothing>()\n    data class Loading<T>(val page: Page<T>? = null, val isLoadingMore: Boolean = false) : LoaderState<T>()\n    data class Success<T>(val page: Page<T>) : LoaderState<T>()\n    data class Error(val throwable: Throwable, val retryable: Boolean = true) : LoaderState<Nothing>()\n}\n\n/**\n * Interface for fetching a specific page of data.\n */\ninterface PageFetcher<T> {\n    suspend fun fetchPage(pageNumber: Int): Page<T>\n}\n\n/**\n * Lifecycle-safe paginated data loader with cancellation, retry boundaries, and proper coroutine management.\n * \n * Features:\n * - Cancellation support via Job hierarchy\n * - Retry logic with exponential backoff and max retries\n * - Lifecycle awareness (can be tied to a lifecycle owner)\n * - Thread-safe state updates\n * - Proper cleanup on destroy\n */\nclass PaginatedLoader<T>(\n    private val pageFetcher: PageFetcher<T>,\n    private val scope: CoroutineScope,\n    private val initialPageNumber: Int = 1,\n    private val maxRetries: Int = 3,\n    private val retryDelayMs: Long"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 36,
+        "prompt_ms": 686.5,
+        "prompt_per_token_ms": 19.069,
+        "prompt_per_second": 52.4,
+        "predicted_n": 384,
+        "predicted_ms": 7925.4,
+        "predicted_per_token_ms": 20.639,
+        "predicted_per_second": 48.5,
+        "draft_n": 338,
+        "draft_n_accepted": 248
+      }
+    }
+  },
+  {
+    "started": 1793715753.610477,
+    "wall": 9.224465499999496,
+    "tokens": 384,
+    "e2e": 41.62842822709034,
+    "decode": 45.2,
+    "prompt_ms": 702.8,
+    "prompt_tokens": 36,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```typescript\n/**\n * Dependency-aware job scheduler with cycle detection, concurrency limits, and failure handling.\n */\n\nexport interface Job<T = any> {\n  id: string;\n  name?: string;\n  dependencies: string[]; // IDs of jobs that must complete successfully before this one runs\n  execute: () => Promise<T>;\n  retries?: number; // Number of retry attempts on failure (default: 0)\n  timeoutMs?: number; // Timeout in milliseconds for the job execution (default: no timeout)\n}\n\nexport type JobStatus = 'pending' | 'running' | 'success' | 'failed' | 'skipped';\n\nexport interface JobResult<T = any> {\n  jobId: string;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  startTime?: number;\n  endTime?: number;\n  attempts?: number;\n}\n\nexport interface SchedulerOptions {\n  maxConcurrency?: number; // Maximum number of jobs running concurrently (default: Infinity)\n  defaultRetries?: number; // Default retry count for jobs without explicit retries (default: 0)\n  defaultTimeoutMs?: number; // Default timeout in ms for jobs without explicit timeout (default: undefined)\n}\n\nexport class CycleDetectedError extends Error {\n  public readonly cycle: string[];\n\n  constructor(cycle: string[]) {\n    super(`Cycle detected in job dependencies: ${cycle.join(' -> ')}`);\n    this.name = 'CycleDetectedError';\n    this.cycle = cycle;\n  }\n}\n\nexport class JobScheduler<T = any> {\n  private jobs: Map<string, Job<T>> = new Map();\n  private results: Map<string, JobResult<T>> = new Map();\n  private status: Map",
+    "response": {
+      "id": "chatcmpl-e7a6ada4c4804c679e1e4e90",
+      "object": "chat.completion",
+      "created": 1793715753,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\n/**\n * Dependency-aware job scheduler with cycle detection, concurrency limits, and failure handling.\n */\n\nexport interface Job<T = any> {\n  id: string;\n  name?: string;\n  dependencies: string[]; // IDs of jobs that must complete successfully before this one runs\n  execute: () => Promise<T>;\n  retries?: number; // Number of retry attempts on failure (default: 0)\n  timeoutMs?: number; // Timeout in milliseconds for the job execution (default: no timeout)\n}\n\nexport type JobStatus = 'pending' | 'running' | 'success' | 'failed' | 'skipped';\n\nexport interface JobResult<T = any> {\n  jobId: string;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  startTime?: number;\n  endTime?: number;\n  attempts?: number;\n}\n\nexport interface SchedulerOptions {\n  maxConcurrency?: number; // Maximum number of jobs running concurrently (default: Infinity)\n  defaultRetries?: number; // Default retry count for jobs without explicit retries (default: 0)\n  defaultTimeoutMs?: number; // Default timeout in ms for jobs without explicit timeout (default: undefined)\n}\n\nexport class CycleDetectedError extends Error {\n  public readonly cycle: string[];\n\n  constructor(cycle: string[]) {\n    super(`Cycle detected in job dependencies: ${cycle.join(' -> ')}`);\n    this.name = 'CycleDetectedError';\n    this.cycle = cycle;\n  }\n}\n\nexport class JobScheduler<T = any> {\n  private jobs: Map<string, Job<T>> = new Map();\n  private results: Map<string, JobResult<T>> = new Map();\n  private status: Map"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 36,
+        "prompt_ms": 702.8,
+        "prompt_per_token_ms": 19.522,
+        "prompt_per_second": 51.2,
+        "predicted_n": 384,
+        "predicted_ms": 8495.9,
+        "predicted_per_token_ms": 22.125,
+        "predicted_per_second": 45.2,
+        "draft_n": 367,
+        "draft_n_accepted": 284
+      }
+    }
+  },
+  {
+    "started": 1793715762.8354928,
+    "wall": 9.712364999999409,
+    "tokens": 384,
+    "e2e": 39.53722908890094,
+    "decode": 40.7,
+    "prompt_ms": 261.8,
+    "prompt_tokens": 38,
+    "cached_tokens": 31,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental UTF-8 Log Reader with Rotation Handling.\n\nThis module provides a robust log reader that:\n1. Reads logs incrementally (tracks position between reads)\n2. Handles UTF-8 encoding properly, including partial multi-byte characters\n3. Detects and handles log rotation (file truncation or replacement)\n4. Provides clear error handling for various failure modes\n\nThe reader maintains state about the current file inode/size to detect rotation.\n\"\"\"\n\nimport os\nimport stat\nimport time\nfrom typing import Optional, List, Tuple\n\n\nclass LogRotationError(Exception):\n    \"\"\"Raised when log rotation is detected and cannot be handled gracefully.\"\"\"\n    pass\n\n\nclass LogReadError(Exception):\n    \"\"\"Raised when an error occurs during log reading.\"\"\"\n    pass\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental UTF-8 log reader with rotation detection.\n    \n    This class reads a log file incrementally, maintaining the read position\n    between calls to `read()`. It detects log rotation by monitoring the file's\n    inode and size. When rotation is detected, it can either reset to the beginning\n    of the new file or raise an error, depending on configuration.\n    \n    Attributes:\n        filepath: Path to the log file.\n        handle_rotation: If True, automatically resets position when rotation is\n                         detected. If False, raises LogRotationError.\n        encoding: The text encoding to use (default: 'utf-8').\n        errors: Error handling scheme for decoding (default: 'replace').\n    \"\"\"\n    \n    def __init__(\n        self,\n        filepath: str,\n        handle_rotation: bool = True,\n        encoding: str = \"utf-8\",\n        errors: str = \"replace\"\n    ):\n        \"\"\"\n       ",
+    "response": {
+      "id": "chatcmpl-364ada8f809246ecac045eb3",
+      "object": "chat.completion",
+      "created": 1793715762,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental UTF-8 Log Reader with Rotation Handling.\n\nThis module provides a robust log reader that:\n1. Reads logs incrementally (tracks position between reads)\n2. Handles UTF-8 encoding properly, including partial multi-byte characters\n3. Detects and handles log rotation (file truncation or replacement)\n4. Provides clear error handling for various failure modes\n\nThe reader maintains state about the current file inode/size to detect rotation.\n\"\"\"\n\nimport os\nimport stat\nimport time\nfrom typing import Optional, List, Tuple\n\n\nclass LogRotationError(Exception):\n    \"\"\"Raised when log rotation is detected and cannot be handled gracefully.\"\"\"\n    pass\n\n\nclass LogReadError(Exception):\n    \"\"\"Raised when an error occurs during log reading.\"\"\"\n    pass\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental UTF-8 log reader with rotation detection.\n    \n    This class reads a log file incrementally, maintaining the read position\n    between calls to `read()`. It detects log rotation by monitoring the file's\n    inode and size. When rotation is detected, it can either reset to the beginning\n    of the new file or raise an error, depending on configuration.\n    \n    Attributes:\n        filepath: Path to the log file.\n        handle_rotation: If True, automatically resets position when rotation is\n                         detected. If False, raises LogRotationError.\n        encoding: The text encoding to use (default: 'utf-8').\n        errors: Error handling scheme for decoding (default: 'replace').\n    \"\"\"\n    \n    def __init__(\n        self,\n        filepath: str,\n        handle_rotation: bool = True,\n        encoding: str = \"utf-8\",\n        errors: str = \"replace\"\n    ):\n        \"\"\"\n       "
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 384,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      },
+      "timings": {
+        "cache_n": 31,
+        "prompt_n": 7,
+        "prompt_ms": 261.8,
+        "prompt_per_token_ms": 37.4,
+        "prompt_per_second": 26.7,
+        "predicted_n": 384,
+        "predicted_ms": 9432.2,
+        "predicted_per_token_ms": 24.563,
+        "predicted_per_second": 40.7,
+        "draft_n": 334,
+        "draft_n_accepted": 233
+      }
+    }
+  },
+  {
+    "started": 1793715772.5484881,
+    "wall": 7.918911600001593,
+    "tokens": 384,
+    "e2e": 48.49151239419351,
+    "decode": 50.1,
+    "prompt_ms": 236.1,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```kotlin\npackage com.example.paginatedloader\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicBoolean\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * Represents a page of data with metadata for pagination.\n */\ndata class Page<T>(\n    val items: List<T>,\n    val pageNumber: Int,\n    val hasNextPage: Boolean,\n    val totalItems: Int? = null\n)\n\n/**\n * State sealed class representing the current state of the paginated loader.\n */\nsealed class LoaderState<out T> {\n    object Idle : LoaderState<Nothing>()\n    data class Loading<T>(val currentPage: Int) : LoaderState<T>()\n    data class Success<T>(val page: Page<T>) : LoaderState<T>()\n    data class Error(val throwable: Throwable, val retryCount: Int) : LoaderState<Nothing>()\n}\n\n/**\n * Configuration for the paginated loader.\n */\ndata class PaginationConfig(\n    val pageSize: Int = 20,\n    val maxRetries: Int = 3,\n    val initialDelayMs: Long = 1000L,\n    val backoffMultiplier: Double = 2.0,\n    val maxDelayMs: Long = 30_000L\n)\n\n/**\n * A lifecycle-safe paginated data loader with cancellation and retry boundaries.\n * \n * This loader manages fetching pages of data asynchronously, handling retries\n * with exponential backoff, and ensuring proper cancellation when the associated\n * lifecycle is destroyed or when a new load request supersedes an old one.\n */\nclass PaginatedLoader<T>(\n    private val fetchPage: suspend (pageNumber: Int, pageSize: Int) -> Page<T>,\n    private val config: Pagination",
+    "response": {
+      "id": "chatcmpl-9cde9b1b617c43b5b37fba84",
+      "object": "chat.completion",
+      "created": 1793715772,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\npackage com.example.paginatedloader\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicBoolean\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * Represents a page of data with metadata for pagination.\n */\ndata class Page<T>(\n    val items: List<T>,\n    val pageNumber: Int,\n    val hasNextPage: Boolean,\n    val totalItems: Int? = null\n)\n\n/**\n * State sealed class representing the current state of the paginated loader.\n */\nsealed class LoaderState<out T> {\n    object Idle : LoaderState<Nothing>()\n    data class Loading<T>(val currentPage: Int) : LoaderState<T>()\n    data class Success<T>(val page: Page<T>) : LoaderState<T>()\n    data class Error(val throwable: Throwable, val retryCount: Int) : LoaderState<Nothing>()\n}\n\n/**\n * Configuration for the paginated loader.\n */\ndata class PaginationConfig(\n    val pageSize: Int = 20,\n    val maxRetries: Int = 3,\n    val initialDelayMs: Long = 1000L,\n    val backoffMultiplier: Double = 2.0,\n    val maxDelayMs: Long = 30_000L\n)\n\n/**\n * A lifecycle-safe paginated data loader with cancellation and retry boundaries.\n * \n * This loader manages fetching pages of data asynchronously, handling retries\n * with exponential backoff, and ensuring proper cancellation when the associated\n * lifecycle is destroyed or when a new load request supersedes an old one.\n */\nclass PaginatedLoader<T>(\n    private val fetchPage: suspend (pageNumber: Int, pageSize: Int) -> Page<T>,\n    private val config: Pagination"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 236.1,
+        "prompt_per_token_ms": 33.729,
+        "prompt_per_second": 29.6,
+        "predicted_n": 384,
+        "predicted_ms": 7671.9,
+        "predicted_per_token_ms": 19.979,
+        "predicted_per_second": 50.1,
+        "draft_n": 326,
+        "draft_n_accepted": 259
+      }
+    }
+  },
+  {
+    "started": 1793715780.4679828,
+    "wall": 7.661004099998536,
+    "tokens": 384,
+    "e2e": 50.12397787387601,
+    "decode": 51.8,
+    "prompt_ms": 226.2,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```typescript\n/**\n * Dependency-aware job scheduler with cycle detection, concurrency limits, and failure handling.\n */\n\nexport interface Job<T = any> {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<T>;\n  retries?: number;\n  retryDelayMs?: number;\n}\n\nexport type JobStatus = 'pending' | 'running' | 'completed' | 'failed' | 'skipped';\n\nexport interface JobResult<T = any> {\n  jobId: string;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n}\n\nexport interface SchedulerOptions {\n  maxConcurrency?: number;\n  defaultRetries?: number;\n  defaultRetryDelayMs?: number;\n}\n\ninterface InternalJobState<T = any> {\n  job: Job<T>;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n  resolve?: (result: JobResult<T>) => void;\n  reject?: (error: Error) => void;\n}\n\nexport class DependencyScheduler {\n  private jobs: Map<string, InternalJobState> = new Map();\n  private maxConcurrency: number;\n  private defaultRetries: number;\n  private defaultRetryDelayMs: number;\n  private runningCount: number = 0;\n  private waitingQueue: string[] = [];\n  private completedJobs: Set<string> = new Set();\n  private failedJobs: Set<string> = new Set();\n  private skippedJobs: Set<string> = new Set();\n\n  constructor(options: SchedulerOptions = {}) {\n    this.maxConcurrency = options.maxConcurrency ?? 5;\n    this.defaultRetries = options.defaultRetries",
+    "response": {
+      "id": "chatcmpl-0959881c221043098920e10f",
+      "object": "chat.completion",
+      "created": 1793715780,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\n/**\n * Dependency-aware job scheduler with cycle detection, concurrency limits, and failure handling.\n */\n\nexport interface Job<T = any> {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<T>;\n  retries?: number;\n  retryDelayMs?: number;\n}\n\nexport type JobStatus = 'pending' | 'running' | 'completed' | 'failed' | 'skipped';\n\nexport interface JobResult<T = any> {\n  jobId: string;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n}\n\nexport interface SchedulerOptions {\n  maxConcurrency?: number;\n  defaultRetries?: number;\n  defaultRetryDelayMs?: number;\n}\n\ninterface InternalJobState<T = any> {\n  job: Job<T>;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n  resolve?: (result: JobResult<T>) => void;\n  reject?: (error: Error) => void;\n}\n\nexport class DependencyScheduler {\n  private jobs: Map<string, InternalJobState> = new Map();\n  private maxConcurrency: number;\n  private defaultRetries: number;\n  private defaultRetryDelayMs: number;\n  private runningCount: number = 0;\n  private waitingQueue: string[] = [];\n  private completedJobs: Set<string> = new Set();\n  private failedJobs: Set<string> = new Set();\n  private skippedJobs: Set<string> = new Set();\n\n  constructor(options: SchedulerOptions = {}) {\n    this.maxConcurrency = options.maxConcurrency ?? 5;\n    this.defaultRetries = options.defaultRetries"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 226.2,
+        "prompt_per_token_ms": 32.314,
+        "prompt_per_second": 30.9,
+        "predicted_n": 384,
+        "predicted_ms": 7414.8,
+        "predicted_per_token_ms": 19.309,
+        "predicted_per_second": 51.8,
+        "draft_n": 341,
+        "draft_n_accepted": 281
+      }
+    }
+  },
+  {
+    "started": 1793715788.1296644,
+    "wall": 9.94759790000171,
+    "tokens": 384,
+    "e2e": 38.60228407502619,
+    "decode": 39.7,
+    "prompt_ms": 244.6,
+    "prompt_tokens": 38,
+    "cached_tokens": 31,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental UTF-8 Log Reader with Rotation Handling.\n\nThis module provides a robust log reader that:\n1. Reads logs incrementally (tracks position between reads)\n2. Handles UTF-8 encoding properly, including partial multi-byte characters\n3. Detects and handles log rotation (file truncation or replacement)\n4. Provides clear error handling for various failure modes\n\nThe reader maintains state about the current file inode, size, and byte offset\nto detect when a log file has been rotated (truncated or replaced).\n\"\"\"\n\nimport os\nimport stat\nimport errno\nfrom typing import Optional, List, Tuple\n\n\nclass LogRotationError(Exception):\n    \"\"\"Raised when an unrecoverable rotation error occurs.\"\"\"\n    pass\n\n\nclass LogReadError(Exception):\n    \"\"\"Raised when a read error occurs that cannot be recovered.\"\"\"\n    pass\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental UTF-8 log reader with rotation handling.\n    \n    This class reads lines from a log file incrementally, maintaining its\n    position between calls to `read_lines()`. It detects log rotation by\n    monitoring the file's inode and size. When rotation is detected, it\n    resets its position appropriately.\n    \n    Attributes:\n        filepath: Path to the log file.\n        encoding: Text encoding (default 'utf-8').\n        errors: Error handling mode for decoding (default 'replace').\n        max_line_length: Maximum allowed line length in bytes (0 = unlimited).\n    \"\"\"\n    \n    def __init__(\n        self,\n        filepath: str,\n        encoding: str = \"utf-8\",\n        errors: str = \"replace\",\n        max_line_length: int = 0,\n    ):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n",
+    "response": {
+      "id": "chatcmpl-679dd0a5c36b4974983e060a",
+      "object": "chat.completion",
+      "created": 1793715788,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental UTF-8 Log Reader with Rotation Handling.\n\nThis module provides a robust log reader that:\n1. Reads logs incrementally (tracks position between reads)\n2. Handles UTF-8 encoding properly, including partial multi-byte characters\n3. Detects and handles log rotation (file truncation or replacement)\n4. Provides clear error handling for various failure modes\n\nThe reader maintains state about the current file inode, size, and byte offset\nto detect when a log file has been rotated (truncated or replaced).\n\"\"\"\n\nimport os\nimport stat\nimport errno\nfrom typing import Optional, List, Tuple\n\n\nclass LogRotationError(Exception):\n    \"\"\"Raised when an unrecoverable rotation error occurs.\"\"\"\n    pass\n\n\nclass LogReadError(Exception):\n    \"\"\"Raised when a read error occurs that cannot be recovered.\"\"\"\n    pass\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental UTF-8 log reader with rotation handling.\n    \n    This class reads lines from a log file incrementally, maintaining its\n    position between calls to `read_lines()`. It detects log rotation by\n    monitoring the file's inode and size. When rotation is detected, it\n    resets its position appropriately.\n    \n    Attributes:\n        filepath: Path to the log file.\n        encoding: Text encoding (default 'utf-8').\n        errors: Error handling mode for decoding (default 'replace').\n        max_line_length: Maximum allowed line length in bytes (0 = unlimited).\n    \"\"\"\n    \n    def __init__(\n        self,\n        filepath: str,\n        encoding: str = \"utf-8\",\n        errors: str = \"replace\",\n        max_line_length: int = 0,\n    ):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 384,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 31
+        }
+      },
+      "timings": {
+        "cache_n": 31,
+        "prompt_n": 7,
+        "prompt_ms": 244.6,
+        "prompt_per_token_ms": 34.943,
+        "prompt_per_second": 28.6,
+        "predicted_n": 384,
+        "predicted_ms": 9683.1,
+        "predicted_per_token_ms": 25.216,
+        "predicted_per_second": 39.7,
+        "draft_n": 333,
+        "draft_n_accepted": 238
+      }
+    }
+  },
+  {
+    "started": 1793715798.0780888,
+    "wall": 8.091102400001546,
+    "tokens": 384,
+    "e2e": 47.459540247559666,
+    "decode": 48.8,
+    "prompt_ms": 217.9,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```kotlin\npackage com.example.paginatedloader\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicBoolean\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * Represents a page of data with metadata for pagination.\n */\ndata class Page<T>(\n    val items: List<T>,\n    val pageNumber: Int,\n    val hasNextPage: Boolean,\n    val totalItems: Int? = null\n)\n\n/**\n * State sealed class representing the current state of the paginated loader.\n */\nsealed class LoaderState<out T> {\n    object Idle : LoaderState<Nothing>()\n    data class Loading<T>(val page: Page<T>? = null, val isLoadingMore: Boolean = false) : LoaderState<T>()\n    data class Success<T>(val page: Page<T>) : LoaderState<T>()\n    data class Error<T>(val throwable: Throwable, val lastPage: Page<T>? = null) : LoaderState<T>()\n}\n\n/**\n * Interface for fetching a specific page of data.\n */\ninterface PageFetcher<T> {\n    suspend fun fetchPage(pageNumber: Int): Page<T>\n}\n\n/**\n * Lifecycle-safe paginated data loader with cancellation, retry boundaries, and proper cleanup.\n * \n * Features:\n * - Cancellation support via coroutine scope tied to lifecycle\n * - Retry logic with configurable max retries and backoff\n * - Thread-safe state management\n * - Proper cleanup on destroy\n */\nclass PaginatedDataLoader<T>(\n    private val pageFetcher: PageFetcher<T>,\n    private val scope: CoroutineScope,\n    private val initialPageNumber: Int = 1,\n    private val maxRetries: Int = 3,\n    private val retryDelayMs: Long = 1000L,",
+    "response": {
+      "id": "chatcmpl-983be07636744c79b9a144bf",
+      "object": "chat.completion",
+      "created": 1793715798,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\npackage com.example.paginatedloader\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicBoolean\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * Represents a page of data with metadata for pagination.\n */\ndata class Page<T>(\n    val items: List<T>,\n    val pageNumber: Int,\n    val hasNextPage: Boolean,\n    val totalItems: Int? = null\n)\n\n/**\n * State sealed class representing the current state of the paginated loader.\n */\nsealed class LoaderState<out T> {\n    object Idle : LoaderState<Nothing>()\n    data class Loading<T>(val page: Page<T>? = null, val isLoadingMore: Boolean = false) : LoaderState<T>()\n    data class Success<T>(val page: Page<T>) : LoaderState<T>()\n    data class Error<T>(val throwable: Throwable, val lastPage: Page<T>? = null) : LoaderState<T>()\n}\n\n/**\n * Interface for fetching a specific page of data.\n */\ninterface PageFetcher<T> {\n    suspend fun fetchPage(pageNumber: Int): Page<T>\n}\n\n/**\n * Lifecycle-safe paginated data loader with cancellation, retry boundaries, and proper cleanup.\n * \n * Features:\n * - Cancellation support via coroutine scope tied to lifecycle\n * - Retry logic with configurable max retries and backoff\n * - Thread-safe state management\n * - Proper cleanup on destroy\n */\nclass PaginatedDataLoader<T>(\n    private val pageFetcher: PageFetcher<T>,\n    private val scope: CoroutineScope,\n    private val initialPageNumber: Int = 1,\n    private val maxRetries: Int = 3,\n    private val retryDelayMs: Long = 1000L,"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 217.9,
+        "prompt_per_token_ms": 31.129,
+        "prompt_per_second": 32.1,
+        "predicted_n": 384,
+        "predicted_ms": 7869.4,
+        "predicted_per_token_ms": 20.493,
+        "predicted_per_second": 48.8,
+        "draft_n": 337,
+        "draft_n_accepted": 259
+      }
+    }
+  },
+  {
+    "started": 1793715806.1698937,
+    "wall": 7.736369300000661,
+    "tokens": 384,
+    "e2e": 49.63568634190811,
+    "decode": 51.3,
+    "prompt_ms": 232.8,
+    "prompt_tokens": 36,
+    "cached_tokens": 29,
+    "finish": "length",
+    "text": "```typescript\n/**\n * Dependency-aware job scheduler with cycle detection, concurrency limits, and failure handling.\n */\n\nexport interface Job<T = any> {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<T>;\n  retries?: number;\n  retryDelayMs?: number;\n}\n\nexport type JobStatus = 'pending' | 'running' | 'completed' | 'failed' | 'skipped';\n\nexport interface JobResult<T = any> {\n  jobId: string;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n}\n\nexport interface SchedulerOptions {\n  maxConcurrency?: number;\n  defaultRetries?: number;\n  defaultRetryDelayMs?: number;\n}\n\ninterface InternalJobState<T = any> {\n  job: Job<T>;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n  resolve?: (result: JobResult<T>) => void;\n  reject?: (error: Error) => void;\n}\n\nexport class DependencyScheduler {\n  private jobs: Map<string, InternalJobState> = new Map();\n  private maxConcurrency: number;\n  private defaultRetries: number;\n  private defaultRetryDelayMs: number;\n  private runningCount: number = 0;\n  private waitingQueue: string[] = [];\n  private completedJobs: Set<string> = new Set();\n  private failedJobs: Set<string> = new Set();\n\n  constructor(options: SchedulerOptions = {}) {\n    this.maxConcurrency = options.maxConcurrency ?? 5;\n    this.defaultRetries = options.defaultRetries ?? 0;\n    this.defaultRetryDelayMs = options",
+    "response": {
+      "id": "chatcmpl-654ff011eea845ddaa723e7b",
+      "object": "chat.completion",
+      "created": 1793715806,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\n/**\n * Dependency-aware job scheduler with cycle detection, concurrency limits, and failure handling.\n */\n\nexport interface Job<T = any> {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<T>;\n  retries?: number;\n  retryDelayMs?: number;\n}\n\nexport type JobStatus = 'pending' | 'running' | 'completed' | 'failed' | 'skipped';\n\nexport interface JobResult<T = any> {\n  jobId: string;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n}\n\nexport interface SchedulerOptions {\n  maxConcurrency?: number;\n  defaultRetries?: number;\n  defaultRetryDelayMs?: number;\n}\n\ninterface InternalJobState<T = any> {\n  job: Job<T>;\n  status: JobStatus;\n  result?: T;\n  error?: Error;\n  attempts: number;\n  resolve?: (result: JobResult<T>) => void;\n  reject?: (error: Error) => void;\n}\n\nexport class DependencyScheduler {\n  private jobs: Map<string, InternalJobState> = new Map();\n  private maxConcurrency: number;\n  private defaultRetries: number;\n  private defaultRetryDelayMs: number;\n  private runningCount: number = 0;\n  private waitingQueue: string[] = [];\n  private completedJobs: Set<string> = new Set();\n  private failedJobs: Set<string> = new Set();\n\n  constructor(options: SchedulerOptions = {}) {\n    this.maxConcurrency = options.maxConcurrency ?? 5;\n    this.defaultRetries = options.defaultRetries ?? 0;\n    this.defaultRetryDelayMs = options"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 384,
+        "total_tokens": 420,
+        "prompt_tokens_details": {
+          "cached_tokens": 29
+        }
+      },
+      "timings": {
+        "cache_n": 29,
+        "prompt_n": 7,
+        "prompt_ms": 232.8,
+        "prompt_per_token_ms": 33.257,
+        "prompt_per_second": 30.1,
+        "predicted_n": 384,
+        "predicted_ms": 7480.3,
+        "predicted_per_token_ms": 19.48,
+        "predicted_per_second": 51.3,
+        "draft_n": 335,
+        "draft_n_accepted": 287
+      }
+    }
+  }
+]

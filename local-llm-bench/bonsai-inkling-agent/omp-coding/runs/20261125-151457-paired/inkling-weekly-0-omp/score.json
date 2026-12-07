@@ -1,0 +1,98 @@
+{
+  "seconds": 28.3830987500005,
+  "primary_wire_seconds": 23.92082562500036,
+  "traffic": [
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7160.976390708,
+      "end": 7169.132773416,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7160.976051208,
+      "end": 7171.424577125,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7160.976194125,
+      "end": 7175.344163916,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7160.975877125,
+      "end": 7180.312471458,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 7160.967216458,
+      "end": 7184.888042083,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7169.14573725,
+      "end": 7186.642204583,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "in": 7985,
+      "out": 133,
+      "reason": 97,
+      "stop": "stop"
+    }
+  ],
+  "rc": 0,
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "weekly",
+  "rep": 0,
+  "arm": "omp",
+  "points": 1,
+  "total": 1,
+  "answer": "{\"ids\":[\"K1\",\"M1\"],\"minutes\":80,\"deploy\":null}",
+  "prompt_sha256": "4e6b2c924f5421256e0542f8c234a7522aea21e497e4cd3dc1566ab43c01be74"
+}

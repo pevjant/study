@@ -1,0 +1,285 @@
+{
+  "seconds": 59.10606283400011,
+  "primary_wire_seconds": 54.60908549999931,
+  "traffic": [
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7301.972864083,
+      "end": 7310.289266875,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7303.40677675,
+      "end": 7310.289418375,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7294.028358458,
+      "end": 7310.366135958,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7310.65498325,
+      "end": 7320.50084425,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7310.655294416,
+      "end": 7321.334274708,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7310.65519525,
+      "end": 7326.733506875,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7321.342329208,
+      "end": 7334.620425958,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7310.655469708,
+      "end": 7335.009894041,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7334.635545708,
+      "end": 7341.124338666,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7320.508421625,
+      "end": 7341.613763916,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7326.748398125,
+      "end": 7342.454946916,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7341.62975125,
+      "end": 7348.851112458,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7335.021811083,
+      "end": 7349.438613333,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7341.135496166,
+      "end": 7350.048965958,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7342.462447625,
+      "end": 7352.90604225,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7348.866500833,
+      "end": 7357.343459208,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7349.457275791,
+      "end": 7357.556019416,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7350.062650166,
+      "end": 7361.99173675,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7352.919783166,
+      "end": 7363.592261291,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 7310.668382458,
+      "end": 7365.277467958,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7357.35186575,
+      "end": 7369.338485083,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7357.561913583,
+      "end": 7369.338624,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7361.999888416,
+      "end": 7369.33870725,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "in": 8283,
+      "out": 1226,
+      "reason": 959,
+      "stop": "stop"
+    }
+  ],
+  "rc": 0,
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "coding",
+  "rep": 0,
+  "arm": "omp",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, time, timedelta, timezone\n\n\nKST = timezone(timedelta(hours=9))\n\n\ndef minutes(rows, person, monday):\n    latest = {}\n    for r in rows:\n        rid = r['id']\n        rev = r['revision']\n        if rid not in latest or rev > latest[rid]['revision']:\n            latest[rid] = r\n    start = datetime.combine(monday, time.min, tzinfo=KST)\n    end = start + timedelta(days=7)\n    total = 0\n    for r in latest.values():\n        if r.get('deleted', False):\n            continue\n        if r.get('who') != person:\n            continue\n        started = datetime.fromisoformat(r['started'])\n        if started.tzinfo is None:\n            started = started.replace(tzinfo=KST)\n        if start <= started < end:\n            total += r['seconds']\n    return total // 60",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

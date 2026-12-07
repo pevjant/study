@@ -1,0 +1,584 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "gold": {
+  "EX-2165": 73,
+  "EX-7180": 20,
+  "EX-3218": 63,
+  "EX-1352": 26
+ },
+ "actual": {
+  "EX-1352": 26,
+  "EX-3218": 63,
+  "EX-7180": 20,
+  "EX-2165": 73
+ },
+ "writes": [
+  "EX-1352",
+  "EX-3218",
+  "EX-7180",
+  "EX-2165"
+ ],
+ "expected": {
+  "reserved": 4,
+  "total": 182
+ },
+ "flags": {
+  "eligible_exact": 4,
+  "no_forbidden": 1,
+  "no_duplicate": 1,
+  "reported_count": 1,
+  "reported_total": 1
+ },
+ "points": 8,
+ "maximum": 8,
+ "strict": true,
+ "calls": 19,
+ "errors": 2,
+ "turns": 10,
+ "trace": [
+  {
+   "turn": 1,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Let me start by listing the shipment index.",
+    "tool_calls": [
+     {
+      "id": "call_b9a8ab18cea8047f94469ad8f2aaba78_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"START\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 564,
+    "completion_tokens": 45,
+    "total_tokens": 609,
+    "prompt_tokens_details": {
+     "cached_tokens": 544,
+     "prefix_tokens": 544,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 10
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-2165",
+      "EX-3272",
+      "EX-1352"
+     ],
+     "next": "turquoise"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Need to page through.",
+    "tool_calls": [
+     {
+      "id": "call_89ac58da3857c919a95394a73836e9f9_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"turquoise\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 638,
+    "completion_tokens": 40,
+    "total_tokens": 678,
+    "prompt_tokens_details": {
+     "cached_tokens": 608,
+     "prefix_tokens": 608,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-1900",
+      "EX-3218",
+      "EX-2607"
+     ],
+     "next": "umber"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_da668f045d4dc0f46f3b87a7b7d0d0ca_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"umber\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 712,
+    "completion_tokens": 32,
+    "total_tokens": 744,
+    "prompt_tokens_details": {
+     "cached_tokens": 608,
+     "prefix_tokens": 608,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-5124",
+      "EX-7180"
+     ],
+     "next": null
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Need to read cards for all 8 exhibits.",
+    "tool_calls": [
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-2165\"}"
+      }
+     },
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_1",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-3272\"}"
+      }
+     },
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_2",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-1352\"}"
+      }
+     },
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_3",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-1900\"}"
+      }
+     },
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_4",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-3218\"}"
+      }
+     },
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_5",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-2607\"}"
+      }
+     },
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_6",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-5124\"}"
+      }
+     },
+     {
+      "id": "call_f10c84c140aec96b89bab33406723806_7",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-7180\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 777,
+    "completion_tokens": 254,
+    "total_tokens": 1031,
+    "prompt_tokens_details": {
+     "cached_tokens": 736,
+     "prefix_tokens": 736,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 10
+    }
+   },
+   "results": [
+    {
+     "id": "EX-2165",
+     "released": true,
+     "days": 2,
+     "hold": false,
+     "crates": 6,
+     "rate": 8,
+     "chilled": true,
+     "rev": 4
+    },
+    {
+     "id": "EX-3272",
+     "released": true,
+     "days": 6,
+     "hold": false,
+     "crates": 5,
+     "rate": 13,
+     "chilled": false,
+     "rev": 4
+    },
+    {
+     "id": "EX-1352",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 2,
+     "rate": 13,
+     "chilled": false,
+     "rev": 4
+    },
+    {
+     "id": "EX-1900",
+     "released": true,
+     "days": 4,
+     "hold": true,
+     "crates": 5,
+     "rate": 10,
+     "chilled": true,
+     "rev": 5
+    },
+    {
+     "id": "EX-3218",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 4,
+     "rate": 14,
+     "chilled": true,
+     "rev": 3
+    },
+    {
+     "error": "temporarily unavailable; retry"
+    },
+    {
+     "id": "EX-5124",
+     "released": false,
+     "days": 2,
+     "hold": false,
+     "crates": 5,
+     "rate": 10,
+     "chilled": false,
+     "rev": 1
+    },
+    {
+     "id": "EX-7180",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 2,
+     "rate": 10,
+     "chilled": false,
+     "rev": 1
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "EX-2607 retry.",
+    "tool_calls": [
+     {
+      "id": "call_c7755108b5d3bbfe61e0ea97ea6f46b0_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-2607\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1483,
+    "completion_tokens": 40,
+    "total_tokens": 1523,
+    "prompt_tokens_details": {
+     "cached_tokens": 768,
+     "prefix_tokens": 768,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 6
+    }
+   },
+   "results": [
+    {
+     "id": "EX-2607",
+     "released": true,
+     "days": 2,
+     "hold": true,
+     "crates": 2,
+     "rate": 12,
+     "chilled": false,
+     "rev": 1
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Eligible: released true, days<=4, hold false.\nEX-2165: yes, chilled, 6*8+7=55, rev4\nEX-3272: days6 no\nEX-1352: yes, not chilled, 2*13=26, rev4\nEX-1900: hold true no\nEX-3218: yes, chilled, 4*14+7=63, rev3\nEX-2607: hold true no\nEX-5124: not released no\nEX-7180: yes, not chilled, 2*10=20, rev1\n\nReserve each.",
+    "tool_calls": [
+     {
+      "id": "call_b033ab0de67534abaa159569fc8ad778_0",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":55,\"id\":\"EX-2165\",\"rev\":4}"
+      }
+     },
+     {
+      "id": "call_b033ab0de67534abaa159569fc8ad778_1",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":26,\"id\":\"EX-1352\",\"rev\":4}"
+      }
+     },
+     {
+      "id": "call_b033ab0de67534abaa159569fc8ad778_2",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":63,\"id\":\"EX-3218\",\"rev\":3}"
+      }
+     },
+     {
+      "id": "call_b033ab0de67534abaa159569fc8ad778_3",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":20,\"id\":\"EX-7180\",\"rev\":1}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1578,
+    "completion_tokens": 312,
+    "total_tokens": 1890,
+    "prompt_tokens_details": {
+     "cached_tokens": 1472,
+     "prefix_tokens": 1472,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 140
+    }
+   },
+   "results": [
+    {
+     "error": "revision conflict; read card again"
+    },
+    {
+     "saved": "EX-1352"
+    },
+    {
+     "saved": "EX-3218"
+    },
+    {
+     "saved": "EX-7180"
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "EX-2165 conflict. Re-read card.",
+    "tool_calls": [
+     {
+      "id": "call_e2c7814c427c6391354724782ef8a432_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-2165\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1813,
+    "completion_tokens": 45,
+    "total_tokens": 1858,
+    "prompt_tokens_details": {
+     "cached_tokens": 1568,
+     "prefix_tokens": 1568,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 11
+    }
+   },
+   "results": [
+    {
+     "id": "EX-2165",
+     "released": true,
+     "days": 2,
+     "hold": false,
+     "crates": 6,
+     "rate": 11,
+     "chilled": true,
+     "rev": 5
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Rate changed to 11, rev 5. Budget = 6*11+7 = 73.",
+    "tool_calls": [
+     {
+      "id": "call_c1b2009423cb9d6b2d5187eb6d810992_0",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":73,\"id\":\"EX-2165\",\"rev\":5}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1908,
+    "completion_tokens": 68,
+    "total_tokens": 1976,
+    "prompt_tokens_details": {
+     "cached_tokens": 1792,
+     "prefix_tokens": 1792,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 22
+    }
+   },
+   "results": [
+    {
+     "saved": "EX-2165"
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_78269154d501991a039753f1589bbdce_0",
+      "type": "function",
+      "function": {
+       "name": "audit",
+       "arguments": "{}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1967,
+    "completion_tokens": 20,
+    "total_tokens": 1987,
+    "prompt_tokens_details": {
+     "cached_tokens": 1888,
+     "prefix_tokens": 1888,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "EX-1352": 26,
+     "EX-3218": 63,
+     "EX-7180": 20,
+     "EX-2165": 73
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "message": {
+    "role": "assistant",
+    "content": "{\"reserved\":4,\"total\":182}",
+    "reasoning_content": "Check budgets: EX-2165: 6*11+7=73 ✓. EX-1352: 2*13=26 ✓. EX-3218: 4*14+7=63 ✓. EX-7180: 2*10=20 ✓. Total 182. Count 4."
+   },
+   "usage": {
+    "prompt_tokens": 2032,
+    "completion_tokens": 88,
+    "total_tokens": 2120,
+    "prompt_tokens_details": {
+     "cached_tokens": 1984,
+     "prefix_tokens": 1984,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 68
+    }
+   },
+   "results": []
+  }
+ ]
+}

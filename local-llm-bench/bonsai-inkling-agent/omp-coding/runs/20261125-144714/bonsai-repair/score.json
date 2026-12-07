@@ -1,0 +1,102 @@
+{
+  "rc": 0,
+  "seconds": 244.89,
+  "initial_untouched": {
+    "worklog.py": false,
+    "public_check.py": true
+  },
+  "profile": "isolated-default",
+  "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 9,
+    "message_start": 20,
+    "message_end": 20,
+    "message_update": 9604,
+    "tool_execution_start": 10,
+    "tool_execution_end": 10,
+    "tool_execution_update": 25,
+    "turn_end": 9,
+    "agent_end": 1
+  },
+  "selected": [
+    "m5-splash-bench/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "grep",
+    "read",
+    "read",
+    "bash",
+    "write",
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "public_commands": [
+    "python3 public_check.py && python3 - <<'EOF'\nfrom datetime import date\nfrom worklog import minutes\n\n# 1) revision selection: latest revision wins for deleted/who/started\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3599, deleted=False),\n    dict(id='a', revision=2, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3601, deleted=True),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 0, \"latest deleted -> excluded\"\n\n# 2) old row kept when latest has different author\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=False),\n    dict(id='a', revision=2, who='lee', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 0, \"latest author differs -> excluded\"\n\n# 3) KST conversion: UTC Saturday 16:00 = KST Monday 01:00 -> in window; UTC Monday 00:30 = KST Mon 09:30\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-22T16:00:00+00:00', seconds=3600, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-22T15:30:00+00:00', seconds=3600, deleted=False),  # KST Sun 00:30 -> out\n    dict(id='c', revision=1, who='kim', started='2026-11-30T15:00:00+00:00', seconds=3600, deleted=False),  # KST next Mon 00:00 -> out (half-open)\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 60\n\n# 4) single floor of summed seconds: 3599+3599 -> 59 not 60\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3599, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-23T02:00:00+09:00', seconds=3599, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 59, \"floor once: 7198//60=119... wait\"\nEOF",
+    "python3 public_check.py && python3 - <<'EOF'\nfrom datetime import date\nfrom worklog import minutes\n\n# revision selection: latest revision decides deleted/who/started (untrusted order)\nrows = [\n    dict(id='a', revision=2, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=True),\n    dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-24T01:00:00+09:00', seconds=120, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 2  # 'a' latest is deleted -> excluded; 'b' = 2 min\n\n# KST window: UTC Sat 16:00 = KST Mon 01:00 in; UTC Sun 15:30 = KST Sun 00:30 out; UTC next-Mon 15:00 = KST next-Mon 00:00 out (half-open)\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-22T16:00:00+00:00', seconds=3600, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-22T15:30:00+00:00', seconds=3600, deleted=False),\n    dict(id='c', revision=1, who='kim', started='2026-11-30T15:00:00+00:00', seconds=3600, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 60\n\n# Z suffix: UTC Mon 01:00 = KST Mon 10:00 -> in window\nrows = [dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00Z', seconds=3600, deleted=False)]\nassert minutes(rows, 'kim', date(2026,11,23)) == 60\n\n# single floor of summed seconds: (3599+3599)//60 = 119 (per-row floor would be 118)\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3599, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-23T02:00:00+09:00', seconds=3599, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 119\n\n# empty input; input not mutated\nassert minutes([], 'kim', date(2026,11,23)) == 0\nrows = [dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=False)]\nbefore = [dict(r) for r in rows]\nminutes(rows, 'kim', date(2026,11,23))\nassert rows == before\n\nprint('all checks passed')\nEOF",
+    "python3 public_check.py && python3 - <<'EOF'\nfrom datetime import date\nfrom worklog import minutes\n\n# Week: 2026-11-23 (Mon) 00:00 KST .. 2026-11-30 (Mon) 00:00 KST (half-open)\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-22T16:00:00+00:00', seconds=3600, deleted=False),  # KST Mon 01:00 -> in\n    dict(id='b', revision=1, who='kim', started='2026-11-22T14:59:00+00:00', seconds=3600, deleted=False),  # KST Sun 23:59 -> out\n    dict(id='c', revision=1, who='kim', started='2026-11-29T15:00:00+00:00', seconds=3600, deleted=False),  # KST next-Mon 00:00 -> out\n    dict(id='d', revision=1, who='kim', started='2026-11-22T15:00:00+00:00', seconds=3600, deleted=False),  # KST Mon 00:00 -> in (bound)\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 120, \"KST window\"\n\n# Z suffix: UTC Mon 01:00 = KST Mon 10:00 -> in window\nrows = [dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00Z', seconds=3600, deleted=False)]\nassert minutes(rows, 'kim', date(2026,11,23)) == 60\n\n# single floor of summed seconds: (3599+3599)//60 = 119 (per-row floor would be 118)\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3599, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-23T02:00:00+09:00', seconds=3599, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 119\n\n# empty input; input not mutated\nassert minutes([], 'kim', date(2026,11,23)) == 0\nrows = [dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=False)]\nbefore = [dict(r) for r in rows]\nminutes(rows, 'kim', date(2026,11,23))\nassert rows == before\n\n# untrusted order: max revision (not last row) decides deleted/who\nrows = [\n    dict(id='a', revision=2, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=True),\n    dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-24T01:00:00+09:00', seconds=120, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 2\n\nprint('all checks passed')\nEOF"
+  ],
+  "checks": {
+    "KST_start": {
+      "pass_": true,
+      "actual": 1
+    },
+    "KST_end": {
+      "pass_": true,
+      "actual": 0
+    },
+    "before_end": {
+      "pass_": true,
+      "actual": 1
+    },
+    "largest_revision": {
+      "pass_": true,
+      "actual": 5
+    },
+    "latest_owner_changed": {
+      "pass_": true,
+      "actual": 0
+    },
+    "latest_moved_outside": {
+      "pass_": true,
+      "actual": 0
+    },
+    "deleted_latest": {
+      "pass_": true,
+      "actual": 0
+    },
+    "reinstated": {
+      "pass_": true,
+      "actual": 2
+    },
+    "duplicate_and_floor_once": {
+      "pass_": true,
+      "actual": 1
+    },
+    "empty": {
+      "pass_": true,
+      "actual": 0
+    }
+  },
+  "passed": 10
+}

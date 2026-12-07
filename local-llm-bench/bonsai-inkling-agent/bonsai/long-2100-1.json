@@ -1,0 +1,38 @@
+{
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+ "sha256": "54b24a33953cef39f71d24ed582fd3407a62e97521d9d17b37cbd83172341c5a",
+ "expected": {
+  "consignee": "Wren",
+  "price": 23,
+  "crates": 13,
+  "carrier": "Pine",
+  "surcharge": 17,
+  "total": 316
+ },
+ "text": "{\n  \"consignee\": \"Wren\",\n  \"price\": 23,\n  \"crates\": 13,\n  \"carrier\": \"Pine\",\n  \"surcharge\": 17,\n  \"total\": 316\n}",
+ "matches": {
+  "consignee": true,
+  "price": true,
+  "crates": true,
+  "carrier": true,
+  "surcharge": true,
+  "total": true
+ },
+ "usage": {
+  "prompt_tokens": 31657,
+  "completion_tokens": 62,
+  "total_tokens": 31719,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 0,
+   "state_source": null,
+   "lost_state": false
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "seconds": 66.632611583,
+  "ttft": 66.04147412500001,
+  "finish": "stop"
+ }
+}

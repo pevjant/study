@@ -1,0 +1,118 @@
+[
+  {
+    "started": 1793706022.4238412,
+    "wall": 25.842477399999552,
+    "tokens": 53,
+    "e2e": 2.0508869633373816,
+    "decode": 15.6,
+    "prompt_ms": 22419.6,
+    "prompt_tokens": 31586,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\n  \"17\": \"6A42D7C2\",\n  \"831\": \"2AA7263C\",\n  \"1645\": \"A010AD98\"\n}",
+    "response": {
+      "id": "chatcmpl-fbe95598e72c4cd5b9bbcf18",
+      "object": "chat.completion",
+      "created": 1793706022,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"17\": \"6A42D7C2\",\n  \"831\": \"2AA7263C\",\n  \"1645\": \"A010AD98\"\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 31586,
+        "completion_tokens": 53,
+        "total_tokens": 31639,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 31586,
+        "prompt_ms": 22419.6,
+        "prompt_per_token_ms": 0.71,
+        "prompt_per_second": 1408.9,
+        "predicted_n": 53,
+        "predicted_ms": 3403.9,
+        "predicted_per_token_ms": 64.225,
+        "predicted_per_second": 15.6,
+        "draft_n": 48,
+        "draft_n_accepted": 44
+      }
+    },
+    "pass": true,
+    "target": 32000,
+    "counted_tokens": 31586,
+    "expected": {
+      "17": "6A42D7C2",
+      "831": "2AA7263C",
+      "1645": "A010AD98"
+    },
+    "prompt_sha256": "d6228cc7fc7343299262c4dae69a7084b0b65c9aae7c5989bdb2e9140ce0a5fb"
+  },
+  {
+    "started": 1793706048.5075588,
+    "wall": 155.04427619999842,
+    "tokens": 56,
+    "e2e": 0.3611871484230939,
+    "decode": 20.8,
+    "prompt_ms": 152213.0,
+    "prompt_tokens": 259593,
+    "cached_tokens": 16384,
+    "finish": "stop",
+    "text": "{\n  \"17\": \"6A42D7C2\",\n  \"6843\": \"B396604D\",\n  \"13670\": \"65EBA75A\"\n}",
+    "response": {
+      "id": "chatcmpl-10968c0dc4014984b46d0b45",
+      "object": "chat.completion",
+      "created": 1793706048,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"17\": \"6A42D7C2\",\n  \"6843\": \"B396604D\",\n  \"13670\": \"65EBA75A\"\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 259593,
+        "completion_tokens": 56,
+        "total_tokens": 259649,
+        "prompt_tokens_details": {
+          "cached_tokens": 16384
+        }
+      },
+      "timings": {
+        "cache_n": 16384,
+        "prompt_n": 243209,
+        "prompt_ms": 152213.0,
+        "prompt_per_token_ms": 0.626,
+        "prompt_per_second": 1597.8,
+        "predicted_n": 56,
+        "predicted_ms": 2690.3,
+        "predicted_per_token_ms": 48.041,
+        "predicted_per_second": 20.8,
+        "draft_n": 54,
+        "draft_n_accepted": 45
+      }
+    },
+    "pass": true,
+    "target": 260000,
+    "counted_tokens": 259593,
+    "expected": {
+      "17": "6A42D7C2",
+      "6843": "B396604D",
+      "13670": "65EBA75A"
+    },
+    "prompt_sha256": "f4e59d9a30e105b6593229a651c0f8a93ec280d989f81fe540668ed6a9c48b63"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "effort": "low",
+    "http": 200,
+    "reasoning_present": true,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 48,
+      "completion_tokens": 71,
+      "total_tokens": 119,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "content": "17 \u00d7 23 = **391**"
+  },
+  {
+    "effort": "xhigh",
+    "http": 200,
+    "reasoning_present": true,
+    "finish": "stop",
+    "usage": {
+      "prompt_tokens": 60,
+      "completion_tokens": 57,
+      "total_tokens": 117,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "content": "391"
+  }
+]

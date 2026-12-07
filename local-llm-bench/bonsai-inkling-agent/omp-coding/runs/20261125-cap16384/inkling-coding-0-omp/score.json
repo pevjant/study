@@ -1,0 +1,109 @@
+{
+  "seconds": 25.037903124997683,
+  "primary_wire_seconds": 20.582305584001006,
+  "traffic": [
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 34196.85321075,
+      "end": 34205.268847916,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 34196.852726666,
+      "end": 34209.843036541,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 34196.852902291,
+      "end": 34212.029413958,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 34196.853069958,
+      "end": 34215.496306583,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 34196.844953291,
+      "end": 34217.427258875,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 16384,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 34205.288587708,
+      "end": 34218.482922583,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 34209.858926625,
+      "end": 34221.398917583,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "in": 8275,
+      "out": 446,
+      "reason": 165,
+      "stop": "stop"
+    }
+  ],
+  "rc": 0,
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "coding",
+  "rep": 0,
+  "arm": "omp",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, timedelta, timezone\n\n\ndef minutes(rows, person, monday):\n    kst = timezone(timedelta(hours=9))\n    window_start = datetime(monday.year, monday.month, monday.day, tzinfo=kst)\n    window_end = window_start + timedelta(days=7)\n    latest = {}\n    for r in rows:\n        rid = r['id']\n        if rid not in latest or r['revision'] > latest[rid]['revision']:\n            latest[rid] = r\n    total = 0\n    for r in latest.values():\n        if r['deleted'] or r['who'] != person:\n            continue\n        started = datetime.fromisoformat(r['started'])\n        if started.tzinfo is None:\n            started = started.replace(tzinfo=kst)\n        else:\n            started = started.astimezone(kst)\n        if window_start <= started < window_end:\n            total += r['seconds']\n    return total // 60",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

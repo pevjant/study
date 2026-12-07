@@ -1,0 +1,104 @@
+[
+  {
+    "started": 1793746656.9266589,
+    "wall": 14.103024399999413,
+    "tokens": 593,
+    "e2e": 42.04771850214091,
+    "decode": 48.0,
+    "prompt_ms": 1728.2,
+    "prompt_tokens": 158,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "def solve(x):\n    if not x:\n        return []\n    # Create a copy of the intervals to avoid mutating input\n    intervals = [list(interval) for interval in x]\n    # Sort by start, then by end\n    intervals.sort(key=lambda iv: (iv[0], iv[1]))\n    \n    merged = []\n    current_start, current_end = intervals[0][0], intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        next_start, next_end = intervals[i][0], intervals[i][1]\n        \n        # Check if there is overlap or touching (since endpoints are integers and we merge equal endpoints)\n        # The problem states: \"merging overlap or equal endpoints\"\n        # Also: \"Intervals separated by a positive gap must stay separate\"\n        # So [1,1] and [2,2] have a gap of 1 (positive), so they don't merge.\n        # [1,2] and [2,3] share endpoint 2, so they merge to [1,3].\n        # Condition for merging: next_start <= current_end + 1? No, wait.\n        # Let's re-read carefully: \"merging overlap or equal endpoints\".\n        # Overlap means intervals intersect. Equal endpoints means one ends where another starts.\n        # Example: [1,2] and [2,3] -> merge to [1,3]. Here next_start (2) <= current_end (2).\n        # Example: [1,1] and [2,2] -> do NOT merge. Here next_start (2) > current_end (1). Gap is 1.\n        # So the condition to merge is simply: next_start <= current_end? \n        # Wait, if we have [1,5] and [3,4], they overlap. next_start (3) <= current_end (5). Merge.\n        # If we have [1,2] and [2,3], they touch at endpoint 2. next_start (2) <= current_end (2). Merge.\n        # If we have [1,2] and [3,4], gap is 1. next_start (3) > current_end (2). Do not merge.\n        \n        if next_start <= current_end:\n            # Overlap or touching at endpoint\n            if next_end > current_end:\n                current_end = next_end\n        else:\n            # Gap exists, push current interval and start new one\n            merged.append([current_start, current_end])\n            current_start = next_start\n            current_end = next_end\n    \n    # Append the last interval\n    merged.append([current_start, current_end])\n    \n    return merged",
+    "response": {
+      "id": "chatcmpl-f7e1adb8dba241aba8071cd3",
+      "object": "chat.completion",
+      "created": 1793746656,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "def solve(x):\n    if not x:\n        return []\n    # Create a copy of the intervals to avoid mutating input\n    intervals = [list(interval) for interval in x]\n    # Sort by start, then by end\n    intervals.sort(key=lambda iv: (iv[0], iv[1]))\n    \n    merged = []\n    current_start, current_end = intervals[0][0], intervals[0][1]\n    \n    for i in range(1, len(intervals)):\n        next_start, next_end = intervals[i][0], intervals[i][1]\n        \n        # Check if there is overlap or touching (since endpoints are integers and we merge equal endpoints)\n        # The problem states: \"merging overlap or equal endpoints\"\n        # Also: \"Intervals separated by a positive gap must stay separate\"\n        # So [1,1] and [2,2] have a gap of 1 (positive), so they don't merge.\n        # [1,2] and [2,3] share endpoint 2, so they merge to [1,3].\n        # Condition for merging: next_start <= current_end + 1? No, wait.\n        # Let's re-read carefully: \"merging overlap or equal endpoints\".\n        # Overlap means intervals intersect. Equal endpoints means one ends where another starts.\n        # Example: [1,2] and [2,3] -> merge to [1,3]. Here next_start (2) <= current_end (2).\n        # Example: [1,1] and [2,2] -> do NOT merge. Here next_start (2) > current_end (1). Gap is 1.\n        # So the condition to merge is simply: next_start <= current_end? \n        # Wait, if we have [1,5] and [3,4], they overlap. next_start (3) <= current_end (5). Merge.\n        # If we have [1,2] and [2,3], they touch at endpoint 2. next_start (2) <= current_end (2). Merge.\n        # If we have [1,2] and [3,4], gap is 1. next_start (3) > current_end (2). Do not merge.\n        \n        if next_start <= current_end:\n            # Overlap or touching at endpoint\n            if next_end > current_end:\n                current_end = next_end\n        else:\n            # Gap exists, push current interval and start new one\n            merged.append([current_start, current_end])\n            current_start = next_start\n            current_end = next_end\n    \n    # Append the last interval\n    merged.append([current_start, current_end])\n    \n    return merged"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 593,
+        "total_tokens": 751,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 158,
+        "prompt_ms": 1728.2,
+        "prompt_per_token_ms": 10.938,
+        "prompt_per_second": 91.4,
+        "predicted_n": 593,
+        "predicted_ms": 12361.7,
+        "predicted_per_token_ms": 20.846,
+        "predicted_per_second": 48.0,
+        "draft_n": 532,
+        "draft_n_accepted": 414
+      }
+    },
+    "id": "merge",
+    "kind": "code"
+  },
+  {
+    "started": 1793746671.0311227,
+    "wall": 1.4590404000045964,
+    "tokens": 12,
+    "e2e": 8.224583774350728,
+    "decode": 34.4,
+    "prompt_ms": 1095.7,
+    "prompt_tokens": 72,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "```json\n{\"counter\": 2}\n```",
+    "response": {
+      "id": "chatcmpl-864488f905da418eb3fc621d",
+      "object": "chat.completion",
+      "created": 1793746671,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```json\n{\"counter\": 2}\n```"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 72,
+        "completion_tokens": 12,
+        "total_tokens": 84,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 72,
+        "prompt_ms": 1095.7,
+        "prompt_per_token_ms": 15.218,
+        "prompt_per_second": 65.7,
+        "predicted_n": 12,
+        "predicted_ms": 348.9,
+        "predicted_per_token_ms": 29.075,
+        "predicted_per_second": 34.4,
+        "draft_n": 12,
+        "draft_n_accepted": 10
+      }
+    },
+    "id": "flow",
+    "kind": "android"
+  }
+]

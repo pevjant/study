@@ -1,0 +1,24 @@
+{
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+ "ok": true,
+ "expected": 16,
+ "text": "16",
+ "history": [
+  [
+   "card",
+   {
+    "id": "EX-8867"
+   },
+   {
+    "id": "EX-8867",
+    "released": true,
+    "days": 3,
+    "hold": false,
+    "crates": 4,
+    "rate": 16,
+    "chilled": false,
+    "rev": 4
+   }
+  ]
+ ]
+}

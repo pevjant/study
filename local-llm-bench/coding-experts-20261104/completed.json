@@ -1,0 +1,11 @@
+{
+  "completed": "2026-11-03T23:47:10.226807+09:00",
+  "arms": [
+    "nvfp4-stock",
+    "nvfp4-coding-profile",
+    "nvfp4-stock-repeat",
+    "coder-iq1_m"
+  ],
+  "production_sha256": "310625f71de495b98d650d57bbfdf2f593d41537deb783c4cdd7a8bd119085b7",
+  "automatic_promotion": false
+}

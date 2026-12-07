@@ -1,0 +1,29 @@
+{
+  "seconds": 5.680611499999941,
+  "primary_wire_seconds": 5.680590707999727,
+  "turns": [
+    {
+      "in": 148,
+      "out": 489,
+      "reason": 468,
+      "stop": "stop"
+    }
+  ],
+  "wire_settings": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 8192,
+    "reasoning_effort": "minimal"
+  },
+  "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+  "case": "weekly",
+  "rep": 0,
+  "arm": "direct",
+  "points": 1,
+  "total": 1,
+  "answer": "{\"ids\":[\"K1\",\"M1\"],\"minutes\":80,\"deploy\":null}",
+  "prompt_sha256": "4e6b2c924f5421256e0542f8c234a7522aea21e497e4cd3dc1566ab43c01be74"
+}

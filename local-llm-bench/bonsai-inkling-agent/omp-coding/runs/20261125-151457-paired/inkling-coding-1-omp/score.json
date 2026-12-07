@@ -1,0 +1,76 @@
+{
+  "seconds": 25.38469029099997,
+  "primary_wire_seconds": 24.625993708999886,
+  "traffic": [
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7404.101129041,
+      "end": 7413.97767375,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7404.100173,
+      "end": 7416.097532833,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": false,
+      "path": "/v1/chat/completions",
+      "start": 7404.0972365,
+      "end": 7417.442183666,
+      "tools": 0,
+      "settings": {},
+      "roles": [
+        "user"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 7404.065296541,
+      "end": 7428.69129025,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "in": 8358,
+      "out": 1021,
+      "reason": 716,
+      "stop": "stop"
+    }
+  ],
+  "rc": 0,
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "coding",
+  "rep": 1,
+  "arm": "omp",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, timedelta, time, timezone\n\n\ndef minutes(rows, person, monday):\n    kst = timezone(timedelta(hours=9))\n    start = datetime.combine(monday, time.min, tzinfo=kst)\n    end = start + timedelta(days=7)\n    latest = {}\n    for r in rows:\n        rid = r['id']\n        if rid not in latest or r['revision'] > latest[rid]['revision']:\n            latest[rid] = r\n    total = 0\n    for r in latest.values():\n        if r.get('deleted', False) or r.get('who') != person:\n            continue\n        s = r['started']\n        if s.endswith('Z'):\n            s = s[:-1] + '+00:00'\n        dt = datetime.fromisoformat(s)\n        if dt.tzinfo is None:\n            dt = dt.replace(tzinfo=kst)\n        dt = dt.astimezone(kst)\n        if start <= dt < end:\n            total += r['seconds']\n    return total // 60",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

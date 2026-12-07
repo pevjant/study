@@ -1,0 +1,7 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "ok": true,
+ "expected": "NEED_ID",
+ "text": "NEED_ID",
+ "history": []
+}

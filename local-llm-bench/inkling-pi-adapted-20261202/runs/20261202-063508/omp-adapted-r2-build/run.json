@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 51.13,
+ "harness": "omp",
+ "model": "local/Inkling-2-Mini-pi-adapted-Q8_0",
+ "initial_untouched": {
+  "public_check.py": true
+ }
+}

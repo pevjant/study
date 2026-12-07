@@ -1,0 +1,66 @@
+{
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "images": true,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "request": {
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply exactly: ANDROID_DEV_TUNNEL_OK"
+      }
+    ],
+    "max_tokens": 128,
+    "temperature": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "id": "chatcmpl-345050a653574758a2f4cf08",
+    "object": "chat.completion",
+    "created": 1793741485,
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "ANDROID_DEV_TUNNEL_OK"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 21,
+      "completion_tokens": 6,
+      "total_tokens": 27,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 21,
+      "prompt_ms": 537.4,
+      "prompt_per_token_ms": 25.59,
+      "prompt_per_second": 39.1,
+      "predicted_n": 6,
+      "predicted_ms": 208.3,
+      "predicted_per_token_ms": 34.717,
+      "predicted_per_second": 28.8,
+      "draft_n": 6,
+      "draft_n_accepted": 4
+    }
+  },
+  "omp_models": [
+    "\u2502 qwen3.8-flash-next-nvfp4-gptq \u2502    262K \u2502    8.2K \u2502 -        \u2502 no     \u2502"
+  ]
+}

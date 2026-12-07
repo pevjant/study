@@ -1,0 +1,38 @@
+{
+  "id": "chatcmpl-a8f61b09492349ea9504270a",
+  "object": "chat.completion",
+  "created": 1793767368,
+  "model": "qwen3.8-flash-next-iq3_s-abliterated",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "reasoning_content": "The user asks me to:\n1. Summarize the endpoints and engine integration method based on the code\n2. Answer in one sentence what the last visible function does\n\nLet me analyze the code:\n\n**Endpoints:**\n- POST /v1/chat/completions (OpenAI, stream and non-stream)\n- POST /v1/messages (Anthropic, stream and non-stream)\n- GET /v1/models\n- GET /models\n- GET /props\n- GET /slots\n- GET /health\n- GET /mcp\n- POST /v1/images/generations (optional, when config has \"images\" section)\n\n**Engine integration:**\n- The engine boundary is `Engine.generate(prompt_ids, max_new, sampling, cancel) -> iterator of token ids`\n- `StrataEngine` keeps one `strata --serve` process resident and talks to it over stdin/stdout\n- `MockEngine` is a scripted stand-in for testing without a GPU\n- One sequence at a time behind a FIFO (one resident sequence)\n\n**The last visible function:**\nLooking at the code, the last function defined is `gpu_all_off(cfg: dict) -> bool:` — but it's cut off"
+      },
+      "finish_reason": "length"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 48654,
+    "completion_tokens": 256,
+    "total_tokens": 48910,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 48654,
+    "prompt_ms": 39190.5,
+    "prompt_per_token_ms": 0.805,
+    "prompt_per_second": 1241.5,
+    "predicted_n": 256,
+    "predicted_ms": 2904.8,
+    "predicted_per_token_ms": 11.347,
+    "predicted_per_second": 88.1,
+    "draft_n": 237,
+    "draft_n_accepted": 181
+  }
+}

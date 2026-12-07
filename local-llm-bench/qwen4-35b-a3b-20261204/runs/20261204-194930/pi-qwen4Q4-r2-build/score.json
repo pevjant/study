@@ -1,0 +1,169 @@
+{
+  "rc": 0,
+  "seconds": 30.59,
+  "harness": "pi",
+  "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 7,
+    "message_start": 15,
+    "message_end": 15,
+    "message_update": 3186,
+    "tool_execution_start": 6,
+    "tool_execution_update": 8,
+    "tool_execution_end": 6,
+    "turn_end": 7,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Qwen4-35B-A3B-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "read",
+    "write",
+    "edit",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [
+    "bash"
+  ],
+  "public_commands": [
+    "python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\nimport copy\n\n# empty\nassert schedule([], 3) == {}\n\n# empty with deps-less input still works\n# lexicographic order + slot filling\nr = schedule([('b',2,[]),('a',1,[]),('c',1,[]),('d',1,[])], 2)\nassert r == {'a':(0,1),'b':(0,2),'c':(1,2),'d':(2,3)}, r\n\n# single slot serializes in dep order\nr = schedule([('x',2,['y']),('y',1,[])], 1)\nassert r == {'y':(0,1),'x':(1,3)}, r\n\n# multiple jobs ending at same instant all applied before starting new\nr = schedule([('a',1,[]),('b',1,[]),('c',1,[])], 2)\n# t=0: a,b start. t=1: both end -> c starts (only slot free)\nassert r == {'a':(0,1),'b':(0,1),'c':(1,2)}, r\n\n# no slot held open for future job: b free at t=1 but c not ready -> idle\nr = schedule([('a',3,[]),('c',1,['a']),('b',1,[])], 1)\nassert r == {'b':(0,1),'a':(0,3),'c':(3,4)}, r\n\n# errors\ndef err(fn):\n    try:\n        fn()\n    except ValueError:\n        return\n    raise AssertionError(\"expected ValueError\")\n\nerr(lambda: schedule([('a',1,[])], 0))\nerr(lambda: schedule([('a',1,[])], -2))\nerr(lambda: schedule([('a',1,['zz'])], 1))          # missing dep\nerr(lambda: schedule([('a',1,['b']),('b',1,['a'])], 2))  # pure cycle\nerr(lambda: schedule([('a',1,['b']),('b',1,['a']),('ok',1,[])], 2))  # cycle w/ independent part\n\n# input not mutated\njobs = [('c',1,['a']),('a',3,[]),('b',1,[])]\nbefore = copy.deepcopy(jobs)\nschedule(jobs, 2)\nassert jobs == before\n\n# self-cycle\nerr(lambda: schedule([('a',1,['a'])], 1))\n\nprint(\"all extra tests passed\")\nEOF"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: missing dependency 'x' for job 'a'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be >= 1"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

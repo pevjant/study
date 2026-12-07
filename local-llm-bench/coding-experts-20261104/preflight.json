@@ -1,0 +1,16 @@
+{
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "images": true,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "production_sha256": "310625f71de495b98d650d57bbfdf2f593d41537deb783c4cdd7a8bd119085b7",
+  "not_before": "2026-11-03T23:11:00+09:00",
+  "deadline": "2026-11-04T08:00:00+09:00",
+  "checked": "2026-11-03T23:12:35.320540+09:00"
+}

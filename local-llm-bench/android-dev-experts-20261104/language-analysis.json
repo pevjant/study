@@ -1,0 +1,1204 @@
+{
+  "method": "Same English task instruction; change target language; 2 tasks x 6 languages x 2 repeats. Cosine normalized count vectors; overlap fixed top 2000 (layer, expert) pairs. Traces include executed prompt/speculative paths; not accepted-token-only. Comparisons are descriptive, not independent statistical samples.",
+  "within_language": [
+    {
+      "language": "Kotlin",
+      "task": 0,
+      "cosine": 0.9993815566879565,
+      "top2000_overlap": 0.9665
+    },
+    {
+      "language": "Kotlin",
+      "task": 1,
+      "cosine": 0.982671460657355,
+      "top2000_overlap": 0.881
+    },
+    {
+      "language": "Java",
+      "task": 0,
+      "cosine": 0.9836262662101023,
+      "top2000_overlap": 0.861
+    },
+    {
+      "language": "Java",
+      "task": 1,
+      "cosine": 0.9875779203532007,
+      "top2000_overlap": 0.888
+    },
+    {
+      "language": "Rust",
+      "task": 0,
+      "cosine": 0.9994879159236869,
+      "top2000_overlap": 0.9735
+    },
+    {
+      "language": "Rust",
+      "task": 1,
+      "cosine": 0.9855552446650935,
+      "top2000_overlap": 0.888
+    },
+    {
+      "language": "Python",
+      "task": 0,
+      "cosine": 0.9885074890046852,
+      "top2000_overlap": 0.868
+    },
+    {
+      "language": "Python",
+      "task": 1,
+      "cosine": 0.9915374357254634,
+      "top2000_overlap": 0.9125
+    },
+    {
+      "language": "TypeScript",
+      "task": 0,
+      "cosine": 0.9994481577273109,
+      "top2000_overlap": 0.9705
+    },
+    {
+      "language": "TypeScript",
+      "task": 1,
+      "cosine": 0.9992959309331766,
+      "top2000_overlap": 0.973
+    },
+    {
+      "language": "C++",
+      "task": 0,
+      "cosine": 0.9869601720668276,
+      "top2000_overlap": 0.855
+    },
+    {
+      "language": "C++",
+      "task": 1,
+      "cosine": 0.9846758858877684,
+      "top2000_overlap": 0.894
+    }
+  ],
+  "between_languages": [
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 0,
+      "cosine": 0.9752250784690695,
+      "top2000_overlap": 0.862
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 0,
+      "cosine": 0.9724006973457872,
+      "top2000_overlap": 0.8415
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 0,
+      "cosine": 0.9749591012395363,
+      "top2000_overlap": 0.8655
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 0,
+      "cosine": 0.9723553760993701,
+      "top2000_overlap": 0.8355
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 1,
+      "cosine": 0.9668756504907766,
+      "top2000_overlap": 0.838
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 1,
+      "cosine": 0.9584696272020905,
+      "top2000_overlap": 0.828
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 1,
+      "cosine": 0.9634966491850959,
+      "top2000_overlap": 0.8335
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Java"
+      ],
+      "task": 1,
+      "cosine": 0.9620457255748557,
+      "top2000_overlap": 0.835
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8647507262137523,
+      "top2000_overlap": 0.6985
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8608589640970926,
+      "top2000_overlap": 0.688
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8653583543363862,
+      "top2000_overlap": 0.7015
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8615525833457464,
+      "top2000_overlap": 0.6915
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.9078632634503642,
+      "top2000_overlap": 0.8145
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.9115705726781692,
+      "top2000_overlap": 0.8125
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.8967278782255523,
+      "top2000_overlap": 0.817
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.9115344306758647,
+      "top2000_overlap": 0.825
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9257762305976426,
+      "top2000_overlap": 0.7705
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9156042141527165,
+      "top2000_overlap": 0.7255
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9255795989964767,
+      "top2000_overlap": 0.7715
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9156362515320372,
+      "top2000_overlap": 0.731
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.9343386379351423,
+      "top2000_overlap": 0.8305
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.9298974783007805,
+      "top2000_overlap": 0.817
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.9235727879357691,
+      "top2000_overlap": 0.828
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.9219109356291109,
+      "top2000_overlap": 0.814
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.930874250263991,
+      "top2000_overlap": 0.8135
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9289119414503348,
+      "top2000_overlap": 0.8045
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9303698844934116,
+      "top2000_overlap": 0.811
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9283686043718881,
+      "top2000_overlap": 0.802
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9247715927690001,
+      "top2000_overlap": 0.811
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9242779195311633,
+      "top2000_overlap": 0.8095
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9218944929834519,
+      "top2000_overlap": 0.8295
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.922297840525019,
+      "top2000_overlap": 0.8315
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9077170933495171,
+      "top2000_overlap": 0.7635
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8990693873910391,
+      "top2000_overlap": 0.726
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9086395236147123,
+      "top2000_overlap": 0.77
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9000090096802549,
+      "top2000_overlap": 0.7345
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8913639650141233,
+      "top2000_overlap": 0.781
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8724778182703729,
+      "top2000_overlap": 0.7325
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8878212044247433,
+      "top2000_overlap": 0.779
+    },
+    {
+      "languages": [
+        "Kotlin",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8806445057210482,
+      "top2000_overlap": 0.7535
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8540194609964732,
+      "top2000_overlap": 0.6905
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8498778398246665,
+      "top2000_overlap": 0.681
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8493343835192674,
+      "top2000_overlap": 0.6865
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 0,
+      "cosine": 0.8452822741337866,
+      "top2000_overlap": 0.6755
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.8938326044533005,
+      "top2000_overlap": 0.8035
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.8919530050168865,
+      "top2000_overlap": 0.7855
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.8846604216674089,
+      "top2000_overlap": 0.7975
+    },
+    {
+      "languages": [
+        "Java",
+        "Rust"
+      ],
+      "task": 1,
+      "cosine": 0.8823599226566285,
+      "top2000_overlap": 0.7735
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9206323095978445,
+      "top2000_overlap": 0.762
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9066066911007206,
+      "top2000_overlap": 0.7155
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9329471717901046,
+      "top2000_overlap": 0.784
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.9235154503089857,
+      "top2000_overlap": 0.7345
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.9133142390433684,
+      "top2000_overlap": 0.7915
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.9070929407912098,
+      "top2000_overlap": 0.781
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.9043805217323013,
+      "top2000_overlap": 0.786
+    },
+    {
+      "languages": [
+        "Java",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.8993230213144289,
+      "top2000_overlap": 0.7695
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9287021957604096,
+      "top2000_overlap": 0.8085
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9268808620005792,
+      "top2000_overlap": 0.802
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9282246464843095,
+      "top2000_overlap": 0.806
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9254798106864286,
+      "top2000_overlap": 0.798
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9276218534362414,
+      "top2000_overlap": 0.824
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.927234163601532,
+      "top2000_overlap": 0.8235
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9207584388705126,
+      "top2000_overlap": 0.83
+    },
+    {
+      "languages": [
+        "Java",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9209381100623765,
+      "top2000_overlap": 0.8295
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8983971496356064,
+      "top2000_overlap": 0.7435
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8924457714246533,
+      "top2000_overlap": 0.714
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9162004412850461,
+      "top2000_overlap": 0.7745
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9127911829126623,
+      "top2000_overlap": 0.7595
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.9121105081636234,
+      "top2000_overlap": 0.819
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.90447283529791,
+      "top2000_overlap": 0.7975
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.9097203380052653,
+      "top2000_overlap": 0.822
+    },
+    {
+      "languages": [
+        "Java",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.9009384016727863,
+      "top2000_overlap": 0.798
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.8298416834373891,
+      "top2000_overlap": 0.6175
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.8057535085740685,
+      "top2000_overlap": 0.5545
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.8254990272543212,
+      "top2000_overlap": 0.6075
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 0,
+      "cosine": 0.8013481255197826,
+      "top2000_overlap": 0.545
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.8918465096072938,
+      "top2000_overlap": 0.807
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.8876713768161116,
+      "top2000_overlap": 0.8015
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.8978999255664674,
+      "top2000_overlap": 0.805
+    },
+    {
+      "languages": [
+        "Rust",
+        "Python"
+      ],
+      "task": 1,
+      "cosine": 0.8961939830901046,
+      "top2000_overlap": 0.802
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.8671829446989665,
+      "top2000_overlap": 0.7295
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.8674869365072974,
+      "top2000_overlap": 0.735
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.8650537002935882,
+      "top2000_overlap": 0.7235
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.865518704352287,
+      "top2000_overlap": 0.729
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.8976468718884573,
+      "top2000_overlap": 0.8045
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.8967408215008277,
+      "top2000_overlap": 0.806
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.8982951374589925,
+      "top2000_overlap": 0.8015
+    },
+    {
+      "languages": [
+        "Rust",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.8981745972028147,
+      "top2000_overlap": 0.8025
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8471775852688274,
+      "top2000_overlap": 0.6215
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8340089561352132,
+      "top2000_overlap": 0.583
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.843010366123526,
+      "top2000_overlap": 0.6135
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8293874669582268,
+      "top2000_overlap": 0.577
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8939474044221682,
+      "top2000_overlap": 0.7975
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8768784298490961,
+      "top2000_overlap": 0.7655
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8906834892915294,
+      "top2000_overlap": 0.772
+    },
+    {
+      "languages": [
+        "Rust",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8766949565666698,
+      "top2000_overlap": 0.7415
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9194343058512031,
+      "top2000_overlap": 0.7375
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.915957611486446,
+      "top2000_overlap": 0.726
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.905674568227399,
+      "top2000_overlap": 0.682
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 0,
+      "cosine": 0.9016033156343798,
+      "top2000_overlap": 0.6675
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9187689496575977,
+      "top2000_overlap": 0.7905
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9183362615618345,
+      "top2000_overlap": 0.792
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9140210464636822,
+      "top2000_overlap": 0.7785
+    },
+    {
+      "languages": [
+        "Python",
+        "TypeScript"
+      ],
+      "task": 1,
+      "cosine": 0.9136068709515471,
+      "top2000_overlap": 0.7795
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9249697884388676,
+      "top2000_overlap": 0.7735
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9219710741541469,
+      "top2000_overlap": 0.7545
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.9269488552307489,
+      "top2000_overlap": 0.7665
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.92377096677508,
+      "top2000_overlap": 0.7485
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8771527737779629,
+      "top2000_overlap": 0.773
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8648978772221072,
+      "top2000_overlap": 0.7345
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8656282657403541,
+      "top2000_overlap": 0.759
+    },
+    {
+      "languages": [
+        "Python",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8548719787855091,
+      "top2000_overlap": 0.7205
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8912860550907724,
+      "top2000_overlap": 0.7065
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8812155155268282,
+      "top2000_overlap": 0.6775
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8874096598825368,
+      "top2000_overlap": 0.6965
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 0,
+      "cosine": 0.8774518465598031,
+      "top2000_overlap": 0.666
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8921962212265682,
+      "top2000_overlap": 0.786
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.886625152765775,
+      "top2000_overlap": 0.767
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8919257083976034,
+      "top2000_overlap": 0.7875
+    },
+    {
+      "languages": [
+        "TypeScript",
+        "C++"
+      ],
+      "task": 1,
+      "cosine": 0.8865625049957331,
+      "top2000_overlap": 0.7735
+    }
+  ],
+  "same_language_other_task_mean_cosine": 0.7004087127395058,
+  "mean_within_cosine": 0.9907271196535522,
+  "mean_between_cosine": 0.9003012374799925,
+  "mean_within_top2000_overlap": 0.9109166666666667,
+  "mean_between_top2000_overlap": 0.7615166666666666,
+  "performance_by_topic": {
+    "android-os": {
+      "stock-before": 38.398850805867085,
+      "mixed-coding": 47.33121747137349,
+      "android-development": 51.50583751668677,
+      "stock-after": 39.297466785144195
+    },
+    "kotlin": {
+      "stock-before": 44.06733216689818,
+      "mixed-coding": 61.679432962722004,
+      "android-development": 64.81810181863705,
+      "stock-after": 42.988314163553724
+    },
+    "java": {
+      "stock-before": 34.0509988924388,
+      "mixed-coding": 62.00849149936241,
+      "android-development": 65.8189189415696,
+      "stock-after": 34.62013915734573
+    },
+    "rust": {
+      "stock-before": 38.85567612970445,
+      "mixed-coding": 55.82977726269832,
+      "android-development": 57.133698596288326,
+      "stock-after": 36.41004122282445
+    },
+    "python": {
+      "stock-before": 38.16525823734105,
+      "mixed-coding": 60.57687901578706,
+      "android-development": 63.00672031037777,
+      "stock-after": 40.8276668865083
+    },
+    "typescript": {
+      "stock-before": 46.54207080084217,
+      "mixed-coding": 77.60353473580602,
+      "android-development": 77.19829139650247,
+      "stock-after": 48.18743278259082
+    }
+  },
+  "gain_over_stock_percent": 57.32699854279928,
+  "gain_over_mixed_percent": 3.9591984336177832
+}

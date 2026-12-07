@@ -1,0 +1,54 @@
+{
+ "fields": {
+  "north": false,
+  "west": false,
+  "east": false,
+  "live": false,
+  "first": true,
+  "last": true
+ },
+ "submitted": {
+  "north": 151,
+  "west": 151,
+  "east": 151,
+  "live": 33,
+  "first": "80829da9bbc",
+  "last": "245df3b58a4"
+ },
+ "usage": {
+  "prompt_tokens": 7245,
+  "completion_tokens": 110,
+  "total_tokens": 7355,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 416,
+   "state_source": null,
+   "lost_state": false
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "gold": {
+  "north": 87,
+  "west": 69,
+  "east": 36,
+  "live": 19,
+  "first": "80829da9bbc",
+  "last": "245df3b58a4"
+ },
+ "message": {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "call_76c305698fbbe1ca0fbd14ca0ff3f066_0",
+    "type": "function",
+    "function": {
+     "name": "close_journal",
+     "arguments": "{\"north\":151,\"west\":151,\"east\":151,\"live\":33,\"first\":\"80829da9bbc\",\"last\":\"245df3b58a4\"}"
+    }
+   }
+  ]
+ }
+}

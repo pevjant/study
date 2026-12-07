@@ -1,0 +1,29 @@
+{
+  "seconds": 17.912466542000402,
+  "primary_wire_seconds": 17.91244470899983,
+  "turns": [
+    {
+      "in": 475,
+      "out": 1508,
+      "reason": 1189,
+      "stop": "stop"
+    }
+  ],
+  "wire_settings": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 8192,
+    "reasoning_effort": "minimal"
+  },
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "coding",
+  "rep": 1,
+  "arm": "direct",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, timedelta, time, timezone\n\n\nKST = timezone(timedelta(hours=9))\n\n\ndef _parse_started(value):\n    text = value[:-1] + '+00:00' if value.endswith(('Z', 'z')) else value\n    return datetime.fromisoformat(text)\n\n\ndef minutes(rows, person, monday):\n    latest = {}\n    for r in rows:\n        rid = r['id']\n        rev = r.get('revision', 0)\n        if rid not in latest or rev > latest[rid].get('revision', 0):\n            latest[rid] = r\n\n    start = datetime.combine(monday, time.min, tzinfo=KST)\n    end = datetime.combine(monday + timedelta(days=7), time.min, tzinfo=KST)\n\n    total = 0\n    for r in latest.values():\n        if r.get('deleted'):\n            continue\n        if r.get('who') != person:\n            continue\n        started = _parse_started(r['started'])\n        if start <= started < end:\n            total += r['seconds']\n    return total // 60",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

@@ -1,0 +1,32 @@
+{
+  "rc": 0,
+  "seconds": 38.66,
+  "start": 5760.23703125,
+  "end": 5798.900192458,
+  "tools": [],
+  "turns": [
+    [
+      "m5-splash-bench",
+      "local/Inkling-2-Mini-UD-Q4_K_M",
+      "stop",
+      {
+        "input": 187,
+        "output": 226,
+        "cacheRead": 7808,
+        "cacheWrite": 0,
+        "totalTokens": 8221,
+        "reasoningTokens": 190,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ]
+  ],
+  "final": "{\"ids\":[\"K2\",\"M2\"],\"minutes\":80,\"deploy\":null}",
+  "correct": true
+}

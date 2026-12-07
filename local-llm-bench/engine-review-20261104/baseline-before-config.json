@@ -1,0 +1,64 @@
+{
+  "exe": "C:\\Users\\me\\Workspace\\Strata\\engine-0.1.56\\strata.exe",
+  "args": [
+    "--pack",
+    "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\pack",
+    "--native",
+    "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\qwen-nvfp4-gptq-dense.gguf",
+    "--native-dense-gguf",
+    "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\qwen-nvfp4-gptq-dense.gguf",
+    "--ple-gguf",
+    "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\ple-fp8.gguf",
+    "--embd-gguf",
+    "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\token-embd-bf16.gguf",
+    "--mtp",
+    "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\mtp",
+    "--spec",
+    "6",
+    "--spec-min-p",
+    "0.7",
+    "--prefill",
+    "auto",
+    "--expert-profile",
+    "C:\\Users\\me\\Workspace\\Strata\\data\\expert-profile-android-dev-20261104.bin",
+    "--expert-cache",
+    "auto",
+    "--max-context",
+    "262144",
+    "--kv",
+    "int8",
+    "--vision",
+    "--vram-reserve-mib",
+    "2048",
+    "--resident-budget-gib",
+    "41",
+    "--pool-tasks",
+    "48",
+    "--pcie-frac",
+    "0.20"
+  ],
+  "cwd": "C:\\Users\\me\\Workspace\\Strata",
+  "tokenizer": "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\pack\\tokenizer",
+  "model_name": "qwen3.8-flash-next-nvfp4-gptq",
+  "log": "C:\\Users\\me\\engine-review-20261104\\baseline-before.log",
+  "lib_dirs": [
+    "C:\\Users\\me\\Workspace\\Strata\\.venv\\Lib\\site-packages\\nvidia\\cu13\\bin\\x86_64"
+  ],
+  "parallel": 1,
+  "port": 8080,
+  "gpu": 0,
+  "gpus_asked": true,
+  "sampling": {
+    "temperature": 1.0
+  },
+  "vision": {
+    "exe": "C:\\Users\\me\\Workspace\\Strata\\engine-0.1.56\\strata-vision.exe",
+    "mmproj": "C:\\Users\\me\\Workspace\\Strata-data\\models\\mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+    "model": "C:\\Users\\me\\Workspace\\Strata-data\\nvfp4-gptq\\qwen-nvfp4-gptq-dense.gguf",
+    "gpu": true,
+    "max_tokens": 1024
+  },
+  "env": {
+    "STRATA_ROUTE_TAIL_SKIP": "0"
+  }
+}

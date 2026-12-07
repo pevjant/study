@@ -1,0 +1,29 @@
+{
+  "seconds": 153.51718495900423,
+  "primary_wire_seconds": 153.51716650000162,
+  "turns": [
+    {
+      "in": 417,
+      "out": 12300,
+      "reason": 11972,
+      "stop": "stop"
+    }
+  ],
+  "wire_settings": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "minimal"
+  },
+  "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+  "case": "coding",
+  "rep": 0,
+  "arm": "direct",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, timedelta, timezone\n\nKST = timezone(timedelta(hours=9))\n\n\ndef minutes(rows, person, monday):\n    if rows is None:\n        return 0\n\n    start = datetime(monday.year, monday.month, monday.day, 0, 0, tzinfo=KST)\n    end = start + timedelta(days=7)\n\n    latest = {}\n    for row in rows:\n        row_id = row.get('id')\n        revision = row.get('revision', 0)\n        current = latest.get(row_id)\n        if current is None or revision > current.get('revision', 0):\n            latest[row_id] = row\n\n    total_seconds = 0\n    for row in latest.values():\n        if row.get('deleted', False):\n            continue\n        if row.get('who') != person:\n            continue\n\n        started = row.get('started')\n        if isinstance(started, datetime):\n            dt = started\n        else:\n            if isinstance(started, str) and started.endswith('Z'):\n                started = started[:-1] + '+00:00'\n            dt = datetime.fromisoformat(started)\n\n        if dt.tzinfo is None:\n            dt = dt.replace(tzinfo=KST)\n        dt = dt.astimezone(KST)\n\n        if start <= dt < end:\n            total_seconds += row.get('seconds', 0)\n\n    return int(total_seconds // 60)",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

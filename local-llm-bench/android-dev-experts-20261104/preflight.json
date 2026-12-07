@@ -1,0 +1,14 @@
+{
+  "health": {
+    "status": "ok",
+    "max_context": 262144,
+    "model": "qwen3.8-flash-next-nvfp4-gptq",
+    "images": true,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "production_sha256": "310625f71de495b98d650d57bbfdf2f593d41537deb783c4cdd7a8bd119085b7",
+  "previous_profile_sha256": "376344d26a85cb0fe51c5e2ac72215f969eac01d43e293eef034c16c20cb6b91"
+}

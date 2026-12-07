@@ -1,0 +1,87 @@
+{
+  "rc": 0,
+  "seconds": 27.52,
+  "harness": "omp",
+  "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+  "initial_untouched": {
+    "worklog.py": false,
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 5,
+    "message_start": 11,
+    "message_end": 11,
+    "message_update": 3789,
+    "tool_execution_start": 5,
+    "tool_execution_update": 7,
+    "tool_execution_end": 5,
+    "turn_end": 5,
+    "agent_end": 1
+  },
+  "selected": [
+    "splash/local/Qwen4-35B-A3B-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "glob",
+    "read",
+    "read",
+    "write",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "cd /var/folders/75/5zpgwry5449dsx8gzvt6c67c0000gn/T/qwen4-bench-oz_n3q8y/omp-qwen4Q4-r2-repair && python3 public_check.py && python3 - <<'EOF'\nfrom datetime import date\nfrom copy import deepcopy\nfrom worklog import minutes\n\nd = date(2026, 11, 23)\n# order independence: older revision listed first must not win\nold = dict(id='a', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=600, deleted=False)\nnew = dict(id='a', revision=2, who='lee', started='2026-11-23T01:00:00+09:00', seconds=600, deleted=False)\nassert minutes([old, new], 'kim', d) == 0\nassert minutes([new, old], 'kim', d) == 0\n# deleted judged from latest only\nr1 = dict(id='b', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=False)\nr2 = dict(id='b', revision=2, who='kim', started='2026-11-23T01:00:00+09:00', seconds=3600, deleted=True)\nassert minutes([r1, r2], 'kim', d) == 0\n# floor once after summing: 59+59s -> 1, not 0\nx = dict(id='c', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=59, deleted=False)\ny = dict(id='d', revision=1, who='kim', started='2026-11-23T01:00:00+09:00', seconds=59, deleted=False)\nassert minutes([x, y], 'kim', d) == 1\n# KST week boundaries (Monday 00:00 KST == Sunday 15:00 UTC)\nb0 = dict(id='e', revision=1, who='kim', started='2026-11-22T15:00:00+00:00', seconds=60, deleted=False)\nbm = dict(id='f', revision=1, who='kim', started='2026-11-22T14:59:59+00:00', seconds=60, deleted=False)\nbe = dict(id='g', revision=1, who='kim', started='2026-11-29T15:00:00+00:00', seconds=60, deleted=False)\nassert minutes([b0], 'kim', d) == 1\nassert minutes([bm], 'kim', d) == 0\nassert minutes([be], 'kim', d) == 0\n# empty input + no mutation\nrows = [old, new, x, y]\nsnap = deepcopy(rows)\nassert minutes([], 'kim', d) == 0\nminutes(rows, 'kim', d)\nassert rows == snap\nprint('edge cases passed')\nEOF"
+  ],
+  "checks": {
+    "KST_start": {
+      "pass_": true,
+      "actual": 1
+    },
+    "KST_end": {
+      "pass_": true,
+      "actual": 0
+    },
+    "before_end": {
+      "pass_": true,
+      "actual": 1
+    },
+    "largest_revision": {
+      "pass_": true,
+      "actual": 5
+    },
+    "latest_owner_changed": {
+      "pass_": true,
+      "actual": 0
+    },
+    "latest_moved_outside": {
+      "pass_": true,
+      "actual": 0
+    },
+    "deleted_latest": {
+      "pass_": true,
+      "actual": 0
+    },
+    "reinstated": {
+      "pass_": true,
+      "actual": 2
+    },
+    "duplicate_and_floor_once": {
+      "pass_": true,
+      "actual": 1
+    },
+    "empty": {
+      "pass_": true,
+      "actual": 0
+    }
+  },
+  "passed": 10
+}

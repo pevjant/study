@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 58.83,
+ "harness": "pi",
+ "model": "local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M",
+ "initial_untouched": {
+  "public_check.py": true
+ }
+}

@@ -1,0 +1,686 @@
+[
+  {
+    "arm": "baseline-before",
+    "scores": [
+      {
+        "id": "merge",
+        "kind": "code",
+        "pass": false,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 34,
+            "passed": 33,
+            "failures": [
+              {
+                "test": 2,
+                "expected": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "actual": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "mutated": false
+              }
+            ]
+          }
+        },
+        "prompt_tokens": 113,
+        "wall": 6.3526688999991165
+      },
+      {
+        "id": "lru",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 33,
+            "passed": 33,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 139,
+        "wall": 5.114604399997916
+      },
+      {
+        "id": "topo",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 35,
+            "passed": 35,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 125,
+        "wall": 5.786554799997248
+      },
+      {
+        "id": "lower_bound",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 35,
+            "passed": 35,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 110,
+        "wall": 2.9316103999954066
+      },
+      {
+        "id": "flow",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "counter": 1
+          },
+          "expected": {
+            "counter": 2
+          }
+        },
+        "prompt_tokens": 52,
+        "wall": 1.346024500002386
+      },
+      {
+        "id": "stateflow",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": [
+            7,
+            8,
+            9
+          ],
+          "expected": [
+            7,
+            8,
+            9
+          ]
+        },
+        "prompt_tokens": 58,
+        "wall": 1.1786022999949637
+      },
+      {
+        "id": "cancel",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": {
+            "normal": false,
+            "exception": "TimeoutCancellationException"
+          },
+          "expected": {
+            "normal": false,
+            "exception": "TimeoutCancellationException"
+          }
+        },
+        "prompt_tokens": 56,
+        "wall": 1.137693799995759
+      },
+      {
+        "id": "lifecycle",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "starts": 3,
+            "cancellations": 2
+          },
+          "expected": {
+            "starts": 2,
+            "cancellations": 2
+          }
+        },
+        "prompt_tokens": 79,
+        "wall": 1.3776307000007364
+      },
+      {
+        "id": "java",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": {
+            "b": -2147483648,
+            "c": 2147483648
+          },
+          "expected": {
+            "b": -2147483648,
+            "c": 2147483648
+          }
+        },
+        "prompt_tokens": 48,
+        "wall": 1.484482100000605
+      },
+      {
+        "id": "compose",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "runs": 2
+          },
+          "expected": {
+            "runs": 3
+          }
+        },
+        "prompt_tokens": 59,
+        "wall": 1.235739800002193
+      },
+      {
+        "id": "long-2048",
+        "kind": "long",
+        "pass": true,
+        "details": {
+          "actual": {
+            "entry-00001": 31325997,
+            "entry-00682": 81299135,
+            "entry-01365": 30818392,
+            "entry-02046": 34069158
+          },
+          "expected": {
+            "entry-00001": 31325997,
+            "entry-00682": 81299135,
+            "entry-01365": 30818392,
+            "entry-02046": 34069158
+          }
+        },
+        "prompt_tokens": 36934,
+        "wall": 29.275311599994893
+      },
+      {
+        "id": "long-8192",
+        "kind": "long",
+        "pass": true,
+        "details": {
+          "actual": {
+            "entry-00001": 89779489,
+            "entry-02730": 31995087,
+            "entry-05461": 67999843,
+            "entry-08190": 40124439
+          },
+          "expected": {
+            "entry-00001": 89779489,
+            "entry-02730": 31995087,
+            "entry-05461": 67999843,
+            "entry-08190": 40124439
+          }
+        },
+        "prompt_tokens": 147526,
+        "wall": 93.3237827999983
+      }
+    ]
+  },
+  {
+    "arm": "async",
+    "scores": [
+      {
+        "id": "merge",
+        "kind": "code",
+        "pass": false,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 34,
+            "passed": 33,
+            "failures": [
+              {
+                "test": 2,
+                "expected": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "actual": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "mutated": false
+              }
+            ]
+          }
+        },
+        "prompt_tokens": 113,
+        "wall": 5.840025500001502
+      },
+      {
+        "id": "lru",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 33,
+            "passed": 33,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 139,
+        "wall": 4.824280699998781
+      },
+      {
+        "id": "topo",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 35,
+            "passed": 35,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 125,
+        "wall": 5.4309107000008225
+      },
+      {
+        "id": "lower_bound",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 35,
+            "passed": 35,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 110,
+        "wall": 2.9043935000008787
+      },
+      {
+        "id": "flow",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "counter": 1
+          },
+          "expected": {
+            "counter": 2
+          }
+        },
+        "prompt_tokens": 52,
+        "wall": 1.2496855999997933
+      },
+      {
+        "id": "stateflow",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": [
+            7,
+            8,
+            9
+          ],
+          "expected": [
+            7,
+            8,
+            9
+          ]
+        },
+        "prompt_tokens": 58,
+        "wall": 1.0101094999990892
+      },
+      {
+        "id": "cancel",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": {
+            "normal": false,
+            "exception": "TimeoutCancellationException"
+          },
+          "expected": {
+            "normal": false,
+            "exception": "TimeoutCancellationException"
+          }
+        },
+        "prompt_tokens": 56,
+        "wall": 1.0741645000016433
+      },
+      {
+        "id": "lifecycle",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "starts": 3,
+            "cancellations": 2
+          },
+          "expected": {
+            "starts": 2,
+            "cancellations": 2
+          }
+        },
+        "prompt_tokens": 79,
+        "wall": 1.3994672000044375
+      },
+      {
+        "id": "java",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": {
+            "b": -2147483648,
+            "c": 2147483648
+          },
+          "expected": {
+            "b": -2147483648,
+            "c": 2147483648
+          }
+        },
+        "prompt_tokens": 48,
+        "wall": 1.4526288999986718
+      },
+      {
+        "id": "compose",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "runs": 2
+          },
+          "expected": {
+            "runs": 3
+          }
+        },
+        "prompt_tokens": 59,
+        "wall": 1.1923743000006652
+      },
+      {
+        "id": "long-2048",
+        "kind": "long",
+        "pass": true,
+        "details": {
+          "actual": {
+            "entry-00001": 31325997,
+            "entry-00682": 81299135,
+            "entry-01365": 30818392,
+            "entry-02046": 34069158
+          },
+          "expected": {
+            "entry-00001": 31325997,
+            "entry-00682": 81299135,
+            "entry-01365": 30818392,
+            "entry-02046": 34069158
+          }
+        },
+        "prompt_tokens": 36934,
+        "wall": 29.47364920000109
+      },
+      {
+        "id": "long-8192",
+        "kind": "long",
+        "pass": true,
+        "details": {
+          "actual": {
+            "entry-00001": 89779489,
+            "entry-02730": 31995087,
+            "entry-05461": 67999843,
+            "entry-08190": 40124439
+          },
+          "expected": {
+            "entry-00001": 89779489,
+            "entry-02730": 31995087,
+            "entry-05461": 67999843,
+            "entry-08190": 40124439
+          }
+        },
+        "prompt_tokens": 147526,
+        "wall": 93.75126319999981
+      }
+    ]
+  },
+  {
+    "arm": "baseline-after",
+    "scores": [
+      {
+        "id": "merge",
+        "kind": "code",
+        "pass": false,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 34,
+            "passed": 33,
+            "failures": [
+              {
+                "test": 2,
+                "expected": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "actual": [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "mutated": false
+              }
+            ]
+          }
+        },
+        "prompt_tokens": 113,
+        "wall": 5.967928600002779
+      },
+      {
+        "id": "lru",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 33,
+            "passed": 33,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 139,
+        "wall": 4.991710200003581
+      },
+      {
+        "id": "topo",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 35,
+            "passed": 35,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 125,
+        "wall": 5.807697900003404
+      },
+      {
+        "id": "lower_bound",
+        "kind": "code",
+        "pass": true,
+        "details": {
+          "exit": 0,
+          "result": {
+            "tests": 35,
+            "passed": 35,
+            "failures": []
+          }
+        },
+        "prompt_tokens": 110,
+        "wall": 2.9952634000001126
+      },
+      {
+        "id": "flow",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "counter": 1
+          },
+          "expected": {
+            "counter": 2
+          }
+        },
+        "prompt_tokens": 52,
+        "wall": 1.3305466000019806
+      },
+      {
+        "id": "stateflow",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": [
+            7,
+            8,
+            9
+          ],
+          "expected": [
+            7,
+            8,
+            9
+          ]
+        },
+        "prompt_tokens": 58,
+        "wall": 1.0534704999954556
+      },
+      {
+        "id": "cancel",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": {
+            "normal": false,
+            "exception": "TimeoutCancellationException"
+          },
+          "expected": {
+            "normal": false,
+            "exception": "TimeoutCancellationException"
+          }
+        },
+        "prompt_tokens": 56,
+        "wall": 1.1056762000007438
+      },
+      {
+        "id": "lifecycle",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "starts": 3,
+            "cancellations": 2
+          },
+          "expected": {
+            "starts": 2,
+            "cancellations": 2
+          }
+        },
+        "prompt_tokens": 79,
+        "wall": 1.4265998999981093
+      },
+      {
+        "id": "java",
+        "kind": "android",
+        "pass": true,
+        "details": {
+          "actual": {
+            "b": -2147483648,
+            "c": 2147483648
+          },
+          "expected": {
+            "b": -2147483648,
+            "c": 2147483648
+          }
+        },
+        "prompt_tokens": 48,
+        "wall": 1.5405916999952751
+      },
+      {
+        "id": "compose",
+        "kind": "android",
+        "pass": false,
+        "details": {
+          "actual": {
+            "runs": 2
+          },
+          "expected": {
+            "runs": 3
+          }
+        },
+        "prompt_tokens": 59,
+        "wall": 1.2156706000023405
+      },
+      {
+        "id": "long-2048",
+        "kind": "long",
+        "pass": true,
+        "details": {
+          "actual": {
+            "entry-00001": 31325997,
+            "entry-00682": 81299135,
+            "entry-01365": 30818392,
+            "entry-02046": 34069158
+          },
+          "expected": {
+            "entry-00001": 31325997,
+            "entry-00682": 81299135,
+            "entry-01365": 30818392,
+            "entry-02046": 34069158
+          }
+        },
+        "prompt_tokens": 36934,
+        "wall": 29.372607999997854
+      },
+      {
+        "id": "long-8192",
+        "kind": "long",
+        "pass": true,
+        "details": {
+          "actual": {
+            "entry-00001": 89779489,
+            "entry-02730": 31995087,
+            "entry-05461": 67999843,
+            "entry-08190": 40124439
+          },
+          "expected": {
+            "entry-00001": 89779489,
+            "entry-02730": 31995087,
+            "entry-05461": 67999843,
+            "entry-08190": 40124439
+          }
+        },
+        "prompt_tokens": 147526,
+        "wall": 93.48837620000268
+      }
+    ]
+  }
+]

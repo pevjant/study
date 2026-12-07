@@ -1,0 +1,162 @@
+{
+  "rc": 0,
+  "seconds": 60.27,
+  "harness": "pi",
+  "model": "local/Inkling-2-Mini-pi-adapted-Q8_0",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 4,
+    "message_start": 9,
+    "message_end": 9,
+    "message_update": 4362,
+    "tool_execution_start": 3,
+    "tool_execution_update": 6,
+    "tool_execution_end": 3,
+    "turn_end": 4,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-pi-adapted-Q8_0"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "write",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "ls -la && cat public_check.py 2>/dev/null",
+    "python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\n\n# cycle with independent part\ntry:\n    schedule([('a',1,['b']),('b',1,['a']),('ok',1,[])], 2)\n    print('ERROR: no cycle detected')\nexcept ValueError as e:\n    print('cycle ok:', e)\n\n# missing dep\ntry:\n    schedule([('a',1,['zzz'])], 1)\n    print('ERROR: missing dep not detected')\nexcept ValueError as e:\n    print('missing dep ok:', e)\n\n# slots < 1\ntry:\n    schedule([], 0)\n    print('ERROR: slots not detected')\nexcept ValueError as e:\n    print('slots ok:', e)\n\n# empty\nprint('empty:', schedule([], 3))\n\n# multiple completions at same time -> then fill\nj=[('a',2,[]),('b',2,[]),('c',1,['a','b'])]\nprint('sync:', schedule(j,2))\n\n# input not mutated\nj=[('c',1,['a']),('a',3,[]),('b',1,[])]\nsnapshot=list(j)\nsnapshot_deps=[list(x[2]) for x in j]\nschedule(j,2)\nassert j==snapshot and [list(x[2]) for x in j]==snapshot_deps\nprint('input unchanged')\n\n# dup id\ntry:\n    schedule([('a',1,[]),('a',1,[])],1)\nexcept ValueError as e:\n    print('dup ok:', e)\nEOF"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "z": [
+          0,
+          1
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "a": [
+          0,
+          4
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: missing dependency: x (for job a)"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be a positive integer"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

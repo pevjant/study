@@ -1,0 +1,590 @@
+[
+  {
+    "started": 1793715405.999027,
+    "wall": 9.86352330000227,
+    "tokens": 384,
+    "e2e": 38.93132183303218,
+    "decode": 43.4,
+    "prompt_ms": 994.7,
+    "prompt_tokens": 26,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nLRU Cache with explicit eviction and invariant documentation.\n\nAn LRU (Least Recently Used) cache evicts the least recently used item when\nthe cache is full and a new item needs to be inserted.\n\nInvariants:\n1. The cache never exceeds its maximum capacity (`capacity`).\n2. Every key in the cache maps to exactly one value; no duplicate keys exist.\n3. The internal doubly-linked list maintains the order of usage:\n   - The head (most recently used) is at the front.\n   - The tail (least recently used) is at the back.\n4. When `get(key)` is called and the key exists, that node is moved to the\n   front (head) of the list, marking it as most recently used.\n5. When `put(key, value)` is called:\n   - If the key already exists, its value is updated and the node is moved\n     to the front.\n   - If the key does not exist, a new node is created and added to the front.\n     If this causes the cache to exceed capacity, the tail node (least recently\n     used) is evicted.\n6. The dictionary (`_cache`) and the doubly-linked list are always in sync:\n   every node in the list has a corresponding entry in `_cache`, and vice versa.\n7. Eviction only occurs when inserting a new key that would exceed capacity;\n   updating an existing key never triggers eviction.\n\"\"\"\n\nfrom typing import Optional, Any\n\n\nclass _Node:\n    \"\"\"Doubly-linked list node for LRU cache.\"\"\"\n\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: Any, value: Any):\n        self.key = key\n        self",
+    "response": {
+      "id": "chatcmpl-4db5596b0c2b4027b45a74f5",
+      "object": "chat.completion",
+      "created": 1793715406,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nLRU Cache with explicit eviction and invariant documentation.\n\nAn LRU (Least Recently Used) cache evicts the least recently used item when\nthe cache is full and a new item needs to be inserted.\n\nInvariants:\n1. The cache never exceeds its maximum capacity (`capacity`).\n2. Every key in the cache maps to exactly one value; no duplicate keys exist.\n3. The internal doubly-linked list maintains the order of usage:\n   - The head (most recently used) is at the front.\n   - The tail (least recently used) is at the back.\n4. When `get(key)` is called and the key exists, that node is moved to the\n   front (head) of the list, marking it as most recently used.\n5. When `put(key, value)` is called:\n   - If the key already exists, its value is updated and the node is moved\n     to the front.\n   - If the key does not exist, a new node is created and added to the front.\n     If this causes the cache to exceed capacity, the tail node (least recently\n     used) is evicted.\n6. The dictionary (`_cache`) and the doubly-linked list are always in sync:\n   every node in the list has a corresponding entry in `_cache`, and vice versa.\n7. Eviction only occurs when inserting a new key that would exceed capacity;\n   updating an existing key never triggers eviction.\n\"\"\"\n\nfrom typing import Optional, Any\n\n\nclass _Node:\n    \"\"\"Doubly-linked list node for LRU cache.\"\"\"\n\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: Any, value: Any):\n        self.key = key\n        self"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 384,
+        "total_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 26,
+        "prompt_ms": 994.7,
+        "prompt_per_token_ms": 38.258,
+        "prompt_per_second": 26.1,
+        "predicted_n": 384,
+        "predicted_ms": 8851.3,
+        "predicted_per_token_ms": 23.05,
+        "predicted_per_second": 43.4,
+        "draft_n": 340,
+        "draft_n_accepted": 253
+      }
+    }
+  },
+  {
+    "started": 1793715415.8632522,
+    "wall": 10.077527599998575,
+    "tokens": 384,
+    "e2e": 38.104584303004465,
+    "decode": 40.4,
+    "prompt_ms": 571.9,
+    "prompt_tokens": 23,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.io.IOException\n\n/**\n * A search engine that simulates network calls with potential errors.\n */\nclass SearchEngine {\n    private val results = mapOf(\n        \"hello\" to listOf(\"Hello World\", \"Hello Kotlin\"),\n        \"world\" to listOf(\"World Peace\", \"Hello World\"),\n        \"kotlin\" to listOf(\"Kotlin Flow\", \"Kotlin Coroutines\"),\n        \"flow\" to listOf(\"Kotlin Flow\", \"Flow Operators\")\n    )\n\n    /**\n     * Simulates a network search call.\n     * Throws IOException for certain queries to demonstrate error propagation.\n     */\n    suspend fun search(query: String): List<String> {\n        // Simulate network delay\n        delay(100)\n        \n        // Simulate errors for specific queries\n        if (query.lowercase().contains(\"error\")) {\n            throw IOException(\"Search failed for query: $query\")\n        }\n        \n        return results[query.lowercase()] ?: emptyList()\n    }\n}\n\n/**\n * Debounced search implementation using Kotlin Flow.\n * \n * Features:\n * - Debounce: Waits for a pause in input before executing the search\n * - Cancellation: Cancels previous pending searches when new input arrives\n * - Error propagation: Errors from the search are propagated through the flow\n */\nclass DebouncedSearch(\n    private val searchEngine: SearchEngine,\n    private val debounceMillis: Long = 300L\n) {\n    \n    /**\n     * Creates a Flow that emits search results based on query changes.\n     * \n     * @param queryFlow A flow of search queries (e.g., from a text field)\n     * @return A flow",
+    "response": {
+      "id": "chatcmpl-d6305045cd3c4e4d9e263e05",
+      "object": "chat.completion",
+      "created": 1793715415,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.io.IOException\n\n/**\n * A search engine that simulates network calls with potential errors.\n */\nclass SearchEngine {\n    private val results = mapOf(\n        \"hello\" to listOf(\"Hello World\", \"Hello Kotlin\"),\n        \"world\" to listOf(\"World Peace\", \"Hello World\"),\n        \"kotlin\" to listOf(\"Kotlin Flow\", \"Kotlin Coroutines\"),\n        \"flow\" to listOf(\"Kotlin Flow\", \"Flow Operators\")\n    )\n\n    /**\n     * Simulates a network search call.\n     * Throws IOException for certain queries to demonstrate error propagation.\n     */\n    suspend fun search(query: String): List<String> {\n        // Simulate network delay\n        delay(100)\n        \n        // Simulate errors for specific queries\n        if (query.lowercase().contains(\"error\")) {\n            throw IOException(\"Search failed for query: $query\")\n        }\n        \n        return results[query.lowercase()] ?: emptyList()\n    }\n}\n\n/**\n * Debounced search implementation using Kotlin Flow.\n * \n * Features:\n * - Debounce: Waits for a pause in input before executing the search\n * - Cancellation: Cancels previous pending searches when new input arrives\n * - Error propagation: Errors from the search are propagated through the flow\n */\nclass DebouncedSearch(\n    private val searchEngine: SearchEngine,\n    private val debounceMillis: Long = 300L\n) {\n    \n    /**\n     * Creates a Flow that emits search results based on query changes.\n     * \n     * @param queryFlow A flow of search queries (e.g., from a text field)\n     * @return A flow"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 384,
+        "total_tokens": 407,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 23,
+        "prompt_ms": 571.9,
+        "prompt_per_token_ms": 24.865,
+        "prompt_per_second": 40.2,
+        "predicted_n": 384,
+        "predicted_ms": 9501.6,
+        "predicted_per_token_ms": 24.744,
+        "predicted_per_second": 40.4,
+        "draft_n": 316,
+        "draft_n_accepted": 244
+      }
+    }
+  },
+  {
+    "started": 1793715425.9413505,
+    "wall": 10.964633399999002,
+    "tokens": 384,
+    "e2e": 35.021690738883706,
+    "decode": 36.9,
+    "prompt_ms": 538.2,
+    "prompt_tokens": 24,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```typescript\n/**\n * A bounded concurrent work queue with cancellation support.\n * \n * Features:\n * - Bounded capacity: limits the number of pending tasks in the queue\n * - Concurrent execution: processes multiple tasks simultaneously up to a concurrency limit\n * - Cancellation: supports cancelling individual tasks or all pending/running tasks\n */\n\nexport interface Task<T = unknown> {\n  id: string;\n  execute: () => Promise<T>;\n  resolve: (value: T) => void;\n  reject: (reason?: any) => void;\n  cancelled: boolean;\n}\n\nexport class BoundedWorkQueue {\n  private readonly maxConcurrency: number;\n  private readonly maxQueueSize: number;\n  private queue: Task[] = [];\n  private runningCount: number = 0;\n  private tasksById: Map<string, Task> = new Map();\n  private isShutDown: boolean = false;\n\n  constructor(maxConcurrency: number = 5, maxQueueSize: number = 100) {\n    if (maxConcurrency < 1) {\n      throw new Error(\"maxConcurrency must be at least 1\");\n    }\n    if (maxQueueSize < 1) {\n      throw new Error(\"maxQueueSize must be at least 1\");\n    }\n    this.maxConcurrency = maxConcurrency;\n    this.maxQueueSize = maxQueueSize;\n  }\n\n  /**\n   * Enqueue a task for execution.\n   * @param id Unique identifier for the task\n   * @param execute Async function to execute\n   * @returns A promise that resolves with the result or rejects on error/cancellation\n   */\n  enqueue<T>(id: string, execute: () => Promise<T>): Promise<T> {\n    if",
+    "response": {
+      "id": "chatcmpl-a9c5afd23d354553aab61248",
+      "object": "chat.completion",
+      "created": 1793715425,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\n/**\n * A bounded concurrent work queue with cancellation support.\n * \n * Features:\n * - Bounded capacity: limits the number of pending tasks in the queue\n * - Concurrent execution: processes multiple tasks simultaneously up to a concurrency limit\n * - Cancellation: supports cancelling individual tasks or all pending/running tasks\n */\n\nexport interface Task<T = unknown> {\n  id: string;\n  execute: () => Promise<T>;\n  resolve: (value: T) => void;\n  reject: (reason?: any) => void;\n  cancelled: boolean;\n}\n\nexport class BoundedWorkQueue {\n  private readonly maxConcurrency: number;\n  private readonly maxQueueSize: number;\n  private queue: Task[] = [];\n  private runningCount: number = 0;\n  private tasksById: Map<string, Task> = new Map();\n  private isShutDown: boolean = false;\n\n  constructor(maxConcurrency: number = 5, maxQueueSize: number = 100) {\n    if (maxConcurrency < 1) {\n      throw new Error(\"maxConcurrency must be at least 1\");\n    }\n    if (maxQueueSize < 1) {\n      throw new Error(\"maxQueueSize must be at least 1\");\n    }\n    this.maxConcurrency = maxConcurrency;\n    this.maxQueueSize = maxQueueSize;\n  }\n\n  /**\n   * Enqueue a task for execution.\n   * @param id Unique identifier for the task\n   * @param execute Async function to execute\n   * @returns A promise that resolves with the result or rejects on error/cancellation\n   */\n  enqueue<T>(id: string, execute: () => Promise<T>): Promise<T> {\n    if"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 24,
+        "completion_tokens": 384,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 24,
+        "prompt_ms": 538.2,
+        "prompt_per_token_ms": 22.425,
+        "prompt_per_second": 44.6,
+        "predicted_n": 384,
+        "predicted_ms": 10404.8,
+        "predicted_per_token_ms": 27.096,
+        "predicted_per_second": 36.9,
+        "draft_n": 378,
+        "draft_n_accepted": 271
+      }
+    }
+  },
+  {
+    "started": 1793715436.9065354,
+    "wall": 12.56899759999942,
+    "tokens": 384,
+    "e2e": 30.551362345714644,
+    "decode": 32.4,
+    "prompt_ms": 700.8,
+    "prompt_tokens": 24,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "# SQL Transactions and Lost Updates: Explanation & Implementation\n\n## Understanding the Lost Update Problem\n\nA **lost update** occurs when two concurrent transactions read the same data, modify it independently, and write back their results \u2014 causing one transaction's changes to be overwritten by the other. This violates the **Isolation** property of ACID.\n\n### Classic Example (Without Protection)\n\n```\nTime    Transaction A              Transaction B\n------  -------------------------  -------------------------\nT1      BEGIN;\nT2      SELECT balance FROM accounts WHERE id=1;  -- reads 100\nT3                                   BEGIN;\nT4                                   SELECT balance FROM accounts WHERE id=1;  -- also reads 100\nT5      UPDATE accounts SET balance = 100 - 50 WHERE id=1;  -- writes 50\nT6      COMMIT;\nT7                                   UPDATE accounts SET balance = 100 + 30 WHERE id=1;  -- writes 130 (LOST A's update!)\nT8                                   COMMIT;\n\nResult: Balance = 130, but should be 80 (100 - 50 + 30)\n```\n\n## Solutions to Prevent Lost Updates\n\n### Solution 1: Pessimistic Locking (`SELECT ... FOR UPDATE`)\n\nThis is the most common and reliable approach. It acquires an exclusive lock on the row during the read, blocking other transactions from reading or modifying it until the transaction completes.\n\n```sql\n-- Transaction A\nBEGIN;\n    -- Acquire exclusive lock on the row\n    SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;\n    -- Application logic: new_balance = current_balance - 50\n    UPDATE accounts SET balance = balance - 50 WHERE id = 1;\nCOMMIT;",
+    "response": {
+      "id": "chatcmpl-6ec45ece870f45eb9f789baa",
+      "object": "chat.completion",
+      "created": 1793715436,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "# SQL Transactions and Lost Updates: Explanation & Implementation\n\n## Understanding the Lost Update Problem\n\nA **lost update** occurs when two concurrent transactions read the same data, modify it independently, and write back their results \u2014 causing one transaction's changes to be overwritten by the other. This violates the **Isolation** property of ACID.\n\n### Classic Example (Without Protection)\n\n```\nTime    Transaction A              Transaction B\n------  -------------------------  -------------------------\nT1      BEGIN;\nT2      SELECT balance FROM accounts WHERE id=1;  -- reads 100\nT3                                   BEGIN;\nT4                                   SELECT balance FROM accounts WHERE id=1;  -- also reads 100\nT5      UPDATE accounts SET balance = 100 - 50 WHERE id=1;  -- writes 50\nT6      COMMIT;\nT7                                   UPDATE accounts SET balance = 100 + 30 WHERE id=1;  -- writes 130 (LOST A's update!)\nT8                                   COMMIT;\n\nResult: Balance = 130, but should be 80 (100 - 50 + 30)\n```\n\n## Solutions to Prevent Lost Updates\n\n### Solution 1: Pessimistic Locking (`SELECT ... FOR UPDATE`)\n\nThis is the most common and reliable approach. It acquires an exclusive lock on the row during the read, blocking other transactions from reading or modifying it until the transaction completes.\n\n```sql\n-- Transaction A\nBEGIN;\n    -- Acquire exclusive lock on the row\n    SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;\n    -- Application logic: new_balance = current_balance - 50\n    UPDATE accounts SET balance = balance - 50 WHERE id = 1;\nCOMMIT;"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 24,
+        "completion_tokens": 384,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 24,
+        "prompt_ms": 700.8,
+        "prompt_per_token_ms": 29.2,
+        "prompt_per_second": 34.2,
+        "predicted_n": 384,
+        "predicted_ms": 11864.4,
+        "predicted_per_token_ms": 30.897,
+        "predicted_per_second": 32.4,
+        "draft_n": 389,
+        "draft_n_accepted": 247
+      }
+    }
+  },
+  {
+    "started": 1793715449.4760835,
+    "wall": 10.73829669999759,
+    "tokens": 384,
+    "e2e": 35.75986124504142,
+    "decode": 38.3,
+    "prompt_ms": 715.2,
+    "prompt_tokens": 25,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "# URL Parser Design, Testing, and Ambiguous Encodings\n\n## 1. Understanding the Problem Space\n\nURL parsing is deceptively complex due to:\n- **Percent-encoding** (`%XX`) with case sensitivity issues\n- **Ambiguous characters** that may or may not be encoded depending on context\n- **Multiple encoding schemes** (RFC 3986, WHATWG URL Standard, legacy browsers)\n- **Edge cases**: empty components, IPv6 hosts, IDN domains, fragment/query interactions\n\n## 2. Reference Implementation\n\n```python\n\"\"\"\nA robust URL parser that handles common ambiguities and edge cases.\nBased on RFC 3986 with pragmatic extensions for real-world URLs.\n\"\"\"\n\nimport re\nfrom urllib.parse import unquote, quote\nfrom dataclasses import dataclass, field\nfrom typing import Optional\n\n\n@dataclass\nclass ParsedURL:\n    \"\"\"Represents a parsed URL with all components.\"\"\"\n    scheme: str = \"\"\n    authority: str = \"\"\n    userinfo: str = \"\"\n    host: str = \"\"\n    port: Optional[int] = None\n    path: str = \"\"\n    query: str = \"\"\n    fragment: str = \"\"\n\n    def __str__(self) -> str:\n        parts = []\n        if self.scheme:\n            parts.append(f\"{self.scheme}://\")\n        if self.authority:\n            parts.append(self.authority)\n        if self.path:\n            # Ensure path starts with / if authority exists\n            if self.authority and not self.path.startswith(\"/\"):\n                parts.append(\"/\")\n            parts.append(self.path)\n        if self.query:\n            parts.append(f\"?{self.query}\")\n        if self.fragment:\n            parts.append(f\"#{self.fragment}\")\n        return \"\".",
+    "response": {
+      "id": "chatcmpl-c496cd98db1342c2be510345",
+      "object": "chat.completion",
+      "created": 1793715449,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "# URL Parser Design, Testing, and Ambiguous Encodings\n\n## 1. Understanding the Problem Space\n\nURL parsing is deceptively complex due to:\n- **Percent-encoding** (`%XX`) with case sensitivity issues\n- **Ambiguous characters** that may or may not be encoded depending on context\n- **Multiple encoding schemes** (RFC 3986, WHATWG URL Standard, legacy browsers)\n- **Edge cases**: empty components, IPv6 hosts, IDN domains, fragment/query interactions\n\n## 2. Reference Implementation\n\n```python\n\"\"\"\nA robust URL parser that handles common ambiguities and edge cases.\nBased on RFC 3986 with pragmatic extensions for real-world URLs.\n\"\"\"\n\nimport re\nfrom urllib.parse import unquote, quote\nfrom dataclasses import dataclass, field\nfrom typing import Optional\n\n\n@dataclass\nclass ParsedURL:\n    \"\"\"Represents a parsed URL with all components.\"\"\"\n    scheme: str = \"\"\n    authority: str = \"\"\n    userinfo: str = \"\"\n    host: str = \"\"\n    port: Optional[int] = None\n    path: str = \"\"\n    query: str = \"\"\n    fragment: str = \"\"\n\n    def __str__(self) -> str:\n        parts = []\n        if self.scheme:\n            parts.append(f\"{self.scheme}://\")\n        if self.authority:\n            parts.append(self.authority)\n        if self.path:\n            # Ensure path starts with / if authority exists\n            if self.authority and not self.path.startswith(\"/\"):\n                parts.append(\"/\")\n            parts.append(self.path)\n        if self.query:\n            parts.append(f\"?{self.query}\")\n        if self.fragment:\n            parts.append(f\"#{self.fragment}\")\n        return \"\"."
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 25,
+        "completion_tokens": 384,
+        "total_tokens": 409,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 25,
+        "prompt_ms": 715.2,
+        "prompt_per_token_ms": 28.608,
+        "prompt_per_second": 35.0,
+        "predicted_n": 384,
+        "predicted_ms": 10019.0,
+        "predicted_per_token_ms": 26.091,
+        "predicted_per_second": 38.3,
+        "draft_n": 327,
+        "draft_n_accepted": 256
+      }
+    }
+  },
+  {
+    "started": 1793715460.2152095,
+    "wall": 11.615097900001274,
+    "tokens": 384,
+    "e2e": 33.06041871588167,
+    "decode": 34.8,
+    "prompt_ms": 575.3,
+    "prompt_tokens": 22,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\nimport kotlinx.coroutines.sync.Mutex\nimport kotlinx.coroutines.sync.withLock\nimport java.util.concurrent.ConcurrentHashMap\n\n/**\n * A thread-safe repository that uses a Mutex to protect updates.\n * This ensures that read-modify-write operations are atomic and consistent.\n */\nclass Repository<T : Any> {\n    private val data = ConcurrentHashMap<String, T>()\n    private val mutex = Mutex()\n\n    /**\n     * Retrieves the value associated with the given key.\n     * Read operations do not require the mutex since ConcurrentHashMap is thread-safe for reads.\n     */\n    fun get(key: String): T? {\n        return data[key]\n    }\n\n    /**\n     * Inserts or updates the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the update operation.\n     */\n    suspend fun put(key: String, value: T) {\n        mutex.withLock {\n            data[key] = value\n        }\n    }\n\n    /**\n     * Removes the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the remove operation.\n     */\n    suspend fun remove(key: String): T? {\n        return mutex.withLock {\n            data.remove(key)\n        }\n    }\n\n    /**\n     * Atomically updates the value for the given key using the provided update function.\n     * If the key does not exist, the initial value is used as the starting point.\n     * Uses a mutex to ensure atomicity of the read-modify-write operation.\n     */\n    suspend fun update(key: String, initialValue: T, updateFunction: (T) -> T): T {\n        return mutex.withLock {\n            val current = data[key] ?: initialValue\n            val updated = updateFunction(current)\n",
+    "response": {
+      "id": "chatcmpl-6a700524884d480aabb9ceee",
+      "object": "chat.completion",
+      "created": 1793715460,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\nimport kotlinx.coroutines.sync.Mutex\nimport kotlinx.coroutines.sync.withLock\nimport java.util.concurrent.ConcurrentHashMap\n\n/**\n * A thread-safe repository that uses a Mutex to protect updates.\n * This ensures that read-modify-write operations are atomic and consistent.\n */\nclass Repository<T : Any> {\n    private val data = ConcurrentHashMap<String, T>()\n    private val mutex = Mutex()\n\n    /**\n     * Retrieves the value associated with the given key.\n     * Read operations do not require the mutex since ConcurrentHashMap is thread-safe for reads.\n     */\n    fun get(key: String): T? {\n        return data[key]\n    }\n\n    /**\n     * Inserts or updates the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the update operation.\n     */\n    suspend fun put(key: String, value: T) {\n        mutex.withLock {\n            data[key] = value\n        }\n    }\n\n    /**\n     * Removes the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the remove operation.\n     */\n    suspend fun remove(key: String): T? {\n        return mutex.withLock {\n            data.remove(key)\n        }\n    }\n\n    /**\n     * Atomically updates the value for the given key using the provided update function.\n     * If the key does not exist, the initial value is used as the starting point.\n     * Uses a mutex to ensure atomicity of the read-modify-write operation.\n     */\n    suspend fun update(key: String, initialValue: T, updateFunction: (T) -> T): T {\n        return mutex.withLock {\n            val current = data[key] ?: initialValue\n            val updated = updateFunction(current)\n"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 22,
+        "completion_tokens": 384,
+        "total_tokens": 406,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 22,
+        "prompt_ms": 575.3,
+        "prompt_per_token_ms": 26.15,
+        "prompt_per_second": 38.2,
+        "predicted_n": 384,
+        "predicted_ms": 11036.0,
+        "predicted_per_token_ms": 28.74,
+        "predicted_per_second": 34.8,
+        "draft_n": 337,
+        "draft_n_accepted": 279
+      }
+    }
+  },
+  {
+    "started": 1793715471.8309052,
+    "wall": 10.510588500001177,
+    "tokens": 384,
+    "e2e": 36.53458605100533,
+    "decode": 39.3,
+    "prompt_ms": 731.9,
+    "prompt_tokens": 26,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nLRU Cache with explicit eviction and invariant documentation.\n\nAn LRU (Least Recently Used) cache evicts the least recently used item when\nthe cache is full and a new item needs to be inserted.\n\nInvariants:\n1. The cache never exceeds its maximum capacity (`capacity`).\n2. Every key in the cache maps to exactly one value; no duplicate keys exist.\n3. The internal doubly-linked list maintains the order of usage:\n   - The head (most recently used) is at the front.\n   - The tail (least recently used) is at the back.\n4. When `get(key)` is called and the key exists, that node is moved to the\n   head of the list (marked as most recently used).\n5. When `put(key, value)` is called:\n   a. If the key already exists, its value is updated and the node is moved\n      to the head.\n   b. If the key does not exist, a new node is created and added to the head.\n      If this causes the cache to exceed capacity, the tail node (LRU) is\n      evicted from both the linked list and the hash map.\n6. The hash map (`_cache`) always contains exactly one entry per node in the\n   linked list, and vice versa. There are no orphaned nodes or dangling keys.\n7. Eviction only occurs when inserting a new key that would exceed capacity;\n   updating an existing key never triggers eviction.\n\"\"\"\n\nfrom typing import Optional, Any\n\n\nclass _Node:\n    \"\"\"Doubly-linked list node for LRU cache.\"\"\"\n\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: Any = None, value: Any = None",
+    "response": {
+      "id": "chatcmpl-dda82968389342ac91048f19",
+      "object": "chat.completion",
+      "created": 1793715471,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nLRU Cache with explicit eviction and invariant documentation.\n\nAn LRU (Least Recently Used) cache evicts the least recently used item when\nthe cache is full and a new item needs to be inserted.\n\nInvariants:\n1. The cache never exceeds its maximum capacity (`capacity`).\n2. Every key in the cache maps to exactly one value; no duplicate keys exist.\n3. The internal doubly-linked list maintains the order of usage:\n   - The head (most recently used) is at the front.\n   - The tail (least recently used) is at the back.\n4. When `get(key)` is called and the key exists, that node is moved to the\n   head of the list (marked as most recently used).\n5. When `put(key, value)` is called:\n   a. If the key already exists, its value is updated and the node is moved\n      to the head.\n   b. If the key does not exist, a new node is created and added to the head.\n      If this causes the cache to exceed capacity, the tail node (LRU) is\n      evicted from both the linked list and the hash map.\n6. The hash map (`_cache`) always contains exactly one entry per node in the\n   linked list, and vice versa. There are no orphaned nodes or dangling keys.\n7. Eviction only occurs when inserting a new key that would exceed capacity;\n   updating an existing key never triggers eviction.\n\"\"\"\n\nfrom typing import Optional, Any\n\n\nclass _Node:\n    \"\"\"Doubly-linked list node for LRU cache.\"\"\"\n\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key: Any = None, value: Any = None"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 26,
+        "completion_tokens": 384,
+        "total_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 26,
+        "prompt_ms": 731.9,
+        "prompt_per_token_ms": 28.15,
+        "prompt_per_second": 35.5,
+        "predicted_n": 384,
+        "predicted_ms": 9770.9,
+        "predicted_per_token_ms": 25.445,
+        "predicted_per_second": 39.3,
+        "draft_n": 339,
+        "draft_n_accepted": 247
+      }
+    }
+  },
+  {
+    "started": 1793715482.3421721,
+    "wall": 10.566735000000335,
+    "tokens": 384,
+    "e2e": 36.34045899703057,
+    "decode": 38.8,
+    "prompt_ms": 651.8,
+    "prompt_tokens": 23,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * A search engine that simulates network/database queries with variable latency.\n */\nclass SearchEngine {\n    private val callCount = AtomicInteger(0)\n\n    /**\n     * Simulates a search query with artificial delay and occasional errors.\n     * @param query The search term\n     * @return List of results matching the query\n     * @throws Exception if the simulated backend fails\n     */\n    suspend fun search(query: String): List<String> {\n        val id = callCount.incrementAndGet()\n        // Simulate variable network latency (50-200ms)\n        delay((50..200).random().toLong())\n\n        // Simulate occasional errors (~10% chance for non-empty queries)\n        if (query.isNotEmpty() && id % 10 == 0) {\n            throw Exception(\"Search backend error for query: '$query'\")\n        }\n\n        // Return mock results based on query\n        return when {\n            query.isBlank() -> emptyList()\n            else -> listOf(\n                \"Result 1 for '$query'\",\n                \"Result 2 for '$query'\",\n                \"Result 3 for '$query'\"\n            )\n        }\n    }\n}\n\n/**\n * Debounced search flow that:\n * - Debounces rapid input changes (default 300ms)\n * - Cancels previous in-flight searches when new queries arrive\n * - Propagates errors from the search engine\n * - Emits results only after debounce period and successful completion\n */\nfun createDebouncedSearchFlow(\n    queryFlow: Flow<String>,\n    searchEngine: SearchEngine,\n    debounceMillis: Long =",
+    "response": {
+      "id": "chatcmpl-349872ba175148deb8162b7f",
+      "object": "chat.completion",
+      "created": 1793715482,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicInteger\n\n/**\n * A search engine that simulates network/database queries with variable latency.\n */\nclass SearchEngine {\n    private val callCount = AtomicInteger(0)\n\n    /**\n     * Simulates a search query with artificial delay and occasional errors.\n     * @param query The search term\n     * @return List of results matching the query\n     * @throws Exception if the simulated backend fails\n     */\n    suspend fun search(query: String): List<String> {\n        val id = callCount.incrementAndGet()\n        // Simulate variable network latency (50-200ms)\n        delay((50..200).random().toLong())\n\n        // Simulate occasional errors (~10% chance for non-empty queries)\n        if (query.isNotEmpty() && id % 10 == 0) {\n            throw Exception(\"Search backend error for query: '$query'\")\n        }\n\n        // Return mock results based on query\n        return when {\n            query.isBlank() -> emptyList()\n            else -> listOf(\n                \"Result 1 for '$query'\",\n                \"Result 2 for '$query'\",\n                \"Result 3 for '$query'\"\n            )\n        }\n    }\n}\n\n/**\n * Debounced search flow that:\n * - Debounces rapid input changes (default 300ms)\n * - Cancels previous in-flight searches when new queries arrive\n * - Propagates errors from the search engine\n * - Emits results only after debounce period and successful completion\n */\nfun createDebouncedSearchFlow(\n    queryFlow: Flow<String>,\n    searchEngine: SearchEngine,\n    debounceMillis: Long ="
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 384,
+        "total_tokens": 407,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 23,
+        "prompt_ms": 651.8,
+        "prompt_per_token_ms": 28.339,
+        "prompt_per_second": 35.3,
+        "predicted_n": 384,
+        "predicted_ms": 9894.6,
+        "predicted_per_token_ms": 25.767,
+        "predicted_per_second": 38.8,
+        "draft_n": 297,
+        "draft_n_accepted": 241
+      }
+    }
+  },
+  {
+    "started": 1793715492.9095533,
+    "wall": 9.616609099997731,
+    "tokens": 384,
+    "e2e": 39.930914941742884,
+    "decode": 42.8,
+    "prompt_ms": 622.7,
+    "prompt_tokens": 24,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```typescript\n/**\n * A bounded concurrent work queue with cancellation support.\n * \n * Features:\n * - Bounded capacity: limits the number of pending tasks in the queue\n * - Concurrent execution: processes multiple tasks simultaneously up to a concurrency limit\n * - Cancellation: supports cancelling individual tasks or all pending/running tasks\n */\n\nexport interface Task<T = unknown> {\n  id: string;\n  execute: () => Promise<T>;\n  resolve: (value: T) => void;\n  reject: (reason?: any) => void;\n  cancelled: boolean;\n}\n\nexport interface QueueOptions {\n  /** Maximum number of tasks that can be queued (pending + running). Default: Infinity */\n  maxQueueSize?: number;\n  /** Maximum number of tasks executing concurrently. Default: 1 */\n  concurrency?: number;\n}\n\nexport class WorkQueue<T = unknown> {\n  private queue: Task<T>[] = [];\n  private runningCount: number = 0;\n  private options: Required<QueueOptions>;\n  private taskMap: Map<string, Task<T>> = new Map();\n  private isClosed: boolean = false;\n\n  constructor(options?: QueueOptions) {\n    this.options = {\n      maxQueueSize: options?.maxQueueSize ?? Infinity,\n      concurrency: options?.concurrency ?? 1,\n    };\n  }\n\n  /**\n   * Add a task to the queue. Returns a promise that resolves when the task completes.\n   * Throws if the queue is full or closed.\n   */\n  enqueue(execute: () => Promise<T>, id?: string): Promise<T> {\n    if (this.isClosed) {\n      return Promise.reject(new Error(\"Queue is closed\"));\n    }\n\n    const taskId = id",
+    "response": {
+      "id": "chatcmpl-c2c554a39f3642a3bfb44dc9",
+      "object": "chat.completion",
+      "created": 1793715492,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\n/**\n * A bounded concurrent work queue with cancellation support.\n * \n * Features:\n * - Bounded capacity: limits the number of pending tasks in the queue\n * - Concurrent execution: processes multiple tasks simultaneously up to a concurrency limit\n * - Cancellation: supports cancelling individual tasks or all pending/running tasks\n */\n\nexport interface Task<T = unknown> {\n  id: string;\n  execute: () => Promise<T>;\n  resolve: (value: T) => void;\n  reject: (reason?: any) => void;\n  cancelled: boolean;\n}\n\nexport interface QueueOptions {\n  /** Maximum number of tasks that can be queued (pending + running). Default: Infinity */\n  maxQueueSize?: number;\n  /** Maximum number of tasks executing concurrently. Default: 1 */\n  concurrency?: number;\n}\n\nexport class WorkQueue<T = unknown> {\n  private queue: Task<T>[] = [];\n  private runningCount: number = 0;\n  private options: Required<QueueOptions>;\n  private taskMap: Map<string, Task<T>> = new Map();\n  private isClosed: boolean = false;\n\n  constructor(options?: QueueOptions) {\n    this.options = {\n      maxQueueSize: options?.maxQueueSize ?? Infinity,\n      concurrency: options?.concurrency ?? 1,\n    };\n  }\n\n  /**\n   * Add a task to the queue. Returns a promise that resolves when the task completes.\n   * Throws if the queue is full or closed.\n   */\n  enqueue(execute: () => Promise<T>, id?: string): Promise<T> {\n    if (this.isClosed) {\n      return Promise.reject(new Error(\"Queue is closed\"));\n    }\n\n    const taskId = id"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 24,
+        "completion_tokens": 384,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 24,
+        "prompt_ms": 622.7,
+        "prompt_per_token_ms": 25.946,
+        "prompt_per_second": 38.5,
+        "predicted_n": 384,
+        "predicted_ms": 8970.6,
+        "predicted_per_token_ms": 23.361,
+        "predicted_per_second": 42.8,
+        "draft_n": 346,
+        "draft_n_accepted": 264
+      }
+    }
+  },
+  {
+    "started": 1793715502.5270011,
+    "wall": 13.385580800000753,
+    "tokens": 384,
+    "e2e": 28.6875859731076,
+    "decode": 30.5,
+    "prompt_ms": 804.9,
+    "prompt_tokens": 24,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "# SQL Transactions and Lost Updates: Explanation & Implementation\n\n## Understanding the Lost Update Problem\n\nA **lost update** occurs when two concurrent transactions read the same data, modify it independently, and write back their results \u2014 causing one transaction's changes to be overwritten by the other. This violates the **Isolation** property of ACID.\n\n### Classic Example (Without Protection)\n\n```\nTime    Transaction A              Transaction B\n------  -------------------------  -------------------------\nT1      BEGIN;\nT2      SELECT balance FROM accounts WHERE id=1;  -- reads 100\nT3                                   BEGIN;\nT4                                   SELECT balance FROM accounts WHERE id=1;  -- also reads 100\nT5      UPDATE accounts SET balance = 100 - 50 WHERE id=1;  -- writes 50\nT6      COMMIT;\nT7                                   UPDATE accounts SET balance = 100 + 30 WHERE id=1;  -- writes 130 (LOST A's update!)\nT8                                   COMMIT;\n\nResult: Balance = 130, but should be 80 (100 - 50 + 30)\n```\n\n## Solutions to Prevent Lost Updates\n\n### Solution 1: Pessimistic Locking (`SELECT ... FOR UPDATE`)\n\nThis is the most common and reliable approach. It acquires an exclusive lock on the row during the read, blocking other transactions from reading or modifying it until the transaction completes.\n\n```sql\n-- Transaction A\nBEGIN;\n    -- Acquire exclusive lock on the row\n    SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;\n    -- Application logic: new_balance = current_balance - 50\n    UPDATE accounts SET balance = balance - 50 WHERE id = 1;\nCOMMIT;",
+    "response": {
+      "id": "chatcmpl-da4bb8b32a9d45dcadd23b9b",
+      "object": "chat.completion",
+      "created": 1793715502,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "# SQL Transactions and Lost Updates: Explanation & Implementation\n\n## Understanding the Lost Update Problem\n\nA **lost update** occurs when two concurrent transactions read the same data, modify it independently, and write back their results \u2014 causing one transaction's changes to be overwritten by the other. This violates the **Isolation** property of ACID.\n\n### Classic Example (Without Protection)\n\n```\nTime    Transaction A              Transaction B\n------  -------------------------  -------------------------\nT1      BEGIN;\nT2      SELECT balance FROM accounts WHERE id=1;  -- reads 100\nT3                                   BEGIN;\nT4                                   SELECT balance FROM accounts WHERE id=1;  -- also reads 100\nT5      UPDATE accounts SET balance = 100 - 50 WHERE id=1;  -- writes 50\nT6      COMMIT;\nT7                                   UPDATE accounts SET balance = 100 + 30 WHERE id=1;  -- writes 130 (LOST A's update!)\nT8                                   COMMIT;\n\nResult: Balance = 130, but should be 80 (100 - 50 + 30)\n```\n\n## Solutions to Prevent Lost Updates\n\n### Solution 1: Pessimistic Locking (`SELECT ... FOR UPDATE`)\n\nThis is the most common and reliable approach. It acquires an exclusive lock on the row during the read, blocking other transactions from reading or modifying it until the transaction completes.\n\n```sql\n-- Transaction A\nBEGIN;\n    -- Acquire exclusive lock on the row\n    SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;\n    -- Application logic: new_balance = current_balance - 50\n    UPDATE accounts SET balance = balance - 50 WHERE id = 1;\nCOMMIT;"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 24,
+        "completion_tokens": 384,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 24,
+        "prompt_ms": 804.9,
+        "prompt_per_token_ms": 33.538,
+        "prompt_per_second": 29.8,
+        "predicted_n": 384,
+        "predicted_ms": 12576.8,
+        "predicted_per_token_ms": 32.752,
+        "predicted_per_second": 30.5,
+        "draft_n": 388,
+        "draft_n_accepted": 242
+      }
+    }
+  },
+  {
+    "started": 1793715515.9134774,
+    "wall": 10.867161099999066,
+    "tokens": 384,
+    "e2e": 35.33581553327971,
+    "decode": 38.0,
+    "prompt_ms": 745.1,
+    "prompt_tokens": 25,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "# URL Parser Design, Testing, and Ambiguous Encodings\n\n## 1. Understanding the Problem Space\n\nURL parsing is deceptively complex due to:\n- **Percent-encoding ambiguities**: `%2F` vs `/`, `%3A` vs `:`\n- **Case sensitivity**: `%2f` vs `%2F` (RFC says hex digits are case-insensitive)\n- **Double encoding**: `%252F` \u2192 `%2F` \u2192 `/`\n- **Unicode normalization**: NFC vs NFD forms of the same character\n- **Path traversal**: `..`, `.`, and encoded variants like `%2e%2e`\n- **Fragment/query boundary confusion**: `#` and `?` in different contexts\n\n## 2. URL Parser Implementation\n\n```python\n\"\"\"\nA robust URL parser that handles common edge cases and ambiguous encodings.\n\nReferences:\n- RFC 3986: Uniform Resource Identifier (URI): Generic Syntax\n- WHATWG URL Standard\n- RFC 3987: Internationalized Resource Identifiers (IRIs)\n\"\"\"\n\nimport re\nfrom urllib.parse import unquote, quote, urlparse, urlunparse\nfrom typing import Optional, NamedTuple\n\n\nclass ParsedURL(NamedTuple):\n    \"\"\"Structured representation of a parsed URL.\"\"\"\n    scheme: str\n    authority: str       # host[:port] or userinfo@host[:port]\n    path: str            # decoded path (but NOT double-decoded)\n    query: str           # raw query string (not decoded)\n    fragment: str        # raw fragment (not decoded)\n\n    @property\n    def host(self) -> str:\n        \"\"\"Extract host from authority, stripping userinfo and port.\"\"\"\n        auth = self.authority\n        if '@' in auth:\n            auth",
+    "response": {
+      "id": "chatcmpl-6a3b2465ca5b45a59642f47e",
+      "object": "chat.completion",
+      "created": 1793715515,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "# URL Parser Design, Testing, and Ambiguous Encodings\n\n## 1. Understanding the Problem Space\n\nURL parsing is deceptively complex due to:\n- **Percent-encoding ambiguities**: `%2F` vs `/`, `%3A` vs `:`\n- **Case sensitivity**: `%2f` vs `%2F` (RFC says hex digits are case-insensitive)\n- **Double encoding**: `%252F` \u2192 `%2F` \u2192 `/`\n- **Unicode normalization**: NFC vs NFD forms of the same character\n- **Path traversal**: `..`, `.`, and encoded variants like `%2e%2e`\n- **Fragment/query boundary confusion**: `#` and `?` in different contexts\n\n## 2. URL Parser Implementation\n\n```python\n\"\"\"\nA robust URL parser that handles common edge cases and ambiguous encodings.\n\nReferences:\n- RFC 3986: Uniform Resource Identifier (URI): Generic Syntax\n- WHATWG URL Standard\n- RFC 3987: Internationalized Resource Identifiers (IRIs)\n\"\"\"\n\nimport re\nfrom urllib.parse import unquote, quote, urlparse, urlunparse\nfrom typing import Optional, NamedTuple\n\n\nclass ParsedURL(NamedTuple):\n    \"\"\"Structured representation of a parsed URL.\"\"\"\n    scheme: str\n    authority: str       # host[:port] or userinfo@host[:port]\n    path: str            # decoded path (but NOT double-decoded)\n    query: str           # raw query string (not decoded)\n    fragment: str        # raw fragment (not decoded)\n\n    @property\n    def host(self) -> str:\n        \"\"\"Extract host from authority, stripping userinfo and port.\"\"\"\n        auth = self.authority\n        if '@' in auth:\n            auth"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 25,
+        "completion_tokens": 384,
+        "total_tokens": 409,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 25,
+        "prompt_ms": 745.1,
+        "prompt_per_token_ms": 29.804,
+        "prompt_per_second": 33.6,
+        "predicted_n": 384,
+        "predicted_ms": 10102.8,
+        "predicted_per_token_ms": 26.309,
+        "predicted_per_second": 38.0,
+        "draft_n": 338,
+        "draft_n_accepted": 238
+      }
+    }
+  },
+  {
+    "started": 1793715526.7814546,
+    "wall": 11.83868099999745,
+    "tokens": 384,
+    "e2e": 32.43604587369849,
+    "decode": 34.2,
+    "prompt_ms": 621.2,
+    "prompt_tokens": 22,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\nimport kotlinx.coroutines.sync.Mutex\nimport kotlinx.coroutines.sync.withLock\nimport java.util.concurrent.ConcurrentHashMap\n\n/**\n * A thread-safe repository that uses a Mutex to protect updates.\n * This ensures that read-modify-write operations are atomic and consistent.\n */\nclass Repository<T : Any> {\n    private val data = ConcurrentHashMap<String, T>()\n    private val mutex = Mutex()\n\n    /**\n     * Retrieves the value associated with the given key.\n     * Read operations do not require the mutex since ConcurrentHashMap is thread-safe for reads.\n     */\n    fun get(key: String): T? {\n        return data[key]\n    }\n\n    /**\n     * Inserts or updates the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the update operation.\n     */\n    suspend fun put(key: String, value: T) {\n        mutex.withLock {\n            data[key] = value\n        }\n    }\n\n    /**\n     * Removes the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the remove operation.\n     */\n    suspend fun remove(key: String): T? {\n        return mutex.withLock {\n            data.remove(key)\n        }\n    }\n\n    /**\n     * Atomically updates the value for the given key using the provided update function.\n     * If the key does not exist, the update function receives null.\n     * Uses a mutex to ensure atomicity of the read-modify-write operation.\n     */\n    suspend fun update(key: String, updater: (T?) -> T?): T? {\n        return mutex.withLock {\n            val currentValue = data[key]\n            val newValue = updater(currentValue)\n            if (newValue != null) {\n               ",
+    "response": {
+      "id": "chatcmpl-f0ba8f0dbe5342cda9212dea",
+      "object": "chat.completion",
+      "created": 1793715526,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\nimport kotlinx.coroutines.sync.Mutex\nimport kotlinx.coroutines.sync.withLock\nimport java.util.concurrent.ConcurrentHashMap\n\n/**\n * A thread-safe repository that uses a Mutex to protect updates.\n * This ensures that read-modify-write operations are atomic and consistent.\n */\nclass Repository<T : Any> {\n    private val data = ConcurrentHashMap<String, T>()\n    private val mutex = Mutex()\n\n    /**\n     * Retrieves the value associated with the given key.\n     * Read operations do not require the mutex since ConcurrentHashMap is thread-safe for reads.\n     */\n    fun get(key: String): T? {\n        return data[key]\n    }\n\n    /**\n     * Inserts or updates the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the update operation.\n     */\n    suspend fun put(key: String, value: T) {\n        mutex.withLock {\n            data[key] = value\n        }\n    }\n\n    /**\n     * Removes the value associated with the given key.\n     * Uses a mutex to ensure atomicity of the remove operation.\n     */\n    suspend fun remove(key: String): T? {\n        return mutex.withLock {\n            data.remove(key)\n        }\n    }\n\n    /**\n     * Atomically updates the value for the given key using the provided update function.\n     * If the key does not exist, the update function receives null.\n     * Uses a mutex to ensure atomicity of the read-modify-write operation.\n     */\n    suspend fun update(key: String, updater: (T?) -> T?): T? {\n        return mutex.withLock {\n            val currentValue = data[key]\n            val newValue = updater(currentValue)\n            if (newValue != null) {\n               "
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 22,
+        "completion_tokens": 384,
+        "total_tokens": 406,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 22,
+        "prompt_ms": 621.2,
+        "prompt_per_token_ms": 28.236,
+        "prompt_per_second": 35.4,
+        "predicted_n": 384,
+        "predicted_ms": 11213.6,
+        "predicted_per_token_ms": 29.202,
+        "predicted_per_second": 34.2,
+        "draft_n": 341,
+        "draft_n_accepted": 269
+      }
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "sha256": "a552555099dcf9a769a766bb171d57d813b7baf693fa02f417bfe6ff229ba595",
+  "ranking": {
+    "trace": 23609,
+    "base": 967
+  },
+  "training_requests": 32,
+  "training_categories": {
+    "android-os": 10,
+    "java": 6,
+    "cpp": 1,
+    "go": 1,
+    "rust": 4,
+    "sql": 1,
+    "swift": 1,
+    "kotlin": 6,
+    "typescript": 1,
+    "python": 1
+  },
+  "pairs": 24576,
+  "method": "tools/make_profile.py rank_profile reorder=True, training trace frequency only; matched language probes excluded"
+}

@@ -1,0 +1,2560 @@
+{
+  "arm": "stock-before",
+  "summary": {
+    "runs": 12,
+    "mean_e2e": 40.01336450551529,
+    "median_e2e": 39.25149270993896,
+    "aggregate_e2e": 39.398387073980594,
+    "mean_decode": 44.266666666666666,
+    "mean_prompt_ms": 914.5416666666666
+  },
+  "resources": {
+    "samples": 115,
+    "sampling_errors": 0,
+    "cpu_power_w": null,
+    "mean_cpu": 50.638260869565215,
+    "max_cpu": 56.1,
+    "mean_vcache_cpu": 47.23342391304348,
+    "max_vcache_cpu": 51.51875,
+    "mean_other_ccd_cpu": 54.00657608695652,
+    "max_other_ccd_cpu": 62.725,
+    "mean_gpu_util": 94.98260869565217,
+    "max_gpu_util": 100,
+    "mean_gpu_power": 143.83025217391304,
+    "max_gpu_power": 166.482,
+    "mean_gpu_temp": 49.62608695652174,
+    "max_gpu_temp": 53,
+    "mean_disk_read_mb": 1027.1361911596423,
+    "max_disk_read_mb": 1978.4189595960113,
+    "mean_gpu_pcie_rx_mb": 4072.5449983016306,
+    "max_gpu_pcie_rx_mb": 14763.306640625,
+    "min_free_gib": 5.294673919677734,
+    "min_commit_free_gib": 68.25451278686523
+  },
+  "performance": [
+    {
+      "started": 1793740215.4939225,
+      "wall": 8.642017199999827,
+      "tokens": 384,
+      "e2e": 44.434070323304574,
+      "decode": 49.1,
+      "prompt_ms": 794.2,
+      "prompt_tokens": 57,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client process to a service hosted in `system_server` causes a permanent hang during service reconnection. The root cause is a **lock-ordering inversion** between the `ServiceManager` lock and the `BinderProxy` internal lock, exacerbated by improper handling of `DeathRecipient` callbacks and calling identity propagation.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR-like behavior but at system level).\n- Logcat shows: `\"Waiting for binder thread pool\"` or `\"Deadlock detected\"`.\n- `dumpsys activity services` hangs when querying the affected service.\n- The issue occurs intermittently during **service reconnect** after a client process restarts or crashes.\n\n### Reproduction Conditions\n1. A system service (e.g., `MySystemManagerService`) is registered with `ServiceManager`.\n2. A client app binds to this service via `bindService()`.\n3. The client process crashes or is killed.\n4. The client restarts and attempts to reconnect to the same service.\n5. During reconnection, a synchronous Binder call from the new client instance triggers a deadlock in `system_server`.\n\n---\n\n## 2. Architecture Overview\n\n### Key Components Involved\n\n```\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   Client App    \u2502       \u2502   system_server      \u2502       \u2502   ServiceManager    \u2502\n\u2502                 \u2502       \u2502                      \u2502       \u2502                     \u2502\n\u2502  MyClient.java  \u2502\u25c4\u2500\u2500\u2500\u2500\u2500\u25ba\u2502  MySystemManagerSvc  \u2502",
+      "response": {
+        "id": "chatcmpl-a63551c4ed43498da84580d2",
+        "object": "chat.completion",
+        "created": 1793740215,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client process to a service hosted in `system_server` causes a permanent hang during service reconnection. The root cause is a **lock-ordering inversion** between the `ServiceManager` lock and the `BinderProxy` internal lock, exacerbated by improper handling of `DeathRecipient` callbacks and calling identity propagation.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR-like behavior but at system level).\n- Logcat shows: `\"Waiting for binder thread pool\"` or `\"Deadlock detected\"`.\n- `dumpsys activity services` hangs when querying the affected service.\n- The issue occurs intermittently during **service reconnect** after a client process restarts or crashes.\n\n### Reproduction Conditions\n1. A system service (e.g., `MySystemManagerService`) is registered with `ServiceManager`.\n2. A client app binds to this service via `bindService()`.\n3. The client process crashes or is killed.\n4. The client restarts and attempts to reconnect to the same service.\n5. During reconnection, a synchronous Binder call from the new client instance triggers a deadlock in `system_server`.\n\n---\n\n## 2. Architecture Overview\n\n### Key Components Involved\n\n```\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   Client App    \u2502       \u2502   system_server      \u2502       \u2502   ServiceManager    \u2502\n\u2502                 \u2502       \u2502                      \u2502       \u2502                     \u2502\n\u2502  MyClient.java  \u2502\u25c4\u2500\u2500\u2500\u2500\u2500\u25ba\u2502  MySystemManagerSvc  \u2502"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 57,
+          "completion_tokens": 384,
+          "total_tokens": 441,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 57,
+          "prompt_ms": 794.2,
+          "prompt_per_token_ms": 13.933,
+          "prompt_per_second": 71.8,
+          "predicted_n": 384,
+          "predicted_ms": 7828.5,
+          "predicted_per_token_ms": 20.387,
+          "predicted_per_second": 49.1,
+          "draft_n": 299,
+          "draft_n_accepted": 207
+        }
+      },
+      "kind": "android-os",
+      "repeat": 0
+    },
+    {
+      "started": 1793740224.1364603,
+      "wall": 8.498988100000133,
+      "tokens": 384,
+      "e2e": 45.18184935451245,
+      "decode": 49.8,
+      "prompt_ms": 761.0,
+      "prompt_tokens": 46,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * by tracking request generations.\n */\nclass PaginatedRepository(\n    private val apiService: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n    // Monotonically increasing generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0)\n\n    // Current active job for the latest fetch operation\n    @Volatile\n    private var currentFetchJob: Job? = null\n\n    // Flow of items from the database (source of truth)\n    val itemsFlow: Flow<List<Item>> = dao.getAllItems()\n\n    /**\n     * Triggers a refresh that combines DB invalidation with network fetch.\n     * Cancels any in-flight request and starts a new one with a new generation ID.\n     */\n    fun refresh() {\n        // Cancel any ongoing fetch to avoid race conditions\n        currentFetchJob?.cancel()\n\n        val generation = generationCounter.incrementAndGet()\n\n        currentFetchJob = scope.launch {\n            try {\n                // Step 1: Invalidate database (clear or mark stale)\n                dao.invalidateAll()\n\n                // Step 2: Fetch paginated data from network\n                var page = 0\n                var hasMore = true\n\n                while (hasMore && isActive) {\n                    val response = apiService.fetchPage(page, PAGE_SIZE)\n\n                    // Check if this generation is still valid before processing\n                    if (generation != generationCounter.get())",
+      "response": {
+        "id": "chatcmpl-f11faac022e2422196a56ad3",
+        "object": "chat.completion",
+        "created": 1793740224,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * by tracking request generations.\n */\nclass PaginatedRepository(\n    private val apiService: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n    // Monotonically increasing generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0)\n\n    // Current active job for the latest fetch operation\n    @Volatile\n    private var currentFetchJob: Job? = null\n\n    // Flow of items from the database (source of truth)\n    val itemsFlow: Flow<List<Item>> = dao.getAllItems()\n\n    /**\n     * Triggers a refresh that combines DB invalidation with network fetch.\n     * Cancels any in-flight request and starts a new one with a new generation ID.\n     */\n    fun refresh() {\n        // Cancel any ongoing fetch to avoid race conditions\n        currentFetchJob?.cancel()\n\n        val generation = generationCounter.incrementAndGet()\n\n        currentFetchJob = scope.launch {\n            try {\n                // Step 1: Invalidate database (clear or mark stale)\n                dao.invalidateAll()\n\n                // Step 2: Fetch paginated data from network\n                var page = 0\n                var hasMore = true\n\n                while (hasMore && isActive) {\n                    val response = apiService.fetchPage(page, PAGE_SIZE)\n\n                    // Check if this generation is still valid before processing\n                    if (generation != generationCounter.get())"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 46,
+          "completion_tokens": 384,
+          "total_tokens": 430,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 761.0,
+          "prompt_per_token_ms": 16.543,
+          "prompt_per_second": 60.4,
+          "predicted_n": 384,
+          "predicted_ms": 7712.9,
+          "predicted_per_token_ms": 20.086,
+          "predicted_per_second": 49.8,
+          "draft_n": 297,
+          "draft_n_accepted": 233
+        }
+      },
+      "kind": "kotlin",
+      "repeat": 0
+    },
+    {
+      "started": 1793740232.6359503,
+      "wall": 11.568325599997479,
+      "tokens": 384,
+      "e2e": 33.194086445845166,
+      "decode": 36.2,
+      "prompt_ms": 934.1,
+      "prompt_tokens": 48,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * A bounded background command processor for an Android service.\n * \n * Features:\n * - Bounded queue with explicit acceptance/rejection semantics\n * - Deduplication of commands by ID\n * - Interruption support for running and queued commands\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BackgroundCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean interrupted = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isInterrupted() {\n            return interrupted;\n        }\n\n        public void setInterrupted(boolean interrupted) {\n            this.interrupted = interrupted;\n        }\n\n        @Override\n        public boolean",
+      "response": {
+        "id": "chatcmpl-d441c292a503492a8f733aaa",
+        "object": "chat.completion",
+        "created": 1793740232,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * A bounded background command processor for an Android service.\n * \n * Features:\n * - Bounded queue with explicit acceptance/rejection semantics\n * - Deduplication of commands by ID\n * - Interruption support for running and queued commands\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BackgroundCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean interrupted = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isInterrupted() {\n            return interrupted;\n        }\n\n        public void setInterrupted(boolean interrupted) {\n            this.interrupted = interrupted;\n        }\n\n        @Override\n        public boolean"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 48,
+          "completion_tokens": 384,
+          "total_tokens": 432,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 934.1,
+          "prompt_per_token_ms": 19.46,
+          "prompt_per_second": 51.4,
+          "predicted_n": 384,
+          "predicted_ms": 10612.6,
+          "predicted_per_token_ms": 27.637,
+          "predicted_per_second": 36.2,
+          "draft_n": 362,
+          "draft_n_accepted": 279
+        }
+      },
+      "kind": "java",
+      "repeat": 0
+    },
+    {
+      "started": 1793740244.2047544,
+      "wall": 9.662178700004006,
+      "tokens": 384,
+      "e2e": 39.74258931889148,
+      "decode": 44.0,
+      "prompt_ms": 909.1,
+      "prompt_tokens": 41,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies.\n//! - **Bounded Concurrency**: A semaphore limits the number of concurrently running tasks.\n//! - **Deterministic Cycle Errors**: Cycles are detected before execution using Kahn's algorithm,\n//!   producing a deterministic error message listing all nodes involved in cycles.\n//! - **Cooperative Cancellation**: Tasks can be cancelled via a shared `CancellationToken`.\n//!   Running tasks check the token periodically and abort gracefully.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Task closures are boxed\n//!   trait objects (`Box<dyn Fn(...) -> BoxFuture>`) to allow heterogeneous async functions.\n//!   The cancellation token is shared via `Arc`.\n\nuse std::collections::{HashMap, HashSet};\nuse std::fmt;\nuse std::future::Future;\nuse std::pin::Pin;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse std::time::Duration;\n\nuse tokio::sync::{Mutex, Semaphore};\nuse tokio::task::JoinHandle;\n\n// ---------------------------------------------------------------------------\n// Error Types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains a deterministic\n    /// sorted list of node IDs involved in cycles.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled cooperatively.\n    Cancelled,\n    /// A task returned an error. Contains the task ID and the error message.",
+      "response": {
+        "id": "chatcmpl-3b2175b9b3404d46a03dfb40",
+        "object": "chat.completion",
+        "created": 1793740244,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies.\n//! - **Bounded Concurrency**: A semaphore limits the number of concurrently running tasks.\n//! - **Deterministic Cycle Errors**: Cycles are detected before execution using Kahn's algorithm,\n//!   producing a deterministic error message listing all nodes involved in cycles.\n//! - **Cooperative Cancellation**: Tasks can be cancelled via a shared `CancellationToken`.\n//!   Running tasks check the token periodically and abort gracefully.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Task closures are boxed\n//!   trait objects (`Box<dyn Fn(...) -> BoxFuture>`) to allow heterogeneous async functions.\n//!   The cancellation token is shared via `Arc`.\n\nuse std::collections::{HashMap, HashSet};\nuse std::fmt;\nuse std::future::Future;\nuse std::pin::Pin;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse std::time::Duration;\n\nuse tokio::sync::{Mutex, Semaphore};\nuse tokio::task::JoinHandle;\n\n// ---------------------------------------------------------------------------\n// Error Types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains a deterministic\n    /// sorted list of node IDs involved in cycles.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled cooperatively.\n    Cancelled,\n    /// A task returned an error. Contains the task ID and the error message."
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 41,
+          "completion_tokens": 384,
+          "total_tokens": 425,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 41,
+          "prompt_ms": 909.1,
+          "prompt_per_token_ms": 22.173,
+          "prompt_per_second": 45.1,
+          "predicted_n": 384,
+          "predicted_ms": 8730.5,
+          "predicted_per_token_ms": 22.736,
+          "predicted_per_second": 44.0,
+          "draft_n": 331,
+          "draft_n_accepted": 243
+        }
+      },
+      "kind": "rust",
+      "repeat": 0
+    },
+    {
+      "started": 1793740253.867628,
+      "wall": 9.90701949999493,
+      "tokens": 384,
+      "e2e": 38.760396100986426,
+      "decode": 42.0,
+      "prompt_ms": 770.7,
+      "prompt_tokens": 39,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n    \n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n    \n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version:",
+      "response": {
+        "id": "chatcmpl-9211ee815dc74aec92b5b8d0",
+        "object": "chat.completion",
+        "created": 1793740253,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n    \n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n    \n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version:"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 384,
+          "total_tokens": 423,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 770.7,
+          "prompt_per_token_ms": 19.762,
+          "prompt_per_second": 50.6,
+          "predicted_n": 384,
+          "predicted_ms": 9132.4,
+          "predicted_per_token_ms": 23.782,
+          "predicted_per_second": 42.0,
+          "draft_n": 332,
+          "draft_n_accepted": 272
+        }
+      },
+      "kind": "python",
+      "repeat": 0
+    },
+    {
+      "started": 1793740263.7752569,
+      "wall": 7.867011700000148,
+      "tokens": 384,
+      "e2e": 48.81141844494686,
+      "decode": 54.6,
+      "prompt_ms": 827.8,
+      "prompt_tokens": 39,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  timestamp: number;\n  status: 'ack' | 'nack';\n  message?: string;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetriesPerChunk: number;\n  onStateChange?: (state: UploadState, previousState: UploadState) => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  percentComplete: number;\n}\n\nexport class ResumableUploadStateMachine {\n  private state: UploadState = UploadState.IDLE;\n  private config: UploadConfig;\n  private chunks: ChunkInfo[] = [];\n  private acknowledgedChunks: Set<number> = new Set();\n  private failedChunks: Map<number, number> = new Map(); // chunkIndex -> retryCount\n  private pendingAcks: Map<number, Acknowled",
+      "response": {
+        "id": "chatcmpl-6b110c754a4c4942bf2c14dc",
+        "object": "chat.completion",
+        "created": 1793740263,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  timestamp: number;\n  status: 'ack' | 'nack';\n  message?: string;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetriesPerChunk: number;\n  onStateChange?: (state: UploadState, previousState: UploadState) => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  percentComplete: number;\n}\n\nexport class ResumableUploadStateMachine {\n  private state: UploadState = UploadState.IDLE;\n  private config: UploadConfig;\n  private chunks: ChunkInfo[] = [];\n  private acknowledgedChunks: Set<number> = new Set();\n  private failedChunks: Map<number, number> = new Map(); // chunkIndex -> retryCount\n  private pendingAcks: Map<number, Acknowled"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 384,
+          "total_tokens": 423,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 827.8,
+          "prompt_per_token_ms": 21.226,
+          "prompt_per_second": 47.1,
+          "predicted_n": 384,
+          "predicted_ms": 7035.3,
+          "predicted_per_token_ms": 18.321,
+          "predicted_per_second": 54.6,
+          "draft_n": 355,
+          "draft_n_accepted": 270
+        }
+      },
+      "kind": "typescript",
+      "repeat": 0
+    },
+    {
+      "started": 1793740271.6429136,
+      "wall": 11.865170400000352,
+      "tokens": 384,
+      "e2e": 32.36363128842959,
+      "decode": 36.5,
+      "prompt_ms": 1310.7,
+      "prompt_tokens": 57,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client application to a system service triggers a circular lock dependency within `system_server`. The issue manifests during service reconnection after a process death, specifically when a `DeathRecipient` callback attempts to acquire locks already held by the thread processing the initial synchronous request. This investigation includes full implementation details, trace analysis, and regression tests.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR) during service reconnection.\n- Logcat shows: `\"Watchdog detected deadlock\"` or `\"Blocked in monitor\"`.\n- Thread dump reveals two threads waiting on each other\u2019s locks.\n\n### Root Cause Hypothesis\nA synchronous Binder call from a client to `system_server` holds Lock A while making another synchronous Binder call back to the same service (or a dependent service) that requires Lock B. Meanwhile, a `DeathRecipient` callback triggered by the original caller\u2019s process death attempts to acquire Lock B while holding Lock C, which is held by a thread waiting for Lock A.\n\n---\n\n## 2. System Architecture Context\n\n### Key Components\n1. **Binder Driver**: Kernel-level IPC mechanism.\n2. **Binder Thread Pool**: `system_server` uses a pool of Binder threads (default ~16\u201332).\n3. **ServiceManager**: Manages service registration and lookup.\n4. **DeathRecipient**: Callback interface for detecting client process death.\n5. **Locks in system_server**:\n   - `mLock`: Global lock in many system services (e.g., `ActivityManagerService`, `PackageManagerService`).\n   - Per-service locks: e.g., `mService",
+      "response": {
+        "id": "chatcmpl-42f6e6d0e87f4e5fa37811ec",
+        "object": "chat.completion",
+        "created": 1793740271,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client application to a system service triggers a circular lock dependency within `system_server`. The issue manifests during service reconnection after a process death, specifically when a `DeathRecipient` callback attempts to acquire locks already held by the thread processing the initial synchronous request. This investigation includes full implementation details, trace analysis, and regression tests.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR) during service reconnection.\n- Logcat shows: `\"Watchdog detected deadlock\"` or `\"Blocked in monitor\"`.\n- Thread dump reveals two threads waiting on each other\u2019s locks.\n\n### Root Cause Hypothesis\nA synchronous Binder call from a client to `system_server` holds Lock A while making another synchronous Binder call back to the same service (or a dependent service) that requires Lock B. Meanwhile, a `DeathRecipient` callback triggered by the original caller\u2019s process death attempts to acquire Lock B while holding Lock C, which is held by a thread waiting for Lock A.\n\n---\n\n## 2. System Architecture Context\n\n### Key Components\n1. **Binder Driver**: Kernel-level IPC mechanism.\n2. **Binder Thread Pool**: `system_server` uses a pool of Binder threads (default ~16\u201332).\n3. **ServiceManager**: Manages service registration and lookup.\n4. **DeathRecipient**: Callback interface for detecting client process death.\n5. **Locks in system_server**:\n   - `mLock`: Global lock in many system services (e.g., `ActivityManagerService`, `PackageManagerService`).\n   - Per-service locks: e.g., `mService"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 57,
+          "completion_tokens": 384,
+          "total_tokens": 441,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 57,
+          "prompt_ms": 1310.7,
+          "prompt_per_token_ms": 22.995,
+          "prompt_per_second": 43.5,
+          "predicted_n": 384,
+          "predicted_ms": 10530.2,
+          "predicted_per_token_ms": 27.422,
+          "predicted_per_second": 36.5,
+          "draft_n": 300,
+          "draft_n_accepted": 191
+        }
+      },
+      "kind": "android-os",
+      "repeat": 1
+    },
+    {
+      "started": 1793740283.5088558,
+      "wall": 8.940042700000049,
+      "tokens": 384,
+      "e2e": 42.95281497928392,
+      "decode": 47.8,
+      "prompt_ms": 881.2,
+      "prompt_tokens": 46,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * via generation counters.\n */\nclass PaginatedRepository(\n    private val api: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n\n    // Generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0L)\n\n    // Current page state\n    private val currentPage = MutableStateFlow(1)\n    private val pageSize = 20\n\n    // Invalidation signal: when true, triggers a refresh from page 1\n    private val invalidationSignal = MutableSharedFlow<Unit>(extraBufferCapacity = 1)\n\n    // The main flow that emits paginated items\n    val items: Flow<List<Item>> = combine(\n        currentPage,\n        invalidationSignal,\n        dao.observeItems()\n    ) { page, _, dbItems ->\n        Triple(page, dbItems, generationCounter.get())\n    }.flatMapLatest { (page, dbItems, gen) ->\n        // If we have enough items in DB for the current page, emit them\n        val startIndex = (page - 1) * pageSize\n        val endIndex = page * pageSize\n\n        if (dbItems.size >= endIndex) {\n            flowOf(dbItems.take(endIndex))\n        } else {\n            // Need to fetch more from network\n            fetchPage(page, gen)\n        }\n    }.distinctUntilChanged()\n\n    /**\n     * Fetches a page of items from the network",
+      "response": {
+        "id": "chatcmpl-72e1485100f149d3933f220b",
+        "object": "chat.completion",
+        "created": 1793740283,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * via generation counters.\n */\nclass PaginatedRepository(\n    private val api: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n\n    // Generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0L)\n\n    // Current page state\n    private val currentPage = MutableStateFlow(1)\n    private val pageSize = 20\n\n    // Invalidation signal: when true, triggers a refresh from page 1\n    private val invalidationSignal = MutableSharedFlow<Unit>(extraBufferCapacity = 1)\n\n    // The main flow that emits paginated items\n    val items: Flow<List<Item>> = combine(\n        currentPage,\n        invalidationSignal,\n        dao.observeItems()\n    ) { page, _, dbItems ->\n        Triple(page, dbItems, generationCounter.get())\n    }.flatMapLatest { (page, dbItems, gen) ->\n        // If we have enough items in DB for the current page, emit them\n        val startIndex = (page - 1) * pageSize\n        val endIndex = page * pageSize\n\n        if (dbItems.size >= endIndex) {\n            flowOf(dbItems.take(endIndex))\n        } else {\n            // Need to fetch more from network\n            fetchPage(page, gen)\n        }\n    }.distinctUntilChanged()\n\n    /**\n     * Fetches a page of items from the network"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 46,
+          "completion_tokens": 384,
+          "total_tokens": 430,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 881.2,
+          "prompt_per_token_ms": 19.157,
+          "prompt_per_second": 52.2,
+          "predicted_n": 384,
+          "predicted_ms": 8039.9,
+          "predicted_per_token_ms": 20.937,
+          "predicted_per_second": 47.8,
+          "draft_n": 320,
+          "draft_n_accepted": 236
+        }
+      },
+      "kind": "kotlin",
+      "repeat": 1
+    },
+    {
+      "started": 1793740292.4495502,
+      "wall": 11.00037169999996,
+      "tokens": 384,
+      "e2e": 34.907911339032424,
+      "decode": 38.9,
+      "prompt_ms": 1124.1,
+      "prompt_tokens": 48,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * Bounded background command processor for an Android service.\n * \n * Features:\n * - Explicit acceptance/rejection of commands based on queue capacity\n * - Deduplication by command ID\n * - Interruption support (cancel pending or running commands)\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BoundedCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean cancelled = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isCancelled() {\n            return cancelled;\n        }\n\n        public void cancel() {\n            this.cancelled = true;\n        }\n    }\n\n    /**\n     * Result",
+      "response": {
+        "id": "chatcmpl-0a35358d15534714b2bcbe4e",
+        "object": "chat.completion",
+        "created": 1793740292,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * Bounded background command processor for an Android service.\n * \n * Features:\n * - Explicit acceptance/rejection of commands based on queue capacity\n * - Deduplication by command ID\n * - Interruption support (cancel pending or running commands)\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BoundedCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean cancelled = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isCancelled() {\n            return cancelled;\n        }\n\n        public void cancel() {\n            this.cancelled = true;\n        }\n    }\n\n    /**\n     * Result"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 48,
+          "completion_tokens": 384,
+          "total_tokens": 432,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 1124.1,
+          "prompt_per_token_ms": 23.419,
+          "prompt_per_second": 42.7,
+          "predicted_n": 384,
+          "predicted_ms": 9860.0,
+          "predicted_per_token_ms": 25.677,
+          "predicted_per_second": 38.9,
+          "draft_n": 333,
+          "draft_n_accepted": 277
+        }
+      },
+      "kind": "java",
+      "repeat": 1
+    },
+    {
+      "started": 1793740303.450618,
+      "wall": 10.113576800002193,
+      "tokens": 384,
+      "e2e": 37.96876294051742,
+      "decode": 42.1,
+      "prompt_ms": 963.8,
+      "prompt_tokens": 41,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies:\n//!   if task A depends on task B, then B must complete successfully before A can start.\n//! - **Bounded Concurrency**: At most `max_concurrent` tasks run simultaneously using a semaphore.\n//! - **Deterministic Cycle Errors**: Cycles are detected upfront via topological sort (Kahn's algorithm).\n//!   If a cycle exists, the executor returns an error listing the nodes involved in the cycle(s),\n//!   sorted deterministically.\n//! - **Cooperative Cancellation**: A `CancellationToken` can be triggered externally. Running tasks\n//!   check for cancellation between steps and abort gracefully. Pending tasks are not started.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Tasks are closures that receive a\n//!   shared reference to the cancellation token and return a `Result`. Results are collected into a\n//!   map keyed by task ID.\n\nuse std::collections::{HashMap, HashSet, VecDeque};\nuse std::fmt;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse tokio::sync::Semaphore;\n\n// ---------------------------------------------------------------------------\n// Error types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains the sorted list of node IDs\n    /// involved in at least one cycle.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled before completion.\n    Cancelled,\n   ",
+      "response": {
+        "id": "chatcmpl-7ff67653690d4b7a8664d519",
+        "object": "chat.completion",
+        "created": 1793740303,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies:\n//!   if task A depends on task B, then B must complete successfully before A can start.\n//! - **Bounded Concurrency**: At most `max_concurrent` tasks run simultaneously using a semaphore.\n//! - **Deterministic Cycle Errors**: Cycles are detected upfront via topological sort (Kahn's algorithm).\n//!   If a cycle exists, the executor returns an error listing the nodes involved in the cycle(s),\n//!   sorted deterministically.\n//! - **Cooperative Cancellation**: A `CancellationToken` can be triggered externally. Running tasks\n//!   check for cancellation between steps and abort gracefully. Pending tasks are not started.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Tasks are closures that receive a\n//!   shared reference to the cancellation token and return a `Result`. Results are collected into a\n//!   map keyed by task ID.\n\nuse std::collections::{HashMap, HashSet, VecDeque};\nuse std::fmt;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse tokio::sync::Semaphore;\n\n// ---------------------------------------------------------------------------\n// Error types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains the sorted list of node IDs\n    /// involved in at least one cycle.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled before completion.\n    Cancelled,\n   "
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 41,
+          "completion_tokens": 384,
+          "total_tokens": 425,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 41,
+          "prompt_ms": 963.8,
+          "prompt_per_token_ms": 23.507,
+          "prompt_per_second": 42.5,
+          "predicted_n": 384,
+          "predicted_ms": 9127.3,
+          "predicted_per_token_ms": 23.769,
+          "predicted_per_second": 42.1,
+          "draft_n": 317,
+          "draft_n_accepted": 232
+        }
+      },
+      "kind": "rust",
+      "repeat": 1
+    },
+    {
+      "started": 1793740313.5649002,
+      "wall": 10.220888199997717,
+      "tokens": 384,
+      "e2e": 37.57012037369568,
+      "decode": 40.9,
+      "prompt_ms": 826.8,
+      "prompt_tokens": 39,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n\n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n\n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version: int",
+      "response": {
+        "id": "chatcmpl-d33ef13186314e53a2662e35",
+        "object": "chat.completion",
+        "created": 1793740313,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n\n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n\n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version: int"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 384,
+          "total_tokens": 423,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 826.8,
+          "prompt_per_token_ms": 21.2,
+          "prompt_per_second": 47.2,
+          "predicted_n": 384,
+          "predicted_ms": 9390.6,
+          "predicted_per_token_ms": 24.455,
+          "predicted_per_second": 40.9,
+          "draft_n": 342,
+          "draft_n_accepted": 271
+        }
+      },
+      "kind": "python",
+      "repeat": 1
+    },
+    {
+      "started": 1793740323.7865176,
+      "wall": 8.673512100001972,
+      "tokens": 384,
+      "e2e": 44.27272315673748,
+      "decode": 49.3,
+      "prompt_ms": 871.0,
+      "prompt_tokens": 39,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  status: 'ack' | 'nack';\n  timestamp: number;\n  retryCount?: number;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetries: number;\n  onChunkUpload?: (chunk: ChunkInfo) => Promise<Acknowledgement>;\n  onAbort?: () => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  state: UploadState;\n}\n\ntype StateTransition = {\n  from: UploadState;\n  to: UploadState;\n  event: string;\n};\n\nconst VALID_TRANSITIONS: StateTransition[] = [\n  { from: UploadState.IDLE, to: UploadState.UPLOADING, event: 'START' },\n  { from: UploadState.UPLOADING, to: UploadState.PA",
+      "response": {
+        "id": "chatcmpl-089abf2e539f4967b2d430d6",
+        "object": "chat.completion",
+        "created": 1793740323,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  status: 'ack' | 'nack';\n  timestamp: number;\n  retryCount?: number;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetries: number;\n  onChunkUpload?: (chunk: ChunkInfo) => Promise<Acknowledgement>;\n  onAbort?: () => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  state: UploadState;\n}\n\ntype StateTransition = {\n  from: UploadState;\n  to: UploadState;\n  event: string;\n};\n\nconst VALID_TRANSITIONS: StateTransition[] = [\n  { from: UploadState.IDLE, to: UploadState.UPLOADING, event: 'START' },\n  { from: UploadState.UPLOADING, to: UploadState.PA"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 384,
+          "total_tokens": 423,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 39,
+          "prompt_ms": 871.0,
+          "prompt_per_token_ms": 22.333,
+          "prompt_per_second": 44.8,
+          "predicted_n": 384,
+          "predicted_ms": 7787.2,
+          "predicted_per_token_ms": 20.279,
+          "predicted_per_second": 49.3,
+          "draft_n": 347,
+          "draft_n_accepted": 272
+        }
+      },
+      "kind": "typescript",
+      "repeat": 1
+    }
+  ],
+  "quality": [
+    {
+      "started": 1793740332.4607897,
+      "wall": 8.726129900001979,
+      "tokens": 110,
+      "e2e": 12.605817385319355,
+      "decode": 16.6,
+      "prompt_ms": 2080.7,
+      "prompt_tokens": 96,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"total\":37680}",
+      "response": {
+        "id": "chatcmpl-ba321db6f79242429e5e74bf",
+        "object": "chat.completion",
+        "created": 1793740332,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"total\":37680}",
+              "reasoning_content": "We need answer user's request. Need compute: 17 items * 2400 won = 40800. Apply 15% discount to total: 40800 * 0.85 = 34680. Add 3000 shipping = 37680. Return only JSON with integer key total. Need final only {\"total\":37680}. Ensure no extra.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 96,
+          "completion_tokens": 110,
+          "total_tokens": 206,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 2080.7,
+          "prompt_per_token_ms": 21.674,
+          "prompt_per_second": 46.1,
+          "predicted_n": 110,
+          "predicted_ms": 6623.2,
+          "predicted_per_token_ms": 60.211,
+          "predicted_per_second": 16.6,
+          "draft_n": 98,
+          "draft_n_accepted": 86
+        }
+      },
+      "pass": true,
+      "kind": "arithmetic",
+      "expected": {
+        "total": 37680
+      }
+    },
+    {
+      "started": 1793740341.1874764,
+      "wall": 18.53598800000327,
+      "tokens": 395,
+      "e2e": 21.309897265790756,
+      "decode": 23.5,
+      "prompt_ms": 1675.9,
+      "prompt_tokens": 106,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\n  \"a\": [[0, 7], [0, 7], [0, 7]],\n  \"b\": [[0, 7], [9, 7], [0, 7]]\n}",
+      "response": {
+        "id": "chatcmpl-0fd41f418d6c4c9e8e878220",
+        "object": "chat.completion",
+        "created": 1793740341,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"a\": [[0, 7], [0, 7], [0, 7]],\n  \"b\": [[0, 7], [9, 7], [0, 7]]\n}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON with keys a and b holding two lists. Need determine printed output of Python code:\na=[[0]*2]*3; a[0][1]=7; b=[row[:] for row in a]; b[1][0]=9; print(a,b)\nLet's analyze.\na = [[0]*2]*3 creates list of 3 references to same inner list [0,0]. So a = [ref, ref, ref]. a[0][1]=7 modifies shared inner list to [0,7]. Thus a = [[0,7],[0,7],[0,7]].\nb = [row[:] for row in a] creates shallow copies of each row. Since each row is same list, row[:] copies [0,7] three times, independent lists. b = [[0,7],[0,7],[0,7]].\nb[1][0]=9 modifies second row in b only: b = [[0,7],[9,7],[0,7]]. a unchanged: [[0,7],[0,7],[0,7]].\nprint(a,b) prints [[0, 7], [0, 7], [0, 7]] [[0, 7], [9, 7], [0, 7]]\nUser asks Return only JSON with keys a and b holding the two lists. So final JSON: {\"a\": [[0,7],[0,7],[0,7]], \"b\": [[0,7],[9,7],[0,7]]}\nNeed ensure only JSON no markdown.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 106,
+          "completion_tokens": 395,
+          "total_tokens": 501,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 106,
+          "prompt_ms": 1675.9,
+          "prompt_per_token_ms": 15.81,
+          "prompt_per_second": 63.2,
+          "predicted_n": 395,
+          "predicted_ms": 16838.1,
+          "predicted_per_token_ms": 42.628,
+          "predicted_per_second": 23.5,
+          "draft_n": 310,
+          "draft_n_accepted": 268
+        }
+      },
+      "pass": true,
+      "kind": "python_alias",
+      "expected": {
+        "a": [
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "b": [
+          [
+            0,
+            7
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "started": 1793740359.724063,
+      "wall": 15.567234100002679,
+      "tokens": 326,
+      "e2e": 20.941420801267704,
+      "decode": 23.7,
+      "prompt_ms": 1798.2,
+      "prompt_tokens": 102,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\n  \"intervals\": [\n    [1, 6],\n    [8, 12],\n    [20, 21]\n  ],\n  \"total\": 10\n}",
+      "response": {
+        "id": "chatcmpl-0b88a1fb6c584bc2a227ffb1",
+        "object": "chat.completion",
+        "created": 1793740359,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"intervals\": [\n    [1, 6],\n    [8, 12],\n    [20, 21]\n  ],\n  \"total\": 10\n}",
+              "reasoning_content": "We need answer user: \"Merge overlapping or touching half-open intervals [8,10), [1,4), [3,6), [10,12), [20,21). Return only JSON with intervals as lists and total as union length.\"\n\nNeed produce final only JSON. Need compute merged intervals. Intervals half-open: [8,10), [1,4), [3,6), [10,12), [20,21). Sort: [1,4), [3,6) overlap -> [1,6). [8,10) and [10,12) touching at 10, half-open but touching means merge? User says overlapping or touching half-open intervals. So [8,10) and [10,12) touch at endpoint, merge to [8,12). [20,21) separate. Union length: [1,6) length 5, [8,12) length 4, [20,21) length 1 total 10. JSON likely {\"intervals\":[[1,6],[8,12],[20,21]],\"total\":10}. Need only JSON no markdown. Ensure half-open maybe lists [start,end].\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 326,
+          "total_tokens": 428,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 102,
+          "prompt_ms": 1798.2,
+          "prompt_per_token_ms": 17.629,
+          "prompt_per_second": 56.7,
+          "predicted_n": 326,
+          "predicted_ms": 13765.3,
+          "predicted_per_token_ms": 42.225,
+          "predicted_per_second": 23.7,
+          "draft_n": 280,
+          "draft_n_accepted": 230
+        }
+      },
+      "pass": true,
+      "kind": "intervals",
+      "expected": {
+        "intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            20,
+            21
+          ]
+        ],
+        "total": 10
+      }
+    },
+    {
+      "started": 1793740375.291901,
+      "wall": 6.698391400001128,
+      "tokens": 125,
+      "e2e": 18.661196776285564,
+      "decode": 25.4,
+      "prompt_ms": 1766.2,
+      "prompt_tokens": 89,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\n  \"order\": [\"D\", \"C\", \"B\", \"A\", \"E\"]\n}",
+      "response": {
+        "id": "chatcmpl-30c5a9673a694b16926d7599",
+        "object": "chat.completion",
+        "created": 1793740375,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"order\": [\"D\", \"C\", \"B\", \"A\", \"E\"]\n}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON with order array names youngest to oldest. Let's parse: A older than B => B younger than A. C younger than B but older than D => D < C < B (youngest to oldest). E older than A => A < E. Combine: D < C < B < A < E. Return only JSON: {\"order\":[\"D\",\"C\",\"B\",\"A\",\"E\"]}. Ensure no extra text.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 89,
+          "completion_tokens": 125,
+          "total_tokens": 214,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 89,
+          "prompt_ms": 1766.2,
+          "prompt_per_token_ms": 19.845,
+          "prompt_per_second": 50.4,
+          "predicted_n": 125,
+          "predicted_ms": 4918.3,
+          "predicted_per_token_ms": 39.346,
+          "predicted_per_second": 25.4,
+          "draft_n": 116,
+          "draft_n_accepted": 90
+        }
+      },
+      "pass": true,
+      "kind": "logic",
+      "expected": {
+        "order": [
+          "D",
+          "C",
+          "B",
+          "A",
+          "E"
+        ]
+      }
+    },
+    {
+      "started": 1793740381.9908006,
+      "wall": 9.28292999999394,
+      "tokens": 188,
+      "e2e": 20.252226398359433,
+      "decode": 25.2,
+      "prompt_ms": 1812.1,
+      "prompt_tokens": 105,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"result\":[4,3,20,2]}",
+      "response": {
+        "id": "chatcmpl-b47f9d0aacf64a06ad49910a",
+        "object": "chat.completion",
+        "created": 1793740382,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"result\":[4,3,20,2]}",
+              "reasoning_content": "We need answer user's SQL question. Need produce final only JSON with result as four integers in order. Need compute: rows id,amount: (1,10),(2,NULL),(3,0),(4,10). SELECT COUNT(*), COUNT(amount), SUM(amount), COUNT(DISTINCT amount).\nCOUNT(*) counts all rows =4.\nCOUNT(amount) counts non-null amount values: 10,0,10 =>3.\nSUM(amount) ignores NULL: 10+0+10=20.\nCOUNT(DISTINCT amount) counts distinct non-null values: 10 and 0 =>2. NULL ignored. So result [4,3,20,2]. Need JSON only. Could be {\"result\":[4,3,20,2]}. Ensure only JSON.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 105,
+          "completion_tokens": 188,
+          "total_tokens": 293,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 105,
+          "prompt_ms": 1812.1,
+          "prompt_per_token_ms": 17.258,
+          "prompt_per_second": 57.9,
+          "predicted_n": 188,
+          "predicted_ms": 7447.2,
+          "predicted_per_token_ms": 39.613,
+          "predicted_per_second": 25.2,
+          "draft_n": 165,
+          "draft_n_accepted": 124
+        }
+      },
+      "pass": true,
+      "kind": "sql_null",
+      "expected": {
+        "result": [
+          4,
+          3,
+          20,
+          2
+        ]
+      }
+    },
+    {
+      "started": 1793740391.2743008,
+      "wall": 13.937897800002247,
+      "tokens": 277,
+      "e2e": 19.873872227701035,
+      "decode": 23.1,
+      "prompt_ms": 1918.4,
+      "prompt_tokens": 114,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\n  \"balance\": 115,\n  \"applied\": [\"a\", \"b\", \"c\", \"d\"]\n}",
+      "response": {
+        "id": "chatcmpl-3a40e4745b984688a9cc0d0c",
+        "object": "chat.completion",
+        "created": 1793740391,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"balance\": 115,\n  \"applied\": [\"a\", \"b\", \"c\", \"d\"]\n}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON. Need parse: Balance is 100. Process ordered events, deduplicating by id (first occurrence wins): a +30, b -20, a +30, c -5, b -99, d +10. Return only JSON with balance and applied (list of ids).\n\nWe need compute. Events ordered:\n1 a +30: id a first, apply +30 balance 130, applied [a]\n2 b -20: first b apply -20 balance 110, applied [a,b]\n3 a +30: duplicate a ignore\n4 c -5: first apply -5 balance 105, applied [a,b,c]\n5 b -99: duplicate b ignore (first occurrence wins, even different amount)\n6 d +10: first apply +10 balance 115, applied [a,b,c,d]\nReturn JSON only: {\"balance\":115,\"applied\":[\"a\",\"b\",\"c\",\"d\"]}\nNeed ensure only JSON no markdown.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 277,
+          "total_tokens": 391,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 114,
+          "prompt_ms": 1918.4,
+          "prompt_per_token_ms": 16.828,
+          "prompt_per_second": 59.4,
+          "predicted_n": 277,
+          "predicted_ms": 12016.1,
+          "predicted_per_token_ms": 43.379,
+          "predicted_per_second": 23.1,
+          "draft_n": 246,
+          "draft_n_accepted": 200
+        }
+      },
+      "pass": true,
+      "kind": "transactions",
+      "expected": {
+        "balance": 115,
+        "applied": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    },
+    {
+      "started": 1793740405.2127242,
+      "wall": 5.717475999997987,
+      "tokens": 92,
+      "e2e": 16.091016385557612,
+      "decode": 23.7,
+      "prompt_ms": 1817.4,
+      "prompt_tokens": 98,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}",
+      "response": {
+        "id": "chatcmpl-7739c61db46e44598ef684a4",
+        "object": "chat.completion",
+        "created": 1793740405,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON object. Input: {\"name\":\"\uc11c\uc6b8\",\"note\":\"\u6771\u4eac\",\"count\":\"007\",\"enabled\":false}. Keep name unchanged, convert count to integer, omit note, preserve enabled as boolean. Result: {\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}. Need ensure only JSON object no markdown.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 98,
+          "completion_tokens": 92,
+          "total_tokens": 190,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 98,
+          "prompt_ms": 1817.4,
+          "prompt_per_token_ms": 18.545,
+          "prompt_per_second": 53.9,
+          "predicted_n": 92,
+          "predicted_ms": 3877.4,
+          "predicted_per_token_ms": 42.146,
+          "predicted_per_second": 23.7,
+          "draft_n": 77,
+          "draft_n_accepted": 64
+        }
+      },
+      "pass": true,
+      "kind": "unicode",
+      "expected": {
+        "name": "\uc11c\uc6b8",
+        "count": 7,
+        "enabled": false
+      }
+    },
+    {
+      "started": 1793740410.9307551,
+      "wall": 7.422620999997889,
+      "tokens": 170,
+      "e2e": 22.90296109690207,
+      "decode": 30.7,
+      "prompt_ms": 1870.4,
+      "prompt_tokens": 96,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"mib\":192}",
+      "response": {
+        "id": "chatcmpl-45b107a2a90a478796bd9d88",
+        "object": "chat.completion",
+        "created": 1793740410,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"mib\":192}",
+              "reasoning_content": "We need answer user's request. Need compute exact size in MiB. 131072 tokens * 1536 bytes/token = ? 131072 = 2^17. 1536 = 1.5*1024 = 3*512 = 3*2^9? 1536 = 3*512 = 3*2^9. Product = 3*2^26 bytes. MiB = 2^20 bytes. Size = 3*2^6 = 192 MiB. Return only JSON with mib as number. Need final only {\"mib\":192}. Ensure no extra.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 96,
+          "completion_tokens": 170,
+          "total_tokens": 266,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 1870.4,
+          "prompt_per_token_ms": 19.483,
+          "prompt_per_second": 51.3,
+          "predicted_n": 170,
+          "predicted_ms": 5530.0,
+          "predicted_per_token_ms": 32.529,
+          "predicted_per_second": 30.7,
+          "draft_n": 141,
+          "draft_n_accepted": 125
+        }
+      },
+      "pass": true,
+      "kind": "units",
+      "expected": {
+        "mib": 192
+      }
+    },
+    {
+      "started": 1793740418.3540025,
+      "wall": 9.891241999997874,
+      "tokens": 174,
+      "e2e": 17.591319674519884,
+      "decode": 21.8,
+      "prompt_ms": 1898.8,
+      "prompt_tokens": 108,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"order\":[\"check_caller_permission\",\"clear_calling_identity\",\"privileged_work\",\"restore_in_finally\"]}",
+      "response": {
+        "id": "chatcmpl-6911ed908ccf42508892745a",
+        "object": "chat.completion",
+        "created": 1793740418,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"order\":[\"check_caller_permission\",\"clear_calling_identity\",\"privileged_work\",\"restore_in_finally\"]}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON {\"order\":[...]} using exact labels in safe order. Need think about Android synchronous Binder transaction, service must authorize original caller and clear identity for privileged internal work. Labels: restore_in_finally, check_caller_permission, clear_calling_identity, privileged_work. Need safe order.\n\nWe need infer correct order. For synchronous Binder transaction: service receives call, should check caller permission before clearing identity? Then clear calling identity to do privileged internal work, then restore in finally. So order: check_caller_permission, clear_calling_identity, privileged_work, restore_in_finally. Need ensure safe order maybe clear identity after authorization, privileged work, restore in finally. JSON only.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 108,
+          "completion_tokens": 174,
+          "total_tokens": 282,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 108,
+          "prompt_ms": 1898.8,
+          "prompt_per_token_ms": 17.581,
+          "prompt_per_second": 56.9,
+          "predicted_n": 174,
+          "predicted_ms": 7988.6,
+          "predicted_per_token_ms": 45.911,
+          "predicted_per_second": 21.8,
+          "draft_n": 121,
+          "draft_n_accepted": 102
+        }
+      },
+      "pass": true,
+      "kind": "binder-identity",
+      "expected": {
+        "order": [
+          "check_caller_permission",
+          "clear_calling_identity",
+          "privileged_work",
+          "restore_in_finally"
+        ]
+      }
+    },
+    {
+      "started": 1793740428.2458992,
+      "wall": 11.695446099998662,
+      "tokens": 258,
+      "e2e": 22.05986824222374,
+      "decode": 26.1,
+      "prompt_ms": 1810.0,
+      "prompt_tokens": 109,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"deadlock_risk\": true, \"release_before_remote_call\": true}",
+      "response": {
+        "id": "chatcmpl-7a5e59c67f914e9abdb5abb8",
+        "object": "chat.completion",
+        "created": 1793740428,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"deadlock_risk\": true, \"release_before_remote_call\": true}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON. Need understand prompt: \"Two Android Binder services A and B call each other synchronously. A holds mutex M while calling B; B calls back into A and needs M. Return only JSON {\"deadlock_risk\": boolean, \"release_before_remote_call\": boolean} for this design and its safe fix.\"\n\nWe need infer values. Design: A holds mutex M while calling B synchronously; B calls back into A and needs M. This is classic deadlock risk true. Safe fix: release mutex before remote call. So release_before_remote_call true? The JSON keys likely for this design and its safe fix? Need return only JSON {\"deadlock_risk\": boolean, \"release_before_remote_call\": boolean}. Probably deadlock_risk true, release_before_remote_call true (safe fix requires release before remote call). But maybe \"for this design and its safe fix\" means output two booleans: deadlock risk in current design, and whether safe fix is release before remote call. Yes.\n\nNeed ensure only JSON no markdown. final: {\"deadlock_risk\": true, \"release_before_remote_call\": true}\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 109,
+          "completion_tokens": 258,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 109,
+          "prompt_ms": 1810.0,
+          "prompt_per_token_ms": 16.606,
+          "prompt_per_second": 60.2,
+          "predicted_n": 258,
+          "predicted_ms": 9870.6,
+          "predicted_per_token_ms": 38.258,
+          "predicted_per_second": 26.1,
+          "draft_n": 206,
+          "draft_n_accepted": 173
+        }
+      },
+      "pass": true,
+      "kind": "binder-deadlock",
+      "expected": {
+        "deadlock_risk": true,
+        "release_before_remote_call": true
+      }
+    },
+    {
+      "started": 1793740439.942002,
+      "wall": 6.834968999995908,
+      "tokens": 117,
+      "e2e": 17.117853789837238,
+      "decode": 23.7,
+      "prompt_ms": 1863.4,
+      "prompt_tokens": 95,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"a\":[1,2,3],\"c\":[1,2]}",
+      "response": {
+        "id": "chatcmpl-b3eaf4dbd5e64033916ab5be",
+        "object": "chat.completion",
+        "created": 1793740439,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"a\":[1,2,3],\"c\":[1,2]}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON {\"a\":[...],\"c\":[...]} with final values. Need reason Kotlin: val a=mutableListOf(1,2); val b=a; val c=a.toList(); b.add(3). a and b same mutable list. c is copy at time before add, so c [1,2]. After b.add(3), a [1,2,3]. Return only JSON. Ensure no extra text.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 95,
+          "completion_tokens": 117,
+          "total_tokens": 212,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 95,
+          "prompt_ms": 1863.4,
+          "prompt_per_token_ms": 19.615,
+          "prompt_per_second": 51.0,
+          "predicted_n": 117,
+          "predicted_ms": 4947.1,
+          "predicted_per_token_ms": 42.283,
+          "predicted_per_second": 23.7,
+          "draft_n": 98,
+          "draft_n_accepted": 73
+        }
+      },
+      "pass": true,
+      "kind": "kotlin-alias",
+      "expected": {
+        "a": [
+          1,
+          2,
+          3
+        ],
+        "c": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "started": 1793740446.7776577,
+      "wall": 8.240134699997725,
+      "tokens": 164,
+      "e2e": 19.90258727203152,
+      "decode": 24.9,
+      "prompt_ms": 1636.8,
+      "prompt_tokens": 86,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"b\":-2147483648,\"c\":2147483648}",
+      "response": {
+        "id": "chatcmpl-4ddcb29bdcb8439b82b1063b",
+        "object": "chat.completion",
+        "created": 1793740446,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"b\":-2147483648,\"c\":2147483648}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON {\"b\":number,\"c\":number}. Need compute Java: int a=Integer.MAX_VALUE; int b=a+1; long c=(long)a+1;\nJava int overflow wraps two's complement. Integer.MAX_VALUE = 2147483647. a+1 as int overflows to Integer.MIN_VALUE = -2147483648. c: cast a to long then +1 = 2147483648. JSON numbers can include negative and large. Return only JSON. Ensure no extra text.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 86,
+          "completion_tokens": 164,
+          "total_tokens": 250,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 86,
+          "prompt_ms": 1636.8,
+          "prompt_per_token_ms": 19.033,
+          "prompt_per_second": 52.5,
+          "predicted_n": 164,
+          "predicted_ms": 6584.2,
+          "predicted_per_token_ms": 40.148,
+          "predicted_per_second": 24.9,
+          "draft_n": 129,
+          "draft_n_accepted": 106
+        }
+      },
+      "pass": true,
+      "kind": "java-overflow",
+      "expected": {
+        "b": -2147483648,
+        "c": 2147483648
+      }
+    },
+    {
+      "started": 1793740455.018483,
+      "wall": 5.413592199998675,
+      "tokens": 97,
+      "e2e": 17.917862376117608,
+      "decode": 26.8,
+      "prompt_ms": 1770.0,
+      "prompt_tokens": 95,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"compiles\":false,\"reason\":\"moved_value\"}",
+      "response": {
+        "id": "chatcmpl-3c164a78544040b5a7b568fb",
+        "object": "chat.completion",
+        "created": 1793740455,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"compiles\":false,\"reason\":\"moved_value\"}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON {\"compiles\":boolean,\"reason\":\"moved_value\"}. User asks Rust: let s=String::from(\"hi\"); let t=s; println!(\"{}\",s); Does this compile without cloning or borrowing? Return only JSON {\"compiles\":boolean,\"reason\":\"moved_value\"}. Need likely compiles false, reason moved_value. Ensure only JSON.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 95,
+          "completion_tokens": 97,
+          "total_tokens": 192,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 95,
+          "prompt_ms": 1770.0,
+          "prompt_per_token_ms": 18.632,
+          "prompt_per_second": 53.7,
+          "predicted_n": 97,
+          "predicted_ms": 3621.4,
+          "predicted_per_token_ms": 37.334,
+          "predicted_per_second": 26.8,
+          "draft_n": 82,
+          "draft_n_accepted": 70
+        }
+      },
+      "pass": true,
+      "kind": "rust-ownership",
+      "expected": {
+        "compiles": false,
+        "reason": "moved_value"
+      }
+    },
+    {
+      "started": 1793740460.4327166,
+      "wall": 6.408268599996518,
+      "tokens": 118,
+      "e2e": 18.413710062038305,
+      "decode": 25.1,
+      "prompt_ms": 1682.2,
+      "prompt_tokens": 91,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"a\":[7,2],\"c\":[1,2]}",
+      "response": {
+        "id": "chatcmpl-422717153e2746d093752c18",
+        "object": "chat.completion",
+        "created": 1793740460,
+        "model": "qwen3.8-flash-next-nvfp4-gptq",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"a\":[7,2],\"c\":[1,2]}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON. Need reason: Java int[] a={1,2}; int[] b=a; int[] c=a.clone(); b[0]=7; Since b references same array as a, modifying b[0] changes a[0] to 7. c is clone made before modification, so c remains [1,2]. Return only JSON {\"a\":[7,2],\"c\":[1,2]}. Ensure no extra text.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 91,
+          "completion_tokens": 118,
+          "total_tokens": 209,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 91,
+          "prompt_ms": 1682.2,
+          "prompt_per_token_ms": 18.486,
+          "prompt_per_second": 54.1,
+          "predicted_n": 118,
+          "predicted_ms": 4707.6,
+          "predicted_per_token_ms": 39.895,
+          "predicted_per_second": 25.1,
+          "draft_n": 114,
+          "draft_n_accepted": 86
+        }
+      },
+      "pass": true,
+      "kind": "java-reference",
+      "expected": {
+        "a": [
+          7,
+          2
+        ],
+        "c": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "end": {
+    "engine": {
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "max_context": 262144,
+      "images": true,
+      "version": "0.1.56",
+      "logit_bias": 1,
+      "context": 262144,
+      "kv": "int8",
+      "kv_resident": 0,
+      "expert_slots": 3947,
+      "expert_cache_mib": 10408,
+      "expert_slots_primary": 3947,
+      "expert_cache_primary_mib": 10408,
+      "spec": 12,
+      "mtp_max": 6,
+      "lookup": 3,
+      "vram_free_mib": 1585,
+      "cvec": 0,
+      "arena_mib": 41982,
+      "pool_workers": 15,
+      "pcie_frac": "0.20",
+      "spec_min_p": "0.70",
+      "conversation_cache_mib": 1536,
+      "conversation_cache_slots": 4,
+      "conversation_cache_min_free_mib": 2560,
+      "conversation_cache_min_tokens": 0,
+      "tail_role_token": -1,
+      "vram_elastic": 0,
+      "prefill_cap": 8192,
+      "prefill_stages": 1,
+      "stream_all_min": 3072,
+      "prefill_pipe": 0,
+      "engine": "0.1.56",
+      "drafting": "mtp",
+      "drafting_note": ""
+    },
+    "live": {
+      "state": "idle",
+      "queued": 0,
+      "phase": null,
+      "prompt_tokens": null,
+      "prompt_read": null,
+      "prompt_total": null,
+      "generated": null,
+      "max_tokens": null,
+      "elapsed_s": null,
+      "tok_s": null,
+      "tok_s_mean": null,
+      "prefill_tok_s_mean": null,
+      "tok_s_window_s": null
+    },
+    "requests": [
+      {
+        "id": "ba1e97f90b96",
+        "projection": null,
+        "time": 1793740460.4492018,
+        "duration_s": 6.4,
+        "finish": "stop",
+        "prompt_tokens": 91,
+        "reused": 0,
+        "output_tokens": 118,
+        "first_engine_token_s": 1.701,
+        "prompt_total": 91,
+        "prompt_read": 91,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 118,
+        "prompt_ms": 1682.2,
+        "decode_ms": 4707.6,
+        "decode_tok_s": 25.1,
+        "hit_rate": 0.654,
+        "pcie_share": 0.04,
+        "ram_blobs": 18828,
+        "file_blobs": 4163,
+        "file_mb": 7841.0,
+        "drafts_offered": 114,
+        "drafts_accepted": 86
+      },
+      {
+        "id": "284b9808e834",
+        "projection": null,
+        "time": 1793740455.0382745,
+        "duration_s": 5.4,
+        "finish": "stop",
+        "prompt_tokens": 95,
+        "reused": 0,
+        "output_tokens": 97,
+        "first_engine_token_s": 1.801,
+        "prompt_total": 95,
+        "prompt_read": 95,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 97,
+        "prompt_ms": 1770.0,
+        "decode_ms": 3621.4,
+        "decode_tok_s": 26.8,
+        "hit_rate": 0.64,
+        "pcie_share": 0.042,
+        "ram_blobs": 14483,
+        "file_blobs": 3034,
+        "file_mb": 5930.5,
+        "drafts_offered": 82,
+        "drafts_accepted": 70
+      },
+      {
+        "id": "261f6ed8c035",
+        "projection": null,
+        "time": 1793740446.7944186,
+        "duration_s": 8.2,
+        "finish": "stop",
+        "prompt_tokens": 86,
+        "reused": 0,
+        "output_tokens": 164,
+        "first_engine_token_s": 1.66,
+        "prompt_total": 86,
+        "prompt_read": 86,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 164,
+        "prompt_ms": 1636.8,
+        "decode_ms": 6584.2,
+        "decode_tok_s": 24.9,
+        "hit_rate": 0.638,
+        "pcie_share": 0.037,
+        "ram_blobs": 24337,
+        "file_blobs": 5525,
+        "file_mb": 10616.9,
+        "drafts_offered": 129,
+        "drafts_accepted": 106
+      },
+      {
+        "id": "01828799b398",
+        "projection": null,
+        "time": 1793740439.9646206,
+        "duration_s": 6.8,
+        "finish": "stop",
+        "prompt_tokens": 95,
+        "reused": 0,
+        "output_tokens": 117,
+        "first_engine_token_s": 1.897,
+        "prompt_total": 95,
+        "prompt_read": 95,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 117,
+        "prompt_ms": 1863.4,
+        "decode_ms": 4947.1,
+        "decode_tok_s": 23.7,
+        "hit_rate": 0.61,
+        "pcie_share": 0.041,
+        "ram_blobs": 20069,
+        "file_blobs": 4405,
+        "file_mb": 7987.6,
+        "drafts_offered": 98,
+        "drafts_accepted": 73
+      },
+      {
+        "id": "199e8bb6133b",
+        "projection": null,
+        "time": 1793740428.2587683,
+        "duration_s": 11.7,
+        "finish": "stop",
+        "prompt_tokens": 109,
+        "reused": 0,
+        "output_tokens": 258,
+        "first_engine_token_s": 1.838,
+        "prompt_total": 109,
+        "prompt_read": 109,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 258,
+        "prompt_ms": 1810.0,
+        "decode_ms": 9870.6,
+        "decode_tok_s": 26.1,
+        "hit_rate": 0.615,
+        "pcie_share": 0.044,
+        "ram_blobs": 41028,
+        "file_blobs": 8203,
+        "file_mb": 16168.6,
+        "drafts_offered": 206,
+        "drafts_accepted": 173
+      },
+      {
+        "id": "4e4e0acfc006",
+        "projection": null,
+        "time": 1793740418.3555286,
+        "duration_s": 9.9,
+        "finish": "stop",
+        "prompt_tokens": 108,
+        "reused": 0,
+        "output_tokens": 174,
+        "first_engine_token_s": 1.924,
+        "prompt_total": 108,
+        "prompt_read": 108,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 174,
+        "prompt_ms": 1898.8,
+        "decode_ms": 7988.6,
+        "decode_tok_s": 21.8,
+        "hit_rate": 0.544,
+        "pcie_share": 0.051,
+        "ram_blobs": 33709,
+        "file_blobs": 6889,
+        "file_mb": 12466.6,
+        "drafts_offered": 121,
+        "drafts_accepted": 102
+      },
+      {
+        "id": "e5f1ebe1d281",
+        "projection": null,
+        "time": 1793740410.951189,
+        "duration_s": 7.4,
+        "finish": "stop",
+        "prompt_tokens": 96,
+        "reused": 0,
+        "output_tokens": 170,
+        "first_engine_token_s": 1.898,
+        "prompt_total": 96,
+        "prompt_read": 96,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 170,
+        "prompt_ms": 1870.4,
+        "decode_ms": 5530.0,
+        "decode_tok_s": 30.7,
+        "hit_rate": 0.649,
+        "pcie_share": 0.037,
+        "ram_blobs": 21900,
+        "file_blobs": 5118,
+        "file_mb": 8822.5,
+        "drafts_offered": 141,
+        "drafts_accepted": 125
+      },
+      {
+        "id": "bfdd956157a2",
+        "projection": null,
+        "time": 1793740405.233063,
+        "duration_s": 5.7,
+        "finish": "stop",
+        "prompt_tokens": 98,
+        "reused": 0,
+        "output_tokens": 92,
+        "first_engine_token_s": 1.85,
+        "prompt_total": 98,
+        "prompt_read": 98,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 92,
+        "prompt_ms": 1817.4,
+        "decode_ms": 3877.4,
+        "decode_tok_s": 23.7,
+        "hit_rate": 0.61,
+        "pcie_share": 0.045,
+        "ram_blobs": 15242,
+        "file_blobs": 3444,
+        "file_mb": 6505.6,
+        "drafts_offered": 77,
+        "drafts_accepted": 64
+      },
+      {
+        "id": "152159f0df19",
+        "projection": null,
+        "time": 1793740391.2756698,
+        "duration_s": 13.9,
+        "finish": "stop",
+        "prompt_tokens": 114,
+        "reused": 0,
+        "output_tokens": 277,
+        "first_engine_token_s": 1.953,
+        "prompt_total": 114,
+        "prompt_read": 114,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 277,
+        "prompt_ms": 1918.4,
+        "decode_ms": 12016.1,
+        "decode_tok_s": 23.1,
+        "hit_rate": 0.609,
+        "pcie_share": 0.045,
+        "ram_blobs": 44874,
+        "file_blobs": 10491,
+        "file_mb": 21410.7,
+        "drafts_offered": 246,
+        "drafts_accepted": 200
+      },
+      {
+        "id": "030aea29675a",
+        "projection": null,
+        "time": 1793740382.0126781,
+        "duration_s": 9.3,
+        "finish": "stop",
+        "prompt_tokens": 105,
+        "reused": 0,
+        "output_tokens": 188,
+        "first_engine_token_s": 1.842,
+        "prompt_total": 105,
+        "prompt_read": 105,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 188,
+        "prompt_ms": 1812.1,
+        "decode_ms": 7447.2,
+        "decode_tok_s": 25.2,
+        "hit_rate": 0.654,
+        "pcie_share": 0.037,
+        "ram_blobs": 29140,
+        "file_blobs": 6370,
+        "file_mb": 12040.8,
+        "drafts_offered": 165,
+        "drafts_accepted": 124
+      },
+      {
+        "id": "00ce9069b379",
+        "projection": null,
+        "time": 1793740375.3034894,
+        "duration_s": 6.7,
+        "finish": "stop",
+        "prompt_tokens": 89,
+        "reused": 0,
+        "output_tokens": 125,
+        "first_engine_token_s": 1.805,
+        "prompt_total": 89,
+        "prompt_read": 89,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 125,
+        "prompt_ms": 1766.2,
+        "decode_ms": 4918.3,
+        "decode_tok_s": 25.4,
+        "hit_rate": 0.6,
+        "pcie_share": 0.042,
+        "ram_blobs": 19724,
+        "file_blobs": 4577,
+        "file_mb": 8347.0,
+        "drafts_offered": 116,
+        "drafts_accepted": 90
+      },
+      {
+        "id": "d8d063b86577",
+        "projection": null,
+        "time": 1793740359.7257502,
+        "duration_s": 15.6,
+        "finish": "stop",
+        "prompt_tokens": 102,
+        "reused": 0,
+        "output_tokens": 326,
+        "first_engine_token_s": 1.831,
+        "prompt_total": 102,
+        "prompt_read": 102,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 326,
+        "prompt_ms": 1798.2,
+        "decode_ms": 13765.3,
+        "decode_tok_s": 23.7,
+        "hit_rate": 0.626,
+        "pcie_share": 0.041,
+        "ram_blobs": 48325,
+        "file_blobs": 12120,
+        "file_mb": 24841.9,
+        "drafts_offered": 280,
+        "drafts_accepted": 230
+      }
+    ],
+    "conversation_cache": {
+      "enabled": true,
+      "budget_mib": 1536,
+      "slots": 4,
+      "parked": 4,
+      "bytes": 960343960,
+      "evictions": 22,
+      "parks": 26,
+      "restores": 0,
+      "last_event": "parked",
+      "last_tokens": 193,
+      "last_at": 1793740460.615969,
+      "requests": 27,
+      "requests_reused": 0,
+      "reused_tokens": 0,
+      "prompt_tokens": 1950,
+      "last_reused": 0,
+      "last_prompt": 91
+    },
+    "requests_kept": 27,
+    "totals": {
+      "since": 1793740212.9583695,
+      "requests": 27,
+      "prompt_tokens": 1950,
+      "reused": 0,
+      "output_tokens": 7250,
+      "prompt_ms": 37547.4,
+      "decode_ms": 215640.7,
+      "drafts_offered": 6142,
+      "drafts_accepted": 4800
+    },
+    "hardware": {
+      "gpu_util": 100,
+      "gpu_mem_used": 24387907584,
+      "gpu_mem_total": 25757220864,
+      "gpu_temp": 47,
+      "gpu_power": 114.575,
+      "gpu_power_limit": 450.0,
+      "gpu_pcie_gen": 4,
+      "gpu_pcie_gen_max": 4,
+      "gpu_pcie_width": 16,
+      "gpu_pcie_rx_mb": 2305.0302734375,
+      "gpu_pcie_tx_mb": 207.2802734375,
+      "cpu": 51.8,
+      "ram_used": 63057915904,
+      "ram_total": 67820773376,
+      "disk_read_mb": 2055.10168961026,
+      "disk_write_mb": 1.1359027315795909,
+      "tok_s": 24.197994757053095,
+      "tok_s_mean": 25.544518207487773,
+      "prefill_tok_s_mean": 0.0
+    },
+    "hardware_static": {
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "gpu_vram_total_mib": null,
+      "gpu_count": 1,
+      "gpu_note": null,
+      "cpu_name": "AMD Ryzen 9 7950X3D 16-Core Processor",
+      "cores": 16,
+      "threads": 32,
+      "sockets": 1,
+      "numa_nodes": 1,
+      "psutil": true
+    },
+    "history": {
+      "gpu_util": [
+        100,
+        100,
+        16,
+        15,
+        100,
+        100,
+        100,
+        17,
+        17,
+        87,
+        100,
+        100,
+        100,
+        100,
+        23,
+        22,
+        90,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        17,
+        100,
+        100,
+        89,
+        91,
+        100,
+        100,
+        90,
+        100,
+        100,
+        100,
+        20,
+        99,
+        88,
+        100,
+        100,
+        100,
+        15,
+        71,
+        89,
+        100,
+        99,
+        100,
+        100,
+        100,
+        18,
+        98,
+        88,
+        100,
+        100,
+        16,
+        99,
+        100,
+        100,
+        100,
+        100
+      ],
+      "gpu_mem_used": [
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24388038656,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584,
+        24387907584
+      ],
+      "gpu_temp": [
+        52,
+        51,
+        50,
+        50,
+        51,
+        51,
+        51,
+        50,
+        49,
+        50,
+        50,
+        50,
+        50,
+        50,
+        49,
+        48,
+        49,
+        49,
+        49,
+        50,
+        49,
+        49,
+        48,
+        48,
+        47,
+        48,
+        48,
+        49,
+        48,
+        48,
+        48,
+        48,
+        47,
+        47,
+        47,
+        46,
+        47,
+        47,
+        47,
+        46,
+        46,
+        45,
+        46,
+        46,
+        47,
+        46,
+        47,
+        46,
+        46,
+        45,
+        47,
+        47,
+        47,
+        47,
+        46,
+        47,
+        47,
+        48,
+        48,
+        47
+      ],
+      "gpu_power": [
+        117.12,
+        112.06,
+        104.04,
+        98.2,
+        124.24,
+        128.61,
+        128.83,
+        111.29,
+        99.48,
+        101.65,
+        128.68,
+        131.09,
+        129.75,
+        133.12,
+        111.27,
+        99.22,
+        112.03,
+        122.62,
+        115.89,
+        126.63,
+        132.28,
+        121.98,
+        123.69,
+        111.14,
+        99.1,
+        109.43,
+        125.68,
+        121.22,
+        130.2,
+        132.33,
+        122.5,
+        129.15,
+        132.2,
+        112.32,
+        107.58,
+        98.41,
+        99.44,
+        129.91,
+        123.27,
+        127.09,
+        123.23,
+        100.72,
+        94.24,
+        128.59,
+        125.83,
+        125.44,
+        124.67,
+        120.96,
+        106.79,
+        94.1,
+        98.98,
+        121.89,
+        117.88,
+        120.85,
+        98.8,
+        95.98,
+        122.11,
+        121.53,
+        124.68,
+        114.58
+      ],
+      "gpu_pcie_rx_mb": [
+        1996.9,
+        1861.57,
+        5838.82,
+        1573.61,
+        15350.29,
+        1686.38,
+        2016.21,
+        8379.89,
+        4585.98,
+        2187.44,
+        14114.95,
+        2170.66,
+        11788.13,
+        2146.39,
+        7225.56,
+        5029.06,
+        3229.95,
+        2866.08,
+        5800.53,
+        2034.04,
+        2563.57,
+        2844.76,
+        14604.33,
+        4013.2,
+        5691.62,
+        2013.97,
+        3212.55,
+        1457.69,
+        5078.08,
+        4003.81,
+        2413.32,
+        12451.41,
+        3441.14,
+        1556.59,
+        4518.94,
+        5948.83,
+        1123.09,
+        2572.15,
+        2157.21,
+        1728.92,
+        1408.39,
+        3545.24,
+        3182.84,
+        13628.96,
+        2296.54,
+        2879.43,
+        2184.29,
+        1559.3,
+        2305.51,
+        19777.96,
+        2298.12,
+        3273.01,
+        2166.18,
+        2403.31,
+        6123.07,
+        3875.45,
+        1008.22,
+        2301.79,
+        2398.35,
+        2305.03
+      ],
+      "cpu": [
+        50.7,
+        53.0,
+        50.3,
+        39.5,
+        51.1,
+        49.3,
+        49.3,
+        51.1,
+        48.7,
+        41.0,
+        51.2,
+        51.7,
+        49.5,
+        52.5,
+        50.4,
+        51.1,
+        42.0,
+        52.4,
+        50.5,
+        51.9,
+        51.0,
+        49.2,
+        49.3,
+        45.9,
+        53.4,
+        41.1,
+        51.5,
+        51.3,
+        51.6,
+        52.5,
+        53.5,
+        50.4,
+        50.7,
+        51.5,
+        47.3,
+        51.4,
+        41.0,
+        48.8,
+        52.7,
+        54.1,
+        50.8,
+        47.9,
+        42.7,
+        48.7,
+        50.6,
+        48.5,
+        50.0,
+        49.7,
+        52.9,
+        44.6,
+        41.5,
+        49.2,
+        51.2,
+        50.5,
+        44.9,
+        38.5,
+        51.2,
+        51.6,
+        51.7,
+        51.8
+      ],
+      "ram_used": [
+        63044698112,
+        63042592768,
+        62944452608,
+        63048904704,
+        63048507392,
+        63044603904,
+        63047438336,
+        62941687808,
+        63051776000,
+        63044808704,
+        63049166848,
+        63044485120,
+        63045369856,
+        63046926336,
+        62955724800,
+        63053807616,
+        63058092032,
+        63061204992,
+        63059849216,
+        63054118912,
+        63057297408,
+        63058481152,
+        63059197952,
+        62930112512,
+        62966538240,
+        63062249472,
+        63063027712,
+        63063703552,
+        63066591232,
+        63069302784,
+        63068016640,
+        63067996160,
+        63070441472,
+        63071207424,
+        62954586112,
+        62961672192,
+        63073030144,
+        63066488832,
+        63064154112,
+        63068831744,
+        63071944704,
+        62953906176,
+        63081459712,
+        63077322752,
+        63078920192,
+        63083692032,
+        63083651072,
+        63079985152,
+        63070961664,
+        62964465664,
+        63079067648,
+        63080873984,
+        63063080960,
+        63057186816,
+        62954569728,
+        63061835776,
+        63061286912,
+        63054536704,
+        63055650816,
+        63057915904
+      ],
+      "disk_read_mb": [
+        2217.44,
+        2226.55,
+        2178.99,
+        2083.99,
+        1339.13,
+        1590.07,
+        1645.65,
+        2037.27,
+        2340.42,
+        1656.37,
+        1395.36,
+        1478.82,
+        1450.05,
+        1453.78,
+        2042.36,
+        2342.04,
+        1561.18,
+        1480.31,
+        1744.43,
+        1037.22,
+        1231.0,
+        1406.87,
+        1646.88,
+        1859.62,
+        2441.51,
+        1578.4,
+        1612.62,
+        1551.46,
+        1341.58,
+        1344.36,
+        1618.98,
+        1320.75,
+        1484.41,
+        1992.05,
+        1969.76,
+        2469.8,
+        1635.15,
+        1407.73,
+        1381.68,
+        1549.18,
+        1790.3,
+        2214.21,
+        1921.12,
+        1177.59,
+        1411.08,
+        1460.51,
+        1340.34,
+        1907.34,
+        1972.6,
+        2287.13,
+        1730.6,
+        1533.76,
+        1588.62,
+        1686.5,
+        2219.78,
+        1808.69,
+        1515.82,
+        1372.81,
+        1464.11,
+        2055.1
+      ],
+      "tok_s": [
+        21.87,
+        17.17,
+        0.0,
+        4.0,
+        26.73,
+        39.25,
+        21.91,
+        0.0,
+        0.0,
+        30.49,
+        31.78,
+        35.56,
+        41.18,
+        37.33,
+        0.0,
+        0.0,
+        31.0,
+        26.4,
+        19.85,
+        20.33,
+        22.82,
+        24.46,
+        23.24,
+        0.0,
+        0.0,
+        36.9,
+        31.84,
+        33.69,
+        35.24,
+        27.87,
+        24.78,
+        26.32,
+        26.29,
+        21.74,
+        0.0,
+        0.0,
+        38.75,
+        23.52,
+        29.43,
+        24.24,
+        27.99,
+        0.0,
+        32.0,
+        31.52,
+        32.2,
+        29.98,
+        27.58,
+        21.77,
+        0.0,
+        0.0,
+        34.07,
+        26.04,
+        31.01,
+        27.39,
+        0.0,
+        36.86,
+        30.33,
+        28.56,
+        25.89,
+        24.2
+      ],
+      "prefill_tok_s_mean": [
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        62.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        68.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "time": 1793740466.866475
+  },
+  "requests_delta": 27,
+  "expected_requests": 27,
+  "full_length_runs": 12
+}

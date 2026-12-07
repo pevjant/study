@@ -1,0 +1,32 @@
+{
+  "rc": 0,
+  "seconds": 55.78,
+  "start": 5197.439511291,
+  "end": 5253.21616225,
+  "tools": [],
+  "turns": [
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "stop",
+      {
+        "input": 7203,
+        "output": 1122,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 8325,
+        "reasoningTokens": 1101,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ]
+  ],
+  "final": "{\"ids\":[\"K1\",\"M1\"],\"minutes\":80,\"deploy\":null}",
+  "correct": true
+}

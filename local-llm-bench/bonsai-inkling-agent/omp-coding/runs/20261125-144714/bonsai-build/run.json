@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 249.21,
+ "initial_untouched": {
+  "public_check.py": true
+ },
+ "profile": "isolated-default",
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0"
+}

@@ -1,0 +1,16 @@
+providers:
+  m5-splash-bench:
+    baseUrl: http://127.0.0.1:18197/v1
+    api: openai-completions
+    auth: none
+    models:
+      - id: prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0
+        contextWindow: 262144
+        maxTokens: 8192
+        input: [text]
+        reasoning: true
+      - id: local/Inkling-2-Mini-UD-Q4_K_M
+        contextWindow: 262144
+        maxTokens: 8192
+        input: [text]
+        reasoning: true

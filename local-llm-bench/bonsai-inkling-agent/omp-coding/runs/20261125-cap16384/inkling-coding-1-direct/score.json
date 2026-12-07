@@ -1,0 +1,29 @@
+{
+  "seconds": 12.166343500000949,
+  "primary_wire_seconds": 12.166331208005431,
+  "turns": [
+    {
+      "in": 475,
+      "out": 1001,
+      "reason": 751,
+      "stop": "stop"
+    }
+  ],
+  "wire_settings": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "minimal"
+  },
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "coding",
+  "rep": 1,
+  "arm": "direct",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, timedelta, timezone, time\n\n\ndef minutes(rows, person, monday):\n    kst = timezone(timedelta(hours=9))\n    latest = {}\n    for r in rows:\n        rid = r['id']\n        rev = r['revision']\n        if rid not in latest or rev > latest[rid]['revision']:\n            latest[rid] = r\n\n    start = datetime.combine(monday, time.min, tzinfo=kst)\n    end = start + timedelta(days=7)\n\n    total = 0\n    for r in latest.values():\n        if r.get('deleted', False):\n            continue\n        if r.get('who') != person:\n            continue\n        started = datetime.fromisoformat(r['started']).astimezone(kst)\n        if start <= started < end:\n            total += r['seconds']\n    return total // 60",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

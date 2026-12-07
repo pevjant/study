@@ -1,0 +1,175 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "rows": [
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 326
+   },
+   "seconds": 5.910109707999993,
+   "ttft": 0.279079665999987,
+   "finish": "length",
+   "tag": "LOT-71",
+   "text": "1 LOT-71\n2 LOT-71\n3 LOT-71\n4 LOT-71\n5 LOT-71",
+   "valid": false,
+   "wave_seconds": 6.751005582999994
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 358
+   },
+   "seconds": 6.45172366700001,
+   "ttft": 0.27892099999999687,
+   "finish": "length",
+   "tag": "LOT-72",
+   "text": "",
+   "valid": false,
+   "wave_seconds": 6.751005582999994
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 358
+   },
+   "seconds": 5.910258708000001,
+   "ttft": 0.2789645000000007,
+   "finish": "length",
+   "tag": "LOT-73",
+   "text": "",
+   "valid": false,
+   "wave_seconds": 6.751005582999994
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 340
+   },
+   "seconds": 6.750650084,
+   "ttft": 0.11523387500000126,
+   "finish": "length",
+   "tag": "LOT-74",
+   "text": "1 LOT-74\n2 LOT-74\n3 LOT",
+   "valid": false,
+   "wave_seconds": 6.751005582999994
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 358
+   },
+   "seconds": 6.584846374999998,
+   "ttft": 0.2670559169999933,
+   "finish": "length",
+   "tag": "LOT-75",
+   "text": "",
+   "valid": false,
+   "wave_seconds": 6.585249208000008
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 358
+   },
+   "seconds": 6.220099957999992,
+   "ttft": 0.26695412499999804,
+   "finish": "length",
+   "tag": "LOT-76",
+   "text": "",
+   "valid": false,
+   "wave_seconds": 6.585249208000008
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 332,
+   "total_tokens": 407,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 110
+   },
+   "seconds": 5.558869874999999,
+   "ttft": 0.11262200000000178,
+   "finish": "stop",
+   "tag": "LOT-77",
+   "text": "1 LOT-77\n2 LOT-77\n3 LOT-77\n4 LOT-77\n5 LOT-77\n6 LOT-77\n7 LOT-77\n8 LOT-77\n9 LOT-77\n10 LOT-77\n11 LOT-77\n12 LOT-77\n13 LOT-77\n14 LOT-77\n15 LOT-77\n16 LOT-77\n17 LOT-77\n18 LOT-77\n19 LOT-77\n20 LOT-77\n21 LOT-77\n22 LOT-77\n23 LOT-77\n24 LOT-77\n25 LOT-77\n26 LOT-77\n27 LOT-77\n28 LOT-77\n29 LOT-77\n30 LOT-77\n31 LOT-77\n32 LOT-77\n33 LOT-77\n34 LOT-77\n35 LOT-77\n36 LOT-77",
+   "valid": true,
+   "wave_seconds": 6.585249208000008
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 234
+   },
+   "seconds": 6.584859292000004,
+   "ttft": 0.2671947500000016,
+   "finish": "length",
+   "tag": "LOT-78",
+   "text": "1 LOT-78\n2 LOT-78\n3 LOT-78\n4 LOT-78\n5 LOT-78\n6 LOT-78\n7 LOT-78\n8 LOT-78\n9 LOT-78\n10 LOT-78\n11 LOT-78\n12 LOT-78\n13 LOT-78\n14 LOT-78\n15 LOT-78\n16 LOT-78\n17 LOT-78\n18 LOT-78\n19 LOT-78\n20 LOT-78\n21",
+   "valid": false,
+   "wave_seconds": 6.585249208000008
+  }
+ ],
+ "tps": 213.85314278223584,
+ "ttft_median": 0.26712533349999745
+}

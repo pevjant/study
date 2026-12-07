@@ -1,0 +1,162 @@
+{
+  "rc": 0,
+  "seconds": 92.54,
+  "harness": "omp",
+  "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 5,
+    "message_start": 10,
+    "message_end": 10,
+    "message_update": 10458,
+    "tool_execution_start": 4,
+    "tool_execution_end": 4,
+    "turn_end": 5,
+    "tool_execution_update": 5,
+    "agent_end": 1
+  },
+  "selected": [
+    "splash/local/Qwen4-35B-A3B-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "read",
+    "read",
+    "write",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "cd /var/folders/75/5zpgwry5449dsx8gzvt6c67c0000gn/T/qwen4-bench-oz_n3q8y/omp-qwen4Q4-r3-build && python3 public_check.py && python3 - <<'EOF'\nimport copy\nfrom dispatch import schedule\n\n# empty input\nassert schedule([], 3) == {}\n# slots validation\nfor bad in (0, -1):\n    try:\n        schedule([], bad); assert False\n    except ValueError:\n        pass\n# missing dependency\ntry:\n    schedule([('a', 1, ['z'])], 1); assert False\nexcept ValueError:\n    pass\n# cycle even with an independent acyclic job; also self-loop\nfor jobs in ([('a',1,['b']),('b',1,['a']),('c',1,[])], [('a',1,['a'])]):\n    try:\n        schedule(jobs, 1); assert False\n    except ValueError:\n        pass\n# single slot: alphabetical order among ready jobs\nassert schedule([('b',1,[]),('a',1,[])], 1) == {'a':(0,1),'b':(1,2)}\n# all four finish at same time -> refill at t=1\nassert schedule([('a',1,[]),('b',1,[]),('c',1,[]),('d',1,[])], 2) == \\\n    {'a':(0,1),'b':(0,1),'c':(1,2),'d':(1,2)}\n# chain with one slot\nassert schedule([('a',2,[]),('b',1,['a'])], 1) == {'a':(0,2),'b':(2,3)}\n# idle slot refills when a dependency unlocks later\nassert schedule([('a',2,[]),('b',2,[]),('c',1,['a','b'])], 3) == \\\n    {'a':(0,2),'b':(0,2),'c':(2,3)}\n# input not mutated\njobs = [('c',1,['a']),('a',3,[]),('b',1,[])]\nbefore = copy.deepcopy(jobs)\nschedule(jobs, 2)\nassert jobs == before\nprint('edge checks passed')\nEOF"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: unknown dependency 'x' of job 'a'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be >= 1"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

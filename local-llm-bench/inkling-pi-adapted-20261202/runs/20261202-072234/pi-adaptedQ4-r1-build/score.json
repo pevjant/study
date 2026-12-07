@@ -1,0 +1,180 @@
+{
+  "rc": 0,
+  "seconds": 82.51,
+  "harness": "pi",
+  "model": "local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 9,
+    "message_start": 19,
+    "message_end": 19,
+    "message_update": 7769,
+    "tool_execution_start": 8,
+    "tool_execution_update": 20,
+    "tool_execution_end": 8,
+    "turn_end": 9,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "bash",
+    "write",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "public_commands": [
+    "ls -la && cat public_check.py 2>/dev/null; cat dispatch.py 2>/dev/null",
+    "cat public_check.py && python3 --version",
+    "python3 public_check.py",
+    "python3 - <<'EOF'\nimport re\nsrc = open('dispatch.py').read()\nsrc = src.replace(\"\"\"        # reflect all jobs ending at t\n        ending = [jid for jid, end in running.items() if end == t]\n        for jid in ending:\n            del running[jid]\n            result[jid] = (starts[jid], t)\n            completed += 1\n            for other in dependents[jid]:\n                deps_remaining[other].discard(jid)\n\n        empty_slots = slots - len(running)\"\"\",\n\"\"\"        # reflect all jobs ending at t\n        ending = [jid for jid, end in running.items() if end == t]\n        for jid in ending:\n            del running[jid]\n            result[jid] = (starts[jid], t)\n            completed += 1\n            for other in dependents[jid]:\n                deps_remaining[other].discard(jid)\n\n        if completed == total:\n            break\n\n        empty_slots = slots - len(running)\"\"\")\nopen('dispatch.py','w').write(src)\nEOF\npython3 public_check.py",
+    "python3 - <<'EOF'\nfrom dispatch import schedule\n\nr = schedule([('a',5,[]),('b',1,[]),('c',1,['a']),('d',1,['a'])], 2)\nassert r == {'a':(0,5),'b':(0,1),'c':(5,6),'d':(5,6)}, r  # corrected expectation\n\n# starvation rule: don't reserve slots for future jobs\nr = schedule([('a',1,[]),('b',1,[]),('c',10,['b']),('d',2,[])], 2)\nassert r == {'a':(0,1),'b':(0,1),'d':(1,3),'c':(1,11)}, r\n\n# more than slots jobs\nr = schedule([('a',2,[]),('b',2,[])], 5)\nassert r == {'a':(0,2),'b':(0,2)}, r\n\n# dep chain, releases at same time\nr = schedule([('a',1,[]),('b',1,['a']),('c',1,['a'])], 3)\nassert r == {'a':(0,1),'b':(1,2),'c':(1,2)}, r\nprint('all edge tests passed')\nEOF\npython3 public_check.py"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "z": [
+          0,
+          1
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "a": [
+          0,
+          4
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: unknown dependency 'x' for job 'a'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be a positive integer"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

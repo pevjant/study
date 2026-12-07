@@ -1,0 +1,5 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "error": "<HTTPError 400: 'Bad Request'>",
+ "detail": "{\"error\":{\"message\":\"prompt exceeds the context window\",\"type\":\"invalid_request_error\",\"code\":\"context_length_exceeded\"}}"
+}

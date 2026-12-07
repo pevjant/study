@@ -1,0 +1,36 @@
+{
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+ "text": "{\n  \"a_pallets\": 75,\n  \"a_aisle\": \"blue\",\n  \"k_pallets\": 87,\n  \"k_aisle\": \"red\",\n  \"difference\": 12\n}",
+ "gold": {
+  "a_pallets": 75,
+  "a_aisle": "blue",
+  "k_pallets": 87,
+  "k_aisle": "red",
+  "difference": 12
+ },
+ "fields": {
+  "a_pallets": true,
+  "a_aisle": true,
+  "k_pallets": true,
+  "k_aisle": true,
+  "difference": true
+ },
+ "usage": {
+  "prompt_tokens": 31091,
+  "completion_tokens": 58,
+  "total_tokens": 31149,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 0,
+   "state_source": null,
+   "lost_state": false
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "seconds": 75.81870870799999,
+  "ttft": 75.31963841599999,
+  "finish": "stop"
+ },
+ "sha256": "0b4a0dfb60098b9358a244f49d71c90a700c8ed37742d884658779d4b373f201"
+}

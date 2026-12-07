@@ -1,0 +1,9 @@
+{
+ "rc": 0,
+ "seconds": 12.89,
+ "harness": "pi",
+ "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+ "initial_untouched": {
+  "public_check.py": true
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "thinking": true,
+  "path": "Mac 127.0.0.1:18080 tunnel to Windows Strata",
+  "prompt_cache_hits": [
+    0,
+    0,
+    0
+  ],
+  "mean_first_token_s": 1.5016150276642293,
+  "mean_first_content_s": 13.78203286100082,
+  "mean_server_reported_decode_tps": 49.13333333333333,
+  "aggregate_end_to_end_tps": 41.336478045048516,
+  "output_cap": 1024,
+  "truncated_cases": [
+    "android"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "rc": 0,
+  "seconds": 71.37,
+  "harness": "omp",
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 4,
+    "message_start": 8,
+    "message_end": 8,
+    "message_update": 5675,
+    "tool_execution_start": 3,
+    "tool_execution_update": 11,
+    "tool_execution_end": 3,
+    "turn_end": 4,
+    "agent_end": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "ls -la && cat public_check.py 2>/dev/null; ls *.py 2>/dev/null",
+    "cat > dispatch.py << 'EOF'\nfrom collections import deque\n\ndef schedule(jobs, slots):\n    if not isinstance(slots, int) or isinstance(slots, bool) or slots < 1:\n        raise ValueError(\"slots must be a positive integer\")\n    by_id = {}\n    for job in jobs:\n        jid, duration, deps = job\n        if not isinstance(jid, str) or not jid:\n            raise ValueError(\"job id must be a non-empty string\")\n        if not isinstance(duration, int) or isinstance(duration, bool) or duration < 1:\n            raise ValueError(\"duration must be a positive integer\")\n        if not isinstance(deps, list) or any(not isinstance(d, str) for d in deps):\n            raise ValueError(\"dependencies must be a list of strings\")\n        if jid in by_id:\n            raise ValueError(f\"duplicate job id: {jid}\")\n        by_id[jid] = (duration, list(dict.fromkeys(deps)))\n    for jid, (_, deps) in by_id.items():\n        for d in deps:\n            if d not in by_id:\n                raise ValueError(f\"missing dependency: {d}\")\n    remaining = {jid: list(deps) for jid, (_, deps) in by_id.items()}\n    queue = deque([jid for jid, deps in remaining.items() if not deps])\n    processed = 0\n    while queue:\n        jid = queue.popleft()\n        processed += 1\n        for other, deps in remaining.items():\n            if jid in deps:\n                deps.remove(jid)\n                if not deps:\n                    queue.append(other)\n    if processed != len(by_id):\n        raise ValueError(\"dependency cycle detected\")\n    completed = set()\n    started = set()\n    running = []\n    result = {}\n    t = 0\n    while len(result) < len(by_id):\n        still = []\n        for jid, end in running:\n            if end == t:\n                completed.add(jid)\n            else:\n                still.append((jid, end))\n        running = still\n        ready = sorted(jid for jid in by_id if jid not in started and all(d in completed for d in by_id[jid][1]))\n        for _ in range(slots - len(running)):\n            if not ready:\n                break\n            jid = ready.pop(0)\n            duration, _ = by_id[jid]\n            result[jid] = (t, t + duration)\n            started.add(jid)\n            running.append((jid, t + duration))\n        if running:\n            t = min(end for _, end in running)\n    return result\nEOF\npython3 public_check.py"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: missing dependency: x"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be a positive integer"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

@@ -1,0 +1,88 @@
+{
+  "rc": 0,
+  "seconds": 23.22,
+  "harness": "pi",
+  "model": "local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M",
+  "initial_untouched": {
+    "worklog.py": false,
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 5,
+    "message_start": 11,
+    "message_end": 11,
+    "message_update": 2083,
+    "tool_execution_start": 4,
+    "tool_execution_update": 10,
+    "tool_execution_end": 4,
+    "turn_end": 5,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "cat public_check.py && python3 --version",
+    "cat > worklog.py << 'EOF'\nfrom datetime import datetime, timedelta, timezone\n\nKST = timezone(timedelta(hours=9))\n\n\ndef minutes(rows, person, monday):\n    latest = {}\n    for r in rows:\n        rid = r['id']\n        rev = r.get('revision', 0)\n        if rid not in latest or rev > latest[rid].get('revision', 0):\n            latest[rid] = r\n\n    start = datetime(monday.year, monday.month, monday.day, tzinfo=KST)\n    end = start + timedelta(days=7)\n\n    total = 0\n    for r in latest.values():\n        if r.get('deleted'):\n            continue\n        if r['who'] != person:\n            continue\n        started = datetime.fromisoformat(r['started'])\n        if start <= started < end:\n            total += r['seconds']\n\n    return total // 60\nEOF\npython3 public_check.py"
+  ],
+  "checks": {
+    "KST_start": {
+      "pass_": true,
+      "actual": 1
+    },
+    "KST_end": {
+      "pass_": true,
+      "actual": 0
+    },
+    "before_end": {
+      "pass_": true,
+      "actual": 1
+    },
+    "largest_revision": {
+      "pass_": true,
+      "actual": 5
+    },
+    "latest_owner_changed": {
+      "pass_": true,
+      "actual": 0
+    },
+    "latest_moved_outside": {
+      "pass_": true,
+      "actual": 0
+    },
+    "deleted_latest": {
+      "pass_": true,
+      "actual": 0
+    },
+    "reinstated": {
+      "pass_": true,
+      "actual": 2
+    },
+    "duplicate_and_floor_once": {
+      "pass_": true,
+      "actual": 1
+    },
+    "empty": {
+      "pass_": true,
+      "actual": 0
+    }
+  },
+  "passed": 10
+}

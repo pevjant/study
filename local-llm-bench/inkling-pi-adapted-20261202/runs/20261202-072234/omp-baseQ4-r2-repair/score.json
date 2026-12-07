@@ -1,0 +1,96 @@
+{
+  "rc": 0,
+  "seconds": 48.14,
+  "harness": "omp",
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "initial_untouched": {
+    "worklog.py": false,
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 8,
+    "message_start": 17,
+    "message_end": 17,
+    "message_update": 4620,
+    "tool_execution_start": 8,
+    "tool_execution_update": 20,
+    "tool_execution_end": 8,
+    "turn_end": 8,
+    "agent_end": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "read",
+    "read",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [
+    "bash"
+  ],
+  "public_commands": [
+    "cat > worklog.py <<'EOF'\nfrom datetime import datetime, timedelta, timezone\n\nKST = timezone(timedelta(hours=9))\n\n\ndef minutes(rows, person, monday):\n    best = {}\n    for r in rows:\n        cur = best.get(r['id'])\n        if cur is None or r['revision'] > cur['revision']:\n            best[r['id']] = r\n    start = datetime(monday.year, monday.month, monday.day, tzinfo=KST)\n    end = start + timedelta(days=7)\n    total = 0\n    for r in best.values():\n        if r.get('deleted'):\n            continue\n        if r['who'] != person:\n            continue\n        started = datetime.fromisoformat(r['started'])\n        if start <= started < end:\n            total += r['seconds']\n    return total // 60\nEOF\npython3 public_check.py",
+    "python3 - <<'EOF'\nfrom datetime import date, datetime, timezone, timedelta\nfrom worklog import minutes\nmon = date(2026, 11, 23)\n\nrows = [\n    dict(id='x', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=600, deleted=True),\n    dict(id='x', revision=3, who='kim', started='2026-11-23T10:00:00+09:00', seconds=600, deleted=False),\n    dict(id='x', revision=2, who='kim', started='2026-11-23T10:00:00+09:00', seconds=600, deleted=True),\n    dict(id='y', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=600, deleted=False),\n    dict(id='y', revision=2, who='lee', started='2026-11-23T10:00:00+09:00', seconds=600, deleted=False),\n]\nassert minutes(rows, 'kim', mon) == 10  # x rev3: 600s; y latest is lee -> excluded\n\nrow = dict(id='b', revision=1, who='kim', started='2026-11-22T15:00:00+00:00', seconds=60, deleted=False)\nassert minutes([row], 'kim', mon) == 1\nrow2 = dict(id='c', revision=1, who='kim', started='2026-12-01T00:00:00+09:00', seconds=60, deleted=False)\nassert minutes([row2], 'kim', mon) == 0\n\nrow3 = dict(id='d', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=600, deleted=False)\nrow4 = dict(id='d', revision=2, who='kim', started='2026-11-23T10:00:00+09:00', seconds=600, deleted=True)\nassert minutes([row3, row4], 'kim', mon) == 0\n\nrow5 = dict(id='e', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=119, deleted=False)\nrow6 = dict(id='f', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=1, deleted=False)\nassert minutes([row5, row6], 'kim', mon) == 2\n\nsrc = []\nassert minutes(src, 'kim', mon) == 0\nsrc2 = [dict(id='g', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=60, deleted=False)]\nsnapshot = [dict(r) for r in src2]\nassert minutes(src2, 'kim', mon) == 1\nassert src2 == snapshot\n\nsrc3 = [dict(id='h', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=120, deleted=False),\n        dict(id='h', revision=1, who='kim', started='2026-11-23T10:00:00+09:00', seconds=120, deleted=False)]\nassert minutes(src3, 'kim', mon) == 2\nprint('edge cases passed')\nEOF\npython3 public_check.py"
+  ],
+  "checks": {
+    "KST_start": {
+      "pass_": true,
+      "actual": 1
+    },
+    "KST_end": {
+      "pass_": true,
+      "actual": 0
+    },
+    "before_end": {
+      "pass_": true,
+      "actual": 1
+    },
+    "largest_revision": {
+      "pass_": true,
+      "actual": 5
+    },
+    "latest_owner_changed": {
+      "pass_": true,
+      "actual": 0
+    },
+    "latest_moved_outside": {
+      "pass_": true,
+      "actual": 0
+    },
+    "deleted_latest": {
+      "pass_": true,
+      "actual": 0
+    },
+    "reinstated": {
+      "pass_": true,
+      "actual": 2
+    },
+    "duplicate_and_floor_once": {
+      "pass_": true,
+      "actual": 1
+    },
+    "empty": {
+      "pass_": true,
+      "actual": 0
+    }
+  },
+  "passed": 10
+}

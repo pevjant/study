@@ -1,0 +1,1926 @@
+{
+  "arm": "coder-iq1_m",
+  "summary": {
+    "runs": 9,
+    "mean_e2e": 118.14669440859174,
+    "median_e2e": 120.14335730658735,
+    "aggregate_e2e": 116.20307071659214,
+    "mean_decode": 125.33333333333334,
+    "mean_prompt_ms": 170.11111111111111
+  },
+  "resources": {
+    "samples": 30,
+    "sampling_errors": 0,
+    "cpu_power_w": null,
+    "mean_cpu": 52.04666666666667,
+    "max_cpu": 56.1,
+    "mean_vcache_cpu": 50.7,
+    "max_vcache_cpu": 53.20625,
+    "mean_other_ccd_cpu": 56.19833333333333,
+    "max_other_ccd_cpu": 60.7,
+    "mean_gpu_util": 90.46666666666667,
+    "max_gpu_util": 99,
+    "mean_gpu_power": 217.82493333333335,
+    "max_gpu_power": 273.996,
+    "mean_gpu_temp": 50.03333333333333,
+    "max_gpu_temp": 55,
+    "mean_disk_read_mb": 4.138131905524093,
+    "max_disk_read_mb": 10.553655376951548,
+    "mean_gpu_pcie_rx_mb": 4163.07392578125,
+    "max_gpu_pcie_rx_mb": 11552.9052734375,
+    "min_free_gib": 33.09482192993164,
+    "min_commit_free_gib": 96.98831558227539
+  },
+  "quality": [
+    {
+      "started": 1793717167.698271,
+      "wall": 1.88739010000063,
+      "tokens": 120,
+      "e2e": 63.57986088830282,
+      "decode": 91.5,
+      "prompt_ms": 570.7,
+      "prompt_tokens": 96,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"total\":37680}",
+      "response": {
+        "id": "chatcmpl-2fe2f8500e15400d80c0c5a0",
+        "object": "chat.completion",
+        "created": 1793717167,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"total\":37680}",
+              "reasoning_content": "We need answer user's request. Need compute: 17 items at 2400 won each = 40800. Apply 15 percent discount to total: discount 15% => total after discount = 40800 * 0.85 = 34680. Add 3000 shipping = 37680. Return only JSON with integer key total. Need likely {\"total\":37680}. Ensure only JSON.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 96,
+          "completion_tokens": 120,
+          "total_tokens": 216,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 570.7,
+          "prompt_per_token_ms": 5.945,
+          "prompt_per_second": 168.2,
+          "predicted_n": 120,
+          "predicted_ms": 1311.7,
+          "predicted_per_token_ms": 10.931,
+          "predicted_per_second": 91.5,
+          "draft_n": 100,
+          "draft_n_accepted": 88
+        }
+      },
+      "pass": true,
+      "kind": "arithmetic",
+      "expected": {
+        "total": 37680
+      }
+    },
+    {
+      "started": 1793717169.585719,
+      "wall": 3.6388982999997097,
+      "tokens": 354,
+      "e2e": 97.28219115110423,
+      "decode": 109.8,
+      "prompt_ms": 411.7,
+      "prompt_tokens": 106,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"a\": [[0, 7], [0, 7], [0, 7]], \"b\": [[0, 7], [9, 7], [0, 7]]}",
+      "response": {
+        "id": "chatcmpl-8c4f27146fd1433fbdbdbffc",
+        "object": "chat.completion",
+        "created": 1793717169,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"a\": [[0, 7], [0, 7], [0, 7]], \"b\": [[0, 7], [9, 7], [0, 7]]}",
+              "reasoning_content": "We need answer user's request. Need compute Python code: a=[[0]*2]*3; a[0][1]=7; b=[row[:] for row in a]; b[1][0]=9; print(a,b). Need return only JSON with keys a and b holding two lists.\n\nLet's analyze: a = [[0]*2]*3 creates list of 3 references to same inner list? Yes [[0,0], [0,0], [0,0]] but all three rows same object. a[0][1]=7 modifies shared inner list, so all rows become [0,7]. Then b = [row[:] for row in a] creates new list of copies of each row. Since each row in a is same object but row[:] copies each, b = [[0,7],[0,7],[0,7]] independent. b[1][0]=9 modifies second row of b only: [[0,7],[9,7],[0,7]]. a remains [[0,7],[0,7],[0,7]]. print(a,b) would output [[0, 7], [0, 7], [0, 7]] [[0, 7], [9, 7], [0, 7]]. Need JSON only: {\"a\": [[0,7],[0,7],[0,7]], \"b\": [[0,7],[9,7],[0,7]]}. Ensure no extra text.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 106,
+          "completion_tokens": 354,
+          "total_tokens": 460,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 106,
+          "prompt_ms": 411.7,
+          "prompt_per_token_ms": 3.884,
+          "prompt_per_second": 257.5,
+          "predicted_n": 354,
+          "predicted_ms": 3222.8,
+          "predicted_per_token_ms": 9.104,
+          "predicted_per_second": 109.8,
+          "draft_n": 277,
+          "draft_n_accepted": 240
+        }
+      },
+      "pass": true,
+      "kind": "python_alias",
+      "expected": {
+        "a": [
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "b": [
+          [
+            0,
+            7
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            0,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "started": 1793717173.2246952,
+      "wall": 3.2430688999993436,
+      "tokens": 322,
+      "e2e": 99.28867067858631,
+      "decode": 113.0,
+      "prompt_ms": 373.4,
+      "prompt_tokens": 102,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"intervals\":[[1,6],[8,12],[20,21]],\"total\":10}",
+      "response": {
+        "id": "chatcmpl-2bf8aef529c44f6aa41588e1",
+        "object": "chat.completion",
+        "created": 1793717173,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"intervals\":[[1,6],[8,12],[20,21]],\"total\":10}",
+              "reasoning_content": "We need answer user: \"Merge overlapping or touching half-open intervals [8,10), [1,4), [3,6), [10,12), [20,21). Return only JSON with intervals as lists and total as union length.\"\n\nNeed produce only JSON. Need compute union. Intervals half-open:\n[8,10), [1,4), [3,6), [10,12), [20,21)\nSort: [1,4), [3,6), [8,10), [10,12), [20,21)\nMerge overlapping or touching: [1,4) and [3,6) overlap -> [1,6). [8,10) and [10,12) touch at 10 -> merge [8,12). [20,21) separate.\nUnion intervals: [[1,6],[8,12],[20,21]] maybe half-open but lists likely [start,end]. Total length: (6-1)=5 + (12-8)=4 + (21-20)=1 =10.\nReturn only JSON. Could be {\"intervals\":[[1,6],[8,12],[20,21]],\"total\":10}. Ensure no markdown.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 322,
+          "total_tokens": 424,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 102,
+          "prompt_ms": 373.4,
+          "prompt_per_token_ms": 3.661,
+          "prompt_per_second": 273.2,
+          "predicted_n": 322,
+          "predicted_ms": 2848.4,
+          "predicted_per_token_ms": 8.846,
+          "predicted_per_second": 113.0,
+          "draft_n": 300,
+          "draft_n_accepted": 234
+        }
+      },
+      "pass": true,
+      "kind": "intervals",
+      "expected": {
+        "intervals": [
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            20,
+            21
+          ]
+        ],
+        "total": 10
+      }
+    },
+    {
+      "started": 1793717176.467842,
+      "wall": 1.8765363000020443,
+      "tokens": 139,
+      "e2e": 74.07264117398026,
+      "decode": 92.5,
+      "prompt_ms": 347.1,
+      "prompt_tokens": 89,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"order\":[\"D\",\"C\",\"B\",\"A\",\"E\"]}",
+      "response": {
+        "id": "chatcmpl-c73c9e41da394b78bc6c354c",
+        "object": "chat.completion",
+        "created": 1793717176,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"order\":[\"D\",\"C\",\"B\",\"A\",\"E\"]}",
+              "reasoning_content": "We need answer user's request. Need parse relations:\nA older than B. C younger than B but older than D. E older than A.\nNeed return only JSON with order array names youngest to oldest.\nLet's derive:\nA > B (older means greater age)\nC < B (younger) and C > D (older than D)\nE > A\nChain youngest to oldest: D < C < B < A < E.\nNeed JSON only. Probably {\"order\":[\"D\",\"C\",\"B\",\"A\",\"E\"]}. Ensure only JSON no extra.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 89,
+          "completion_tokens": 139,
+          "total_tokens": 228,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 89,
+          "prompt_ms": 347.1,
+          "prompt_per_token_ms": 3.9,
+          "prompt_per_second": 256.4,
+          "predicted_n": 139,
+          "predicted_ms": 1503.2,
+          "predicted_per_token_ms": 10.814,
+          "predicted_per_second": 92.5,
+          "draft_n": 137,
+          "draft_n_accepted": 90
+        }
+      },
+      "pass": true,
+      "kind": "logic",
+      "expected": {
+        "order": [
+          "D",
+          "C",
+          "B",
+          "A",
+          "E"
+        ]
+      }
+    },
+    {
+      "started": 1793717178.3444362,
+      "wall": 2.741564700001618,
+      "tokens": 239,
+      "e2e": 87.17649450325172,
+      "decode": 101.4,
+      "prompt_ms": 356.6,
+      "prompt_tokens": 105,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"result\":[4,3,20,2]}",
+      "response": {
+        "id": "chatcmpl-48eee98ed0ff4065908e07fe",
+        "object": "chat.completion",
+        "created": 1793717178,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"result\":[4,3,20,2]}",
+              "reasoning_content": "We need answer user's request. Need compute SQL row counts. Rows: (1,10),(2,NULL),(3,0),(4,10). SELECT COUNT(*), COUNT(amount), SUM(amount), COUNT(DISTINCT amount). Need return only JSON with result as four integers in order.\n\nCOUNT(*) counts all rows = 4.\nCOUNT(amount) counts non-null amount values: rows 1,3,4 = 3.\nSUM(amount): SQL SUM ignores NULLs, sums 10+0+10=20.\nCOUNT(DISTINCT amount): distinct non-null values? COUNT(DISTINCT expr) counts distinct non-null values. Values: 10,0,10 => distinct {10,0} = 2. NULL ignored. So [4,3,20,2]. JSON likely {\"result\":[4,3,20,2]}. User says Return only JSON with result as the four integers in order. Could be {\"result\":[4,3,20,2]}. Ensure only JSON.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 105,
+          "completion_tokens": 239,
+          "total_tokens": 344,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 105,
+          "prompt_ms": 356.6,
+          "prompt_per_token_ms": 3.396,
+          "prompt_per_second": 294.4,
+          "predicted_n": 239,
+          "predicted_ms": 2357.6,
+          "predicted_per_token_ms": 9.864,
+          "predicted_per_second": 101.4,
+          "draft_n": 201,
+          "draft_n_accepted": 152
+        }
+      },
+      "pass": true,
+      "kind": "sql_null",
+      "expected": {
+        "result": [
+          4,
+          3,
+          20,
+          2
+        ]
+      }
+    },
+    {
+      "started": 1793717181.0860615,
+      "wall": 2.640682500001276,
+      "tokens": 248,
+      "e2e": 93.91511474775183,
+      "decode": 109.7,
+      "prompt_ms": 375.0,
+      "prompt_tokens": 114,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"balance\":115,\"applied\":[\"a\",\"b\",\"c\",\"d\"]}",
+      "response": {
+        "id": "chatcmpl-2d3861847616463980755fa9",
+        "object": "chat.completion",
+        "created": 1793717181,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"balance\":115,\"applied\":[\"a\",\"b\",\"c\",\"d\"]}",
+              "reasoning_content": "We need answer user's request. Need parse: \"Balance is 100. Process ordered events, deduplicating by id (first occurrence wins): a +30, b -20, a +30, c -5, b -99, d +10. Return only JSON with balance and applied (list of ids).\"\n\nNeed compute. Initial balance 100. Events ordered:\na +30: id a first occurrence apply +30 => 130, applied [a]\nb -20: first apply => 110, applied [a,b]\na +30: duplicate id a, first occurrence wins, ignore.\nc -5: apply => 105, applied [a,b,c]\nb -99: duplicate b ignore.\nd +10: apply => 115, applied [a,b,c,d]\nReturn only JSON. Need likely {\"balance\":115,\"applied\":[\"a\",\"b\",\"c\",\"d\"]}. Ensure only JSON no markdown.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 114,
+          "completion_tokens": 248,
+          "total_tokens": 362,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 114,
+          "prompt_ms": 375.0,
+          "prompt_per_token_ms": 3.289,
+          "prompt_per_second": 304.0,
+          "predicted_n": 248,
+          "predicted_ms": 2261.7,
+          "predicted_per_token_ms": 9.12,
+          "predicted_per_second": 109.7,
+          "draft_n": 223,
+          "draft_n_accepted": 175
+        }
+      },
+      "pass": true,
+      "kind": "transactions",
+      "expected": {
+        "balance": 115,
+        "applied": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    },
+    {
+      "started": 1793717183.7268105,
+      "wall": 1.088376599996991,
+      "tokens": 91,
+      "e2e": 83.61076487702104,
+      "decode": 125.7,
+      "prompt_ms": 360.3,
+      "prompt_tokens": 98,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}",
+      "response": {
+        "id": "chatcmpl-a9105f39d9d94238a34747a2",
+        "object": "chat.completion",
+        "created": 1793717183,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}",
+              "reasoning_content": "We need answer user's request. Need produce final only JSON object. Input: {\"name\":\"\uc11c\uc6b8\",\"note\":\"\u6771\u4eac\",\"count\":\"007\",\"enabled\":false}. Keep name unchanged, convert count to integer, omit note, preserve enabled as boolean. Result: {\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}. Ensure only JSON object no markdown.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 98,
+          "completion_tokens": 91,
+          "total_tokens": 189,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 98,
+          "prompt_ms": 360.3,
+          "prompt_per_token_ms": 3.677,
+          "prompt_per_second": 272.0,
+          "predicted_n": 91,
+          "predicted_ms": 724.0,
+          "predicted_per_token_ms": 7.956,
+          "predicted_per_second": 125.7,
+          "draft_n": 78,
+          "draft_n_accepted": 69
+        }
+      },
+      "pass": true,
+      "kind": "unicode",
+      "expected": {
+        "name": "\uc11c\uc6b8",
+        "count": 7,
+        "enabled": false
+      }
+    },
+    {
+      "started": 1793717184.8152504,
+      "wall": 1.8395807000015338,
+      "tokens": 196,
+      "e2e": 106.54601888345348,
+      "decode": 132.0,
+      "prompt_ms": 350.6,
+      "prompt_tokens": 96,
+      "cached_tokens": 0,
+      "finish": "stop",
+      "text": "{\"mib\":192}",
+      "response": {
+        "id": "chatcmpl-a78a3b018b484947853a2678",
+        "object": "chat.completion",
+        "created": 1793717184,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"mib\":192}",
+              "reasoning_content": "We need answer user's request. Need compute exact size in MiB. 131072 tokens * 1536 bytes per token. 131072 = 2^17? 131072 = 128*1024 = 2^7*2^10=2^17. 1536 = 1.5*1024 = 3*512 = 3*2^9. Product = 2^17 * 3*2^9 = 3*2^26 bytes. MiB = 2^20 bytes. So MiB = 3*2^6 = 192. Return only JSON with mib as number. Need final only {\"mib\":192}. Ensure no extra.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 96,
+          "completion_tokens": 196,
+          "total_tokens": 292,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 350.6,
+          "prompt_per_token_ms": 3.652,
+          "prompt_per_second": 273.8,
+          "predicted_n": 196,
+          "predicted_ms": 1484.6,
+          "predicted_per_token_ms": 7.574,
+          "predicted_per_second": 132.0,
+          "draft_n": 174,
+          "draft_n_accepted": 150
+        }
+      },
+      "pass": true,
+      "kind": "units",
+      "expected": {
+        "mib": 192
+      }
+    }
+  ],
+  "performance": [
+    {
+      "started": 1793717137.9508183,
+      "wall": 4.0724702999978035,
+      "tokens": 384,
+      "e2e": 94.29166371089487,
+      "decode": 102.2,
+      "prompt_ms": 293.8,
+      "prompt_tokens": 38,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: reads chunks of data from the current position.\n- Rotation handling: detects when the inode changes or file size shrinks,\n  indicating rotation, and resets state accordingly.\n- UTF-8 safety: buffers incomplete multi-byte sequences at chunk boundaries.\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            line = reader.readline()\n            if line is None:\n                break  # EOF reached, no more data currently available\n            process(line)\n        \n        # To continue reading after new data is appended:\n        reader.read_more()  # or just call readline again\n    \n    Rotation detection:\n        - If the file's inode changes, we assume rotation occurred.\n        - If the file size becomes smaller than our current position, \n          we also assume rotation (or truncation).\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._file = None  # type: Optional[object]\n        self._fd = None  # type: Optional[int]\n        self._pos = 0  # Current byte",
+      "response": {
+        "id": "chatcmpl-068d943897ee455aba14fae6",
+        "object": "chat.completion",
+        "created": 1793717137,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: reads chunks of data from the current position.\n- Rotation handling: detects when the inode changes or file size shrinks,\n  indicating rotation, and resets state accordingly.\n- UTF-8 safety: buffers incomplete multi-byte sequences at chunk boundaries.\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            line = reader.readline()\n            if line is None:\n                break  # EOF reached, no more data currently available\n            process(line)\n        \n        # To continue reading after new data is appended:\n        reader.read_more()  # or just call readline again\n    \n    Rotation detection:\n        - If the file's inode changes, we assume rotation occurred.\n        - If the file size becomes smaller than our current position, \n          we also assume rotation (or truncation).\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._file = None  # type: Optional[object]\n        self._fd = None  # type: Optional[int]\n        self._pos = 0  # Current byte"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 384,
+          "total_tokens": 422,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 38,
+          "prompt_ms": 293.8,
+          "prompt_per_token_ms": 7.732,
+          "prompt_per_second": 129.3,
+          "predicted_n": 384,
+          "predicted_ms": 3756.9,
+          "predicted_per_token_ms": 9.784,
+          "predicted_per_second": 102.2,
+          "draft_n": 308,
+          "draft_n_accepted": 219
+        }
+      }
+    },
+    {
+      "started": 1793717142.0240161,
+      "wall": 2.895417700001417,
+      "tokens": 384,
+      "e2e": 132.6233517187562,
+      "decode": 148.5,
+      "prompt_ms": 293.6,
+      "prompt_tokens": 36,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.commonPrefix\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.isDeletable\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path",
+      "response": {
+        "id": "chatcmpl-5c4b5866e5a045339fc8b5f0",
+        "object": "chat.completion",
+        "created": 1793717142,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.commonPrefix\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.isDeletable\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path.isSameFileAs\nimport kotlin.io.path"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 384,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 36,
+          "prompt_ms": 293.6,
+          "prompt_per_token_ms": 8.156,
+          "prompt_per_second": 122.6,
+          "predicted_n": 384,
+          "predicted_ms": 2585.1,
+          "predicted_per_token_ms": 6.732,
+          "predicted_per_second": 148.5,
+          "draft_n": 328,
+          "draft_n_accepted": 288
+        }
+      }
+    },
+    {
+      "started": 1793717144.9199288,
+      "wall": 3.384607700001652,
+      "tokens": 384,
+      "e2e": 113.45480304846336,
+      "decode": 123.9,
+      "prompt_ms": 261.2,
+      "prompt_tokens": 36,
+      "cached_tokens": 0,
+      "finish": "length",
+      "text": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Adds a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Validates that the dependency graph has no cycles.\n   * Uses DFS with coloring to detect cycles.\n   */\n  validateNoCycles(): void {\n    const WHITE = 0; // unvisited\n    const GRAY = 1;  // visiting (in current DFS stack)\n    const BLACK = 2; // fully processed\n\n    const color: Map<string, number> = new Map();\n    for (const id of this.jobDefinitions.keys()) {\n      color.set(id, WHITE);\n    }\n\n    const dfs = (nodeId",
+      "response": {
+        "id": "chatcmpl-c4b3cf10ddd746748eff7c6d",
+        "object": "chat.completion",
+        "created": 1793717144,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Adds a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Validates that the dependency graph has no cycles.\n   * Uses DFS with coloring to detect cycles.\n   */\n  validateNoCycles(): void {\n    const WHITE = 0; // unvisited\n    const GRAY = 1;  // visiting (in current DFS stack)\n    const BLACK = 2; // fully processed\n\n    const color: Map<string, number> = new Map();\n    for (const id of this.jobDefinitions.keys()) {\n      color.set(id, WHITE);\n    }\n\n    const dfs = (nodeId"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 384,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 36,
+          "prompt_ms": 261.2,
+          "prompt_per_token_ms": 7.256,
+          "prompt_per_second": 137.8,
+          "predicted_n": 384,
+          "predicted_ms": 3098.3,
+          "predicted_per_token_ms": 8.068,
+          "predicted_per_second": 123.9,
+          "draft_n": 340,
+          "draft_n_accepted": 274
+        }
+      }
+    },
+    {
+      "started": 1793717148.3056428,
+      "wall": 3.662625699998898,
+      "tokens": 384,
+      "e2e": 104.84281809088914,
+      "decode": 109.4,
+      "prompt_ms": 148.0,
+      "prompt_tokens": 38,
+      "cached_tokens": 31,
+      "finish": "length",
+      "text": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally, handling:\n1. UTF-8 encoding (including multi-byte characters split across reads)\n2. Log rotation detection and handling\n3. Partial line buffering\n4. Error recovery for malformed UTF-8 sequences\n\nThe reader maintains state between calls to `read_lines()` so it can be used\nin a streaming fashion, e.g., in a tail -f style loop.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom collections import deque\nfrom typing import Optional, List, Tuple\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalLogReader(\"/var/log/app.log\")\n        while True:\n            lines = reader.read_lines()\n            for line in lines:\n                process(line)\n            time.sleep(1)\n    \"\"\"\n\n    def __init__(self, filepath: str, max_line_length: int = 10_000_000):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n        Args:\n            filepath: Path to the log file.\n            max_line_length: Maximum allowed line length in bytes (to prevent memory issues).\n        \"\"\"\n        self.filepath = filepath\n        self.max_line_length = max_line_length\n        \n        # State tracking\n        self.inode: Optional[int] = None\n        self.offset: int = 0\n        self.partial_line: str = \"\"  # Buffer for incomplete lines (decoded UTF-8)\n        self.byte_buffer: bytes = b\"\"  # Raw byte buffer for handling split multi-byte chars\n        \n        # Try to get initial file",
+      "response": {
+        "id": "chatcmpl-238c2cbe5d37494a812a6a0f",
+        "object": "chat.completion",
+        "created": 1793717148,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally, handling:\n1. UTF-8 encoding (including multi-byte characters split across reads)\n2. Log rotation detection and handling\n3. Partial line buffering\n4. Error recovery for malformed UTF-8 sequences\n\nThe reader maintains state between calls to `read_lines()` so it can be used\nin a streaming fashion, e.g., in a tail -f style loop.\n\"\"\"\n\nimport os\nimport errno\nimport stat\nimport codecs\nfrom collections import deque\nfrom typing import Optional, List, Tuple\n\n\nclass IncrementalLogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalLogReader(\"/var/log/app.log\")\n        while True:\n            lines = reader.read_lines()\n            for line in lines:\n                process(line)\n            time.sleep(1)\n    \"\"\"\n\n    def __init__(self, filepath: str, max_line_length: int = 10_000_000):\n        \"\"\"\n        Initialize the incremental log reader.\n        \n        Args:\n            filepath: Path to the log file.\n            max_line_length: Maximum allowed line length in bytes (to prevent memory issues).\n        \"\"\"\n        self.filepath = filepath\n        self.max_line_length = max_line_length\n        \n        # State tracking\n        self.inode: Optional[int] = None\n        self.offset: int = 0\n        self.partial_line: str = \"\"  # Buffer for incomplete lines (decoded UTF-8)\n        self.byte_buffer: bytes = b\"\"  # Raw byte buffer for handling split multi-byte chars\n        \n        # Try to get initial file"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 384,
+          "total_tokens": 422,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        },
+        "timings": {
+          "cache_n": 31,
+          "prompt_n": 7,
+          "prompt_ms": 148.0,
+          "prompt_per_token_ms": 21.143,
+          "prompt_per_second": 47.3,
+          "predicted_n": 384,
+          "predicted_ms": 3510.3,
+          "predicted_per_token_ms": 9.141,
+          "predicted_per_second": 109.4,
+          "draft_n": 314,
+          "draft_n_accepted": 243
+        }
+      }
+    },
+    {
+      "started": 1793717151.9688275,
+      "wall": 2.75033170000097,
+      "tokens": 384,
+      "e2e": 139.6195229833058,
+      "decode": 146.8,
+      "prompt_ms": 110.2,
+      "prompt_tokens": 36,
+      "cached_tokens": 29,
+      "finish": "length",
+      "text": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.name\nimport kotlin.io.path.parent\nimport kotlin.io.path.resolve\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.withName\nimport kotlin.io.path.withoutExtension\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.stat\nimport kotlin.io.path.touch\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.unlink\nimport kotlin.io.path.chmod\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.rename\nimport kotlin.io.path.replace\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendText\nimport kotlin.io.path.prependText\nimport kotlin.io.path.readLines\nimport kotlin.io.path.writeLines\nimport kotlin.io.path.readAllText\nimport kotlin.io.path.writeAllText\nimport kotlin.io.path.readBytes\nimport kotlin.io.path.writeBytes\nimport kotlin.io.path.readByte\nimport kotlin.io.path.writeByte\nimport kotlin.io.path.readChar\nimport kotlin.io.path.writeChar\nimport kotlin.io.path.readShort\nimport kotlin.io.path.writeShort\nimport kotlin.io.path.readInt\nimport kotlin.io.path.writeInt\nimport kotlin.io.path.readLong\nimport kotlin.io.path.writeLong\nimport kotlin.io.path.readFloat\nimport kotlin.io.path.writeFloat\nimport kotlin.io.path.readDouble\nimport kotlin.io.path.writeDouble\nimport kotlin.io.path.readBoolean\nimport kotlin.io.path.writeBoolean\nimport kotlin",
+      "response": {
+        "id": "chatcmpl-9f3d5e0232c8498392ba5e31",
+        "object": "chat.completion",
+        "created": 1793717151,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.name\nimport kotlin.io.path.parent\nimport kotlin.io.path.resolve\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.withName\nimport kotlin.io.path.withoutExtension\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.stat\nimport kotlin.io.path.touch\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.unlink\nimport kotlin.io.path.chmod\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.rename\nimport kotlin.io.path.replace\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendText\nimport kotlin.io.path.prependText\nimport kotlin.io.path.readLines\nimport kotlin.io.path.writeLines\nimport kotlin.io.path.readAllText\nimport kotlin.io.path.writeAllText\nimport kotlin.io.path.readBytes\nimport kotlin.io.path.writeBytes\nimport kotlin.io.path.readByte\nimport kotlin.io.path.writeByte\nimport kotlin.io.path.readChar\nimport kotlin.io.path.writeChar\nimport kotlin.io.path.readShort\nimport kotlin.io.path.writeShort\nimport kotlin.io.path.readInt\nimport kotlin.io.path.writeInt\nimport kotlin.io.path.readLong\nimport kotlin.io.path.writeLong\nimport kotlin.io.path.readFloat\nimport kotlin.io.path.writeFloat\nimport kotlin.io.path.readDouble\nimport kotlin.io.path.writeDouble\nimport kotlin.io.path.readBoolean\nimport kotlin.io.path.writeBoolean\nimport kotlin"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 384,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 29
+          }
+        },
+        "timings": {
+          "cache_n": 29,
+          "prompt_n": 7,
+          "prompt_ms": 110.2,
+          "prompt_per_token_ms": 15.743,
+          "prompt_per_second": 63.5,
+          "predicted_n": 384,
+          "predicted_ms": 2616.4,
+          "predicted_per_token_ms": 6.814,
+          "predicted_per_second": 146.8,
+          "draft_n": 351,
+          "draft_n_accepted": 276
+        }
+      }
+    },
+    {
+      "started": 1793717154.71975,
+      "wall": 3.196181700001034,
+      "tokens": 384,
+      "e2e": 120.14335730658735,
+      "decode": 124.3,
+      "prompt_ms": 103.7,
+      "prompt_tokens": 36,
+      "cached_tokens": 29,
+      "finish": "length",
+      "text": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add",
+      "response": {
+        "id": "chatcmpl-1ac310c6c4a14671a1be4209",
+        "object": "chat.completion",
+        "created": 1793717154,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 384,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 29
+          }
+        },
+        "timings": {
+          "cache_n": 29,
+          "prompt_n": 7,
+          "prompt_ms": 103.7,
+          "prompt_per_token_ms": 14.814,
+          "prompt_per_second": 67.5,
+          "predicted_n": 384,
+          "predicted_ms": 3088.4,
+          "predicted_per_token_ms": 8.043,
+          "predicted_per_second": 124.3,
+          "draft_n": 350,
+          "draft_n_accepted": 277
+        }
+      }
+    },
+    {
+      "started": 1793717157.916768,
+      "wall": 3.7679458999991766,
+      "tokens": 384,
+      "e2e": 101.91229125664567,
+      "decode": 105.0,
+      "prompt_ms": 108.4,
+      "prompt_tokens": 38,
+      "cached_tokens": 31,
+      "finish": "length",
+      "text": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: maintains state between calls to `read()`\n- Rotation detection: detects when the inode changes or file size shrinks\n- UTF-8 safety: buffers incomplete multi-byte sequences at end of chunk\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors\n\"\"\"\n\nimport os\nimport errno\nimport stat\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            chunk = reader.read()\n            if chunk is None:\n                break  # EOF reached, no more data\n            process(chunk)\n        \n        # Later, after rotation:\n        new_chunk = reader.read()  # automatically picks up rotated file\n    \n    The read() method returns a string (decoded UTF-8 text) or None if at EOF.\n    It maintains internal state so subsequent calls continue from where it left off.\n    \n    Rotation handling:\n    - If the file is replaced (different inode), the reader detects this and \n      starts reading from the beginning of the new file.\n    - If the file size shrinks without inode change (truncation), it resets position.\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._fd: Optional[int] = None\n",
+      "response": {
+        "id": "chatcmpl-2c29d100a0a04c8cb8777d3b",
+        "object": "chat.completion",
+        "created": 1793717157,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```python\n\"\"\"\nIncremental UTF-8 log reader with rotation handling.\n\nThis module provides a class that can read log files incrementally,\nhandling file rotation (when the log file is replaced by a new one),\nand properly decoding UTF-8 text even when multi-byte characters are\nsplit across read boundaries.\n\nKey features:\n- Incremental reading: maintains state between calls to `read()`\n- Rotation detection: detects when the inode changes or file size shrinks\n- UTF-8 safety: buffers incomplete multi-byte sequences at end of chunk\n- Error handling: raises appropriate exceptions for I/O errors, encoding errors\n\"\"\"\n\nimport os\nimport errno\nimport stat\nfrom typing import Optional, Tuple\n\n\nclass IncrementalUTF8LogReader:\n    \"\"\"\n    An incremental reader for UTF-8 encoded log files with rotation support.\n    \n    Usage:\n        reader = IncrementalUTF8LogReader(\"/var/log/app.log\")\n        while True:\n            chunk = reader.read()\n            if chunk is None:\n                break  # EOF reached, no more data\n            process(chunk)\n        \n        # Later, after rotation:\n        new_chunk = reader.read()  # automatically picks up rotated file\n    \n    The read() method returns a string (decoded UTF-8 text) or None if at EOF.\n    It maintains internal state so subsequent calls continue from where it left off.\n    \n    Rotation handling:\n    - If the file is replaced (different inode), the reader detects this and \n      starts reading from the beginning of the new file.\n    - If the file size shrinks without inode change (truncation), it resets position.\n    \"\"\"\n\n    def __init__(self, filepath: str):\n        self.filepath = filepath\n        self._fd: Optional[int] = None\n"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 38,
+          "completion_tokens": 384,
+          "total_tokens": 422,
+          "prompt_tokens_details": {
+            "cached_tokens": 31
+          }
+        },
+        "timings": {
+          "cache_n": 31,
+          "prompt_n": 7,
+          "prompt_ms": 108.4,
+          "prompt_per_token_ms": 15.486,
+          "prompt_per_second": 64.6,
+          "predicted_n": 384,
+          "predicted_ms": 3655.7,
+          "predicted_per_token_ms": 9.52,
+          "predicted_per_second": 105.0,
+          "draft_n": 285,
+          "draft_n_accepted": 228
+        }
+      }
+    },
+    {
+      "started": 1793717161.6852965,
+      "wall": 2.825656999997591,
+      "tokens": 384,
+      "e2e": 135.8975983285754,
+      "decode": 143.0,
+      "prompt_ms": 115.2,
+      "prompt_tokens": 36,
+      "cached_tokens": 29,
+      "finish": "length",
+      "text": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.sameFileAs\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isBlockDevice\nimport kotlin.io.path.isCharacterDevice\nimport kotlin.io.path.isFifo\nimport kotlin.io.path.isSocket\nimport kotlin.io.path.isNamedPipe\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.getPermissions\nimport kotlin.io.path.setPermissions\nimport kotlin.io.path.chmod\nimport kotlin.io.path.touch\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.removeFile\nimport kotlin.io.path.rename\nimport kotlin.io.path.move\nimport kotlin.io.path.copy\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.hardLinkTo\nimport kotlin.io.path.symlinkTo\nimport kotlin.io.path.stat\nimport kotlin.io.path.lstat\nimport kotlin.io.path.utime\nimport kotlin.io.path.chown\nimport kotlin.io.path.chgrp\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendAllBytes\nimport kotlin.io.path.writeText",
+      "response": {
+        "id": "chatcmpl-aaf505dee9fe44a7975376b4",
+        "object": "chat.completion",
+        "created": 1793717161,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```kotlin\nimport kotlin.concurrent.thread\nimport kotlin.io.path.Path\nimport kotlin.io.path.deleteIfExists\nimport kotlin.io.path.exists\nimport kotlin.io.path.readAllBytes\nimport kotlin.io.path.writeAllBytes\nimport kotlin.io.path.createDirectories\nimport kotlin.io.path.deleteFile\nimport kotlin.io.path.listDirectoryEntries\nimport kotlin.io.path.moveTo\nimport kotlin.io.path.copyTo\nimport kotlin.io.path.isRegularFile\nimport kotlin.io.path.isDirectory\nimport kotlin.io.path.getExtension\nimport kotlin.io.path.getName\nimport kotlin.io.path.withName\nimport kotlin.io.path.withExtension\nimport kotlin.io.path.resolve\nimport kotlin.io.path.absolutePathString\nimport kotlin.io.path.relativePath\nimport kotlin.io.path.sameFileAs\nimport kotlin.io.path.isAbsolute\nimport kotlin.io.path.isRelative\nimport kotlin.io.path.isSymbolicLink\nimport kotlin.io.path.isHardLink\nimport kotlin.io.path.isBlockDevice\nimport kotlin.io.path.isCharacterDevice\nimport kotlin.io.path.isFifo\nimport kotlin.io.path.isSocket\nimport kotlin.io.path.isNamedPipe\nimport kotlin.io.path.isExecutable\nimport kotlin.io.path.isReadable\nimport kotlin.io.path.isWritable\nimport kotlin.io.path.getPermissions\nimport kotlin.io.path.setPermissions\nimport kotlin.io.path.chmod\nimport kotlin.io.path.touch\nimport kotlin.io.path.mkdir\nimport kotlin.io.path.rmdir\nimport kotlin.io.path.removeFile\nimport kotlin.io.path.rename\nimport kotlin.io.path.move\nimport kotlin.io.path.copy\nimport kotlin.io.path.linkTo\nimport kotlin.io.path.hardLinkTo\nimport kotlin.io.path.symlinkTo\nimport kotlin.io.path.stat\nimport kotlin.io.path.lstat\nimport kotlin.io.path.utime\nimport kotlin.io.path.chown\nimport kotlin.io.path.chgrp\nimport kotlin.io.path.truncate\nimport kotlin.io.path.appendAllBytes\nimport kotlin.io.path.writeText"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 384,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 29
+          }
+        },
+        "timings": {
+          "cache_n": 29,
+          "prompt_n": 7,
+          "prompt_ms": 115.2,
+          "prompt_per_token_ms": 16.457,
+          "prompt_per_second": 60.8,
+          "predicted_n": 384,
+          "predicted_ms": 2686.0,
+          "predicted_per_token_ms": 6.995,
+          "predicted_per_second": 143.0,
+          "draft_n": 336,
+          "draft_n_accepted": 267
+        }
+      }
+    },
+    {
+      "started": 1793717164.5115025,
+      "wall": 3.1858007999981055,
+      "tokens": 384,
+      "e2e": 120.53484323320791,
+      "decode": 124.9,
+      "prompt_ms": 96.9,
+      "prompt_tokens": 36,
+      "cached_tokens": 29,
+      "finish": "length",
+      "text": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add",
+      "response": {
+        "id": "chatcmpl-fc68bb2baa3d49b599f1c01b",
+        "object": "chat.completion",
+        "created": 1793717164,
+        "model": "qwen3.8-flash-next-coder-iq1_m",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "```typescript\nimport { EventEmitter } from 'events';\n\n// Define types for jobs and their dependencies\ninterface JobDefinition {\n  id: string;\n  dependencies: string[];\n  execute: () => Promise<void> | void;\n}\n\nclass DependencyAwareJobScheduler {\n  private readonly jobDefinitions: Map<string, JobDefinition>;\n  private readonly completedJobs: Set<string>;\n  private readonly failedJobs: Set<string>;\n  private readonly runningJobs: Set<string>;\n  private readonly maxConcurrency: number;\n  private currentConcurrency: number;\n\n  constructor(maxConcurrency: number = 1) {\n    this.jobDefinitions = new Map();\n    this.completedJobs = new Set();\n    this.failedJobs = new Set();\n    this.runningJobs = new Set();\n    this.maxConcurrency = maxConcurrency;\n    this.currentConcurrency = 0;\n  }\n\n  /**\n   * Add a job definition to the scheduler.\n   */\n  addJob(job: JobDefinition): void {\n    if (this.jobDefinitions.has(job.id)) {\n      throw new Error(`Duplicate job id: ${job.id}`);\n    }\n    this.jobDefinitions.set(job.id, job);\n  }\n\n  /**\n   * Detect cycles in the dependency graph using DFS.\n   * Returns true if a cycle is detected.\n   */\n  detectCycle(): boolean {\n    const visited = new Set<string>();\n    const recursionStack = new Set<string>();\n\n    const dfs = (jobId: string): boolean => {\n      if (recursionStack.has(jobId)) {\n        return true; // Cycle detected\n      }\n      if (visited.has(jobId)) {\n        return false; // Already fully processed, no cycle through this path\n      }\n\n      visited.add"
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 384,
+          "total_tokens": 420,
+          "prompt_tokens_details": {
+            "cached_tokens": 29
+          }
+        },
+        "timings": {
+          "cache_n": 29,
+          "prompt_n": 7,
+          "prompt_ms": 96.9,
+          "prompt_per_token_ms": 13.843,
+          "prompt_per_second": 72.2,
+          "predicted_n": 384,
+          "predicted_ms": 3075.5,
+          "predicted_per_token_ms": 8.009,
+          "predicted_per_second": 124.9,
+          "draft_n": 350,
+          "draft_n_accepted": 277
+        }
+      }
+    }
+  ],
+  "end": {
+    "engine": {
+      "model": "qwen3.8-flash-next-coder-iq1_m",
+      "max_context": 262144,
+      "images": true,
+      "version": "0.1.56",
+      "logit_bias": 1,
+      "context": 262144,
+      "kv": "int8",
+      "kv_resident": 0,
+      "expert_slots": 5852,
+      "expert_cache_mib": 11392,
+      "expert_slots_primary": 5852,
+      "expert_cache_primary_mib": 11392,
+      "spec": 12,
+      "mtp_max": 6,
+      "lookup": 3,
+      "vram_free_mib": 1525,
+      "cvec": 0,
+      "arena_mib": 16067,
+      "pool_workers": 15,
+      "pcie_frac": "0.20",
+      "spec_min_p": "0.70",
+      "conversation_cache_mib": 8192,
+      "conversation_cache_slots": 4,
+      "conversation_cache_min_free_mib": 2560,
+      "conversation_cache_min_tokens": 0,
+      "tail_role_token": -1,
+      "vram_elastic": 0,
+      "prefill_cap": 8192,
+      "prefill_stages": 1,
+      "stream_all_min": 3072,
+      "prefill_pipe": 0,
+      "engine": "0.1.56",
+      "drafting": "mtp",
+      "drafting_note": ""
+    },
+    "live": {
+      "state": "idle",
+      "queued": 0,
+      "phase": null,
+      "prompt_tokens": null,
+      "prompt_read": null,
+      "prompt_total": null,
+      "generated": null,
+      "max_tokens": null,
+      "elapsed_s": null,
+      "tok_s": null,
+      "tok_s_mean": null,
+      "prefill_tok_s_mean": null,
+      "tok_s_window_s": null
+    },
+    "requests": [
+      {
+        "id": "ec42017972c8",
+        "projection": null,
+        "time": 1793717184.8168254,
+        "duration_s": 1.8,
+        "finish": "stop",
+        "prompt_tokens": 96,
+        "reused": 0,
+        "output_tokens": 196,
+        "first_engine_token_s": 0.363,
+        "prompt_total": 96,
+        "prompt_read": 96,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 196,
+        "prompt_ms": 350.6,
+        "decode_ms": 1484.6,
+        "decode_tok_s": 132.0,
+        "hit_rate": 0.87,
+        "pcie_share": 0.011,
+        "ram_blobs": 11907,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 174,
+        "drafts_accepted": 150
+      },
+      {
+        "id": "95513cedde23",
+        "projection": null,
+        "time": 1793717183.7287161,
+        "duration_s": 1.1,
+        "finish": "stop",
+        "prompt_tokens": 98,
+        "reused": 0,
+        "output_tokens": 91,
+        "first_engine_token_s": 0.373,
+        "prompt_total": 98,
+        "prompt_read": 98,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 91,
+        "prompt_ms": 360.3,
+        "decode_ms": 724.0,
+        "decode_tok_s": 125.7,
+        "hit_rate": 0.87,
+        "pcie_share": 0.011,
+        "ram_blobs": 6167,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 78,
+        "drafts_accepted": 69
+      },
+      {
+        "id": "e35b67ae57ae",
+        "projection": null,
+        "time": 1793717181.0877445,
+        "duration_s": 2.6,
+        "finish": "stop",
+        "prompt_tokens": 114,
+        "reused": 0,
+        "output_tokens": 248,
+        "first_engine_token_s": 0.391,
+        "prompt_total": 114,
+        "prompt_read": 114,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 248,
+        "prompt_ms": 375.0,
+        "decode_ms": 2261.7,
+        "decode_tok_s": 109.7,
+        "hit_rate": 0.861,
+        "pcie_share": 0.012,
+        "ram_blobs": 19035,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 223,
+        "drafts_accepted": 175
+      },
+      {
+        "id": "1336801c76a5",
+        "projection": null,
+        "time": 1793717178.369774,
+        "duration_s": 2.7,
+        "finish": "stop",
+        "prompt_tokens": 105,
+        "reused": 0,
+        "output_tokens": 239,
+        "first_engine_token_s": 0.369,
+        "prompt_total": 105,
+        "prompt_read": 105,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 239,
+        "prompt_ms": 356.6,
+        "decode_ms": 2357.6,
+        "decode_tok_s": 101.4,
+        "hit_rate": 0.863,
+        "pcie_share": 0.011,
+        "ram_blobs": 18463,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 201,
+        "drafts_accepted": 152
+      },
+      {
+        "id": "b890b17dcd66",
+        "projection": null,
+        "time": 1793717176.4917076,
+        "duration_s": 1.9,
+        "finish": "stop",
+        "prompt_tokens": 89,
+        "reused": 0,
+        "output_tokens": 139,
+        "first_engine_token_s": 0.364,
+        "prompt_total": 89,
+        "prompt_read": 89,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 139,
+        "prompt_ms": 347.1,
+        "decode_ms": 1503.2,
+        "decode_tok_s": 92.5,
+        "hit_rate": 0.858,
+        "pcie_share": 0.012,
+        "ram_blobs": 12425,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 137,
+        "drafts_accepted": 90
+      },
+      {
+        "id": "a98a41c48e7f",
+        "projection": null,
+        "time": 1793717173.243523,
+        "duration_s": 3.2,
+        "finish": "stop",
+        "prompt_tokens": 102,
+        "reused": 0,
+        "output_tokens": 322,
+        "first_engine_token_s": 0.39,
+        "prompt_total": 102,
+        "prompt_read": 102,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 322,
+        "prompt_ms": 373.4,
+        "decode_ms": 2848.4,
+        "decode_tok_s": 113.0,
+        "hit_rate": 0.859,
+        "pcie_share": 0.012,
+        "ram_blobs": 24280,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 300,
+        "drafts_accepted": 234
+      },
+      {
+        "id": "abc035de4b85",
+        "projection": null,
+        "time": 1793717169.5875866,
+        "duration_s": 3.6,
+        "finish": "stop",
+        "prompt_tokens": 106,
+        "reused": 0,
+        "output_tokens": 354,
+        "first_engine_token_s": 0.425,
+        "prompt_total": 106,
+        "prompt_read": 106,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 354,
+        "prompt_ms": 411.7,
+        "decode_ms": 3222.8,
+        "decode_tok_s": 109.8,
+        "hit_rate": 0.848,
+        "pcie_share": 0.012,
+        "ram_blobs": 26611,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 277,
+        "drafts_accepted": 240
+      },
+      {
+        "id": "22193ed67970",
+        "projection": null,
+        "time": 1793717167.7004812,
+        "duration_s": 1.9,
+        "finish": "stop",
+        "prompt_tokens": 96,
+        "reused": 0,
+        "output_tokens": 120,
+        "first_engine_token_s": 0.588,
+        "prompt_total": 96,
+        "prompt_read": 96,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 120,
+        "prompt_ms": 570.7,
+        "decode_ms": 1311.7,
+        "decode_tok_s": 91.5,
+        "hit_rate": 0.609,
+        "pcie_share": 0.043,
+        "ram_blobs": 17156,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 100,
+        "drafts_accepted": 88
+      },
+      {
+        "id": "1e076e6741c0",
+        "projection": null,
+        "time": 1793717164.522663,
+        "duration_s": 3.2,
+        "finish": "length",
+        "prompt_tokens": 36,
+        "reused": 29,
+        "output_tokens": 384,
+        "first_engine_token_s": 0.111,
+        "prompt_total": 36,
+        "prompt_read": 7,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 384,
+        "prompt_ms": 96.9,
+        "decode_ms": 3075.5,
+        "decode_tok_s": 124.9,
+        "hit_rate": 0.902,
+        "pcie_share": 0.008,
+        "ram_blobs": 21552,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 350,
+        "drafts_accepted": 277
+      },
+      {
+        "id": "599c14147719",
+        "projection": null,
+        "time": 1793717161.707507,
+        "duration_s": 2.8,
+        "finish": "length",
+        "prompt_tokens": 36,
+        "reused": 29,
+        "output_tokens": 384,
+        "first_engine_token_s": 0.131,
+        "prompt_total": 36,
+        "prompt_read": 7,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 384,
+        "prompt_ms": 115.2,
+        "decode_ms": 2686.0,
+        "decode_tok_s": 143.0,
+        "hit_rate": 0.954,
+        "pcie_share": 0.001,
+        "ram_blobs": 11375,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 336,
+        "drafts_accepted": 267
+      },
+      {
+        "id": "e811f7dea9e3",
+        "projection": null,
+        "time": 1793717157.91806,
+        "duration_s": 3.8,
+        "finish": "length",
+        "prompt_tokens": 38,
+        "reused": 31,
+        "output_tokens": 384,
+        "first_engine_token_s": 0.124,
+        "prompt_total": 38,
+        "prompt_read": 7,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 384,
+        "prompt_ms": 108.4,
+        "decode_ms": 3655.7,
+        "decode_tok_s": 105.0,
+        "hit_rate": 0.893,
+        "pcie_share": 0.006,
+        "ram_blobs": 22911,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 285,
+        "drafts_accepted": 228
+      },
+      {
+        "id": "60313c8312d0",
+        "projection": null,
+        "time": 1793717154.7210667,
+        "duration_s": 3.2,
+        "finish": "length",
+        "prompt_tokens": 36,
+        "reused": 29,
+        "output_tokens": 384,
+        "first_engine_token_s": 0.118,
+        "prompt_total": 36,
+        "prompt_read": 7,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 384,
+        "prompt_ms": 103.7,
+        "decode_ms": 3088.4,
+        "decode_tok_s": 124.3,
+        "hit_rate": 0.902,
+        "pcie_share": 0.007,
+        "ram_blobs": 21525,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 350,
+        "drafts_accepted": 277
+      }
+    ],
+    "conversation_cache": {
+      "enabled": true,
+      "budget_mib": 8192,
+      "slots": 4,
+      "parked": 4,
+      "bytes": 961877008,
+      "evictions": 7,
+      "parks": 17,
+      "restores": 6,
+      "last_event": "parked",
+      "last_tokens": 190,
+      "last_at": 1793717184.8883088,
+      "requests": 18,
+      "requests_reused": 6,
+      "reused_tokens": 178,
+      "prompt_tokens": 1156,
+      "last_reused": 0,
+      "last_prompt": 96
+    },
+    "requests_kept": 18,
+    "totals": {
+      "since": 1793717134.926282,
+      "requests": 18,
+      "prompt_tokens": 1156,
+      "reused": 178,
+      "output_tokens": 5204,
+      "prompt_ms": 5101.100000000001,
+      "decode_ms": 44294.99999999999,
+      "drafts_offered": 4477,
+      "drafts_accepted": 3569
+    },
+    "hardware": {
+      "gpu_util": 93,
+      "gpu_mem_used": 24380575744,
+      "gpu_mem_total": 25757220864,
+      "gpu_temp": 52,
+      "gpu_power": 198.598,
+      "gpu_power_limit": 450.0,
+      "gpu_pcie_gen": 4,
+      "gpu_pcie_gen_max": 4,
+      "gpu_pcie_width": 16,
+      "gpu_pcie_rx_mb": 762.986328125,
+      "gpu_pcie_tx_mb": 173.1865234375,
+      "cpu": 55.5,
+      "ram_used": 32700243968,
+      "ram_total": 67820773376,
+      "disk_read_mb": 2.7517026774050826,
+      "disk_write_mb": 1.1745964886263718,
+      "tok_s": 124.18444802110001,
+      "tok_s_mean": 124.18063880108303,
+      "prefill_tok_s_mean": 0.0
+    },
+    "hardware_static": {
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "gpu_vram_total_mib": null,
+      "gpu_count": 1,
+      "gpu_note": null,
+      "cpu_name": "AMD Ryzen 9 7950X3D 16-Core Processor",
+      "cores": 16,
+      "threads": 32,
+      "sockets": 1,
+      "numa_nodes": 1,
+      "psutil": true
+    },
+    "history": {
+      "gpu_util": [
+        10,
+        4,
+        9,
+        92,
+        94,
+        93,
+        92,
+        99,
+        94,
+        86,
+        93,
+        92,
+        93,
+        97,
+        92,
+        99,
+        92,
+        93,
+        94,
+        92,
+        93,
+        92,
+        99,
+        92,
+        93,
+        96,
+        97,
+        94,
+        85,
+        92,
+        93,
+        79,
+        92,
+        81,
+        94,
+        96,
+        93,
+        93,
+        94,
+        93,
+        93,
+        88,
+        92,
+        98,
+        99,
+        99,
+        99,
+        92,
+        93
+      ],
+      "gpu_mem_used": [
+        24078520320,
+        24078520320,
+        24077733888,
+        24209788928,
+        24249634816,
+        24249634816,
+        24249634816,
+        24249634816,
+        24249634816,
+        24272703488,
+        24272703488,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24301539328,
+        24302063616,
+        24300883968,
+        24300883968,
+        24300883968,
+        24300883968,
+        24300883968,
+        24300883968,
+        24300883968,
+        24300883968,
+        24338632704,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24374284288,
+        24380575744,
+        24380575744
+      ],
+      "gpu_temp": [
+        40,
+        40,
+        40,
+        44,
+        47,
+        48,
+        49,
+        48,
+        50,
+        50,
+        49,
+        50,
+        48,
+        48,
+        49,
+        49,
+        51,
+        52,
+        53,
+        50,
+        51,
+        50,
+        51,
+        52,
+        51,
+        52,
+        53,
+        54,
+        55,
+        53,
+        54,
+        50,
+        52,
+        49,
+        52,
+        53,
+        53,
+        52,
+        52,
+        51,
+        52,
+        51,
+        52,
+        52,
+        50,
+        52,
+        49,
+        52,
+        52
+      ],
+      "gpu_power": [
+        20.0,
+        18.39,
+        17.61,
+        123.23,
+        201.1,
+        230.51,
+        221.58,
+        214.75,
+        224.7,
+        246.77,
+        221.89,
+        232.87,
+        224.19,
+        209.09,
+        213.41,
+        228.47,
+        228.05,
+        219.41,
+        261.02,
+        240.07,
+        229.98,
+        226.49,
+        216.23,
+        213.79,
+        229.13,
+        231.65,
+        214.8,
+        250.64,
+        274.0,
+        230.35,
+        232.5,
+        229.11,
+        161.65,
+        179.71,
+        201.78,
+        220.46,
+        228.86,
+        187.67,
+        229.33,
+        223.08,
+        189.09,
+        212.97,
+        203.05,
+        222.89,
+        201.57,
+        218.87,
+        225.57,
+        202.46,
+        198.6
+      ],
+      "gpu_pcie_rx_mb": [
+        35.86,
+        28.8,
+        92.74,
+        6492.71,
+        85.45,
+        1472.33,
+        920.82,
+        1333.71,
+        350.67,
+        3543.66,
+        10211.66,
+        10410.88,
+        3446.91,
+        3122.62,
+        945.9,
+        427.82,
+        10027.31,
+        351.81,
+        4465.44,
+        2457.52,
+        11552.91,
+        9941.96,
+        1783.37,
+        91.6,
+        2014.21,
+        9889.94,
+        1474.05,
+        8799.36,
+        1684.81,
+        4354.91,
+        3203.2,
+        16254.19,
+        8219.1,
+        3400.66,
+        1633.93,
+        3443.05,
+        49.83,
+        2488.95,
+        1278.4,
+        5624.48,
+        461.29,
+        17533.68,
+        4103.14,
+        1853.13,
+        5798.2,
+        333.64,
+        17028.38,
+        15303.95,
+        762.99
+      ],
+      "cpu": [
+        0.0,
+        3.7,
+        2.1,
+        45.7,
+        55.0,
+        56.1,
+        54.9,
+        52.0,
+        55.2,
+        55.6,
+        50.0,
+        54.2,
+        54.2,
+        50.0,
+        55.0,
+        54.3,
+        53.4,
+        52.2,
+        55.3,
+        53.2,
+        55.7,
+        55.0,
+        52.8,
+        53.7,
+        56.0,
+        54.9,
+        54.9,
+        54.1,
+        52.5,
+        54.0,
+        54.4,
+        42.9,
+        55.0,
+        49.9,
+        57.2,
+        56.6,
+        52.6,
+        54.5,
+        56.5,
+        54.0,
+        51.3,
+        52.3,
+        54.4,
+        54.6,
+        52.8,
+        56.3,
+        54.1,
+        55.7,
+        55.5
+      ],
+      "ram_used": [
+        31192027136,
+        31191838720,
+        31192121344,
+        31584276480,
+        31715557376,
+        31720382464,
+        31723098112,
+        31978459136,
+        31977500672,
+        31995486208,
+        32233746432,
+        32236564480,
+        32240328704,
+        32249090048,
+        32265125888,
+        32241094656,
+        32254279680,
+        32245297152,
+        32249724928,
+        32246636544,
+        32245616640,
+        32243888128,
+        32266047488,
+        32261378048,
+        32268103680,
+        32284893184,
+        32279810048,
+        32277131264,
+        32278798336,
+        32270868480,
+        32258695168,
+        32569454592,
+        32691261440,
+        32680472576,
+        32698986496,
+        32704917504,
+        32697085952,
+        32702025728,
+        32690987008,
+        32692494336,
+        32692678656,
+        32583548928,
+        32697978880,
+        32696815616,
+        32699031552,
+        32701911040,
+        32592543744,
+        32592474112,
+        32700243968
+      ],
+      "disk_read_mb": [
+        null,
+        0.22,
+        1.03,
+        9.24,
+        7.73,
+        8.13,
+        8.03,
+        6.12,
+        4.91,
+        2.34,
+        4.81,
+        6.98,
+        7.12,
+        4.39,
+        8.04,
+        3.46,
+        6.64,
+        0.9,
+        3.5,
+        2.15,
+        0.34,
+        2.24,
+        3.89,
+        1.75,
+        2.06,
+        10.55,
+        0.67,
+        1.61,
+        2.29,
+        0.53,
+        0.45,
+        13.15,
+        3.78,
+        5.27,
+        4.29,
+        6.35,
+        2.62,
+        4.61,
+        3.85,
+        4.59,
+        5.89,
+        15.98,
+        5.26,
+        6.12,
+        3.71,
+        5.07,
+        5.45,
+        3.73,
+        2.75
+      ],
+      "tok_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        93.81,
+        99.21,
+        93.75,
+        28.0,
+        121.74,
+        141.76,
+        121.31,
+        120.11,
+        124.27,
+        103.58,
+        97.01,
+        100.14,
+        0.0,
+        126.3,
+        138.4,
+        123.29,
+        120.41,
+        107.52,
+        98.63,
+        101.47,
+        114.4,
+        114.26,
+        113.51,
+        135.18,
+        60.0,
+        117.96,
+        123.61,
+        0.0,
+        88.56,
+        40.0,
+        98.45,
+        100.39,
+        0.0,
+        96.91,
+        120.2,
+        0.0,
+        73.82,
+        0.0,
+        92.93,
+        87.54,
+        115.77,
+        107.92,
+        0.0,
+        0.0,
+        124.18
+      ],
+      "prefill_tok_s_mean": [
+        0.0,
+        0.0,
+        null,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        null,
+        null,
+        0.0
+      ]
+    },
+    "time": 1793717186.676878
+  },
+  "requests_delta": 18,
+  "foreign_traffic": false,
+  "full_length_runs": 9
+}

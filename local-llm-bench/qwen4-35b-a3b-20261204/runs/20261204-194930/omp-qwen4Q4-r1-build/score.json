@@ -1,0 +1,161 @@
+{
+  "rc": 0,
+  "seconds": 73.52,
+  "harness": "omp",
+  "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 4,
+    "message_start": 8,
+    "message_end": 8,
+    "message_update": 8806,
+    "tool_execution_start": 3,
+    "tool_execution_update": 10,
+    "tool_execution_end": 3,
+    "turn_end": 4,
+    "agent_end": 1
+  },
+  "selected": [
+    "splash/local/Qwen4-35B-A3B-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "write",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "ls -la /var/folders/75/5zpgwry5449dsx8gzvt6c67c0000gn/T/qwen4-bench-oz_n3q8y/omp-qwen4Q4-r1-build && cat /var/folders/75/5zpgwry5449dsx8gzvt6c67c0000gn/T/qwen4-bench-oz_n3q8y/omp-qwen4Q4-r1-build/public_check.py 2>/dev/null",
+    "cd /var/folders/75/5zpgwry5449dsx8gzvt6c67c0000gn/T/qwen4-bench-oz_n3q8y/omp-qwen4Q4-r1-build && python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\nimport copy\n\n# 빈 목록\nassert schedule([], 3) == {}\n\n# slots < 1\nfor s in (0, -2):\n    try: schedule([('a',1,[])], s); assert False\n    except ValueError: pass\n\n# 선행 ID 누락\ntry: schedule([('a',1,['z'])], 1); assert False\nexcept ValueError: pass\n\n# 순환: 독립 정상 부분('a')이 있어도 ValueError\ntry:\n    r = schedule([('a',1,[]),('b',1,['c']),('c',1,['b'])], 2); assert False, r\nexcept ValueError: pass\n\n# 자기 의존도 순환\ntry: schedule([('a',1,['a'])], 1); assert False\nexcept ValueError: pass\n\n# 입력 불변\njobs = [('c',1,['a']),('a',3,[]),('b',1,[])]\nsnap = copy.deepcopy(jobs)\nschedule(jobs, 2)\nassert jobs == snap\n\n# slots=1 직렬화 + ID 사전순\nassert schedule([('b',2,[]),('a',1,[])], 1) == {'a':(0,1),'b':(1,3)}\n\n# 슬롯 비우지 않음: a 완료 직후 c 즉시 시작 (예제와 동일 규칙, slots=1)\nassert schedule([('c',1,['a']),('a',2,[]),('b',1,[])], 1) == {'a':(0,2),'b':(2,3),'c':(3,4)}\n\n# 동시에 끝나는 작업 전부 반영 후 사전순 시작\n# a,b 동시 완료(시각2) -> c,d 준비, slots=2 -> c(2,3), d(3,4)?아니면 c,d 모두 2 시작\nr = schedule([('a',2,[]),('b',2,[]),('c',1,['a','b']),('d',1,['a','b'])], 2)\nassert r == {'a':(0,2),'b':(0,2),'c':(2,3),'d':(2,3)}, r\n\nprint('edge cases passed')\nEOF"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: unknown dependency: 'x'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be >= 1"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

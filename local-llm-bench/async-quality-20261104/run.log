@@ -1,0 +1,53 @@
+STOP 32132
+STOP 33996
+STOP-ENGINE 18628
+START cfg=baseline-before-config.json pid=43776 rc=0
+{"arm": "baseline-before", "id": "merge", "prompt_tokens": 113, "finish": "stop", "seconds": 6.3526688999991165}
+{"arm": "baseline-before", "id": "lru", "prompt_tokens": 139, "finish": "stop", "seconds": 5.114604399997916}
+{"arm": "baseline-before", "id": "topo", "prompt_tokens": 125, "finish": "stop", "seconds": 5.786554799997248}
+{"arm": "baseline-before", "id": "lower_bound", "prompt_tokens": 110, "finish": "stop", "seconds": 2.9316103999954066}
+{"arm": "baseline-before", "id": "flow", "prompt_tokens": 52, "finish": "stop", "seconds": 1.346024500002386}
+{"arm": "baseline-before", "id": "stateflow", "prompt_tokens": 58, "finish": "stop", "seconds": 1.1786022999949637}
+{"arm": "baseline-before", "id": "cancel", "prompt_tokens": 56, "finish": "stop", "seconds": 1.137693799995759}
+{"arm": "baseline-before", "id": "lifecycle", "prompt_tokens": 79, "finish": "stop", "seconds": 1.3776307000007364}
+{"arm": "baseline-before", "id": "java", "prompt_tokens": 48, "finish": "stop", "seconds": 1.484482100000605}
+{"arm": "baseline-before", "id": "compose", "prompt_tokens": 59, "finish": "stop", "seconds": 1.235739800002193}
+{"arm": "baseline-before", "id": "long-2048", "prompt_tokens": 36934, "finish": "stop", "seconds": 29.275311599994893}
+{"arm": "baseline-before", "id": "long-8192", "prompt_tokens": 147526, "finish": "stop", "seconds": 93.3237827999983}
+STOP 43776
+STOP 47728
+STOP-ENGINE 40924
+START cfg=async-config.json pid=33976 rc=0
+{"arm": "async", "id": "merge", "prompt_tokens": 113, "finish": "stop", "seconds": 5.840025500001502}
+{"arm": "async", "id": "lru", "prompt_tokens": 139, "finish": "stop", "seconds": 4.824280699998781}
+{"arm": "async", "id": "topo", "prompt_tokens": 125, "finish": "stop", "seconds": 5.4309107000008225}
+{"arm": "async", "id": "lower_bound", "prompt_tokens": 110, "finish": "stop", "seconds": 2.9043935000008787}
+{"arm": "async", "id": "flow", "prompt_tokens": 52, "finish": "stop", "seconds": 1.2496855999997933}
+{"arm": "async", "id": "stateflow", "prompt_tokens": 58, "finish": "stop", "seconds": 1.0101094999990892}
+{"arm": "async", "id": "cancel", "prompt_tokens": 56, "finish": "stop", "seconds": 1.0741645000016433}
+{"arm": "async", "id": "lifecycle", "prompt_tokens": 79, "finish": "stop", "seconds": 1.3994672000044375}
+{"arm": "async", "id": "java", "prompt_tokens": 48, "finish": "stop", "seconds": 1.4526288999986718}
+{"arm": "async", "id": "compose", "prompt_tokens": 59, "finish": "stop", "seconds": 1.1923743000006652}
+{"arm": "async", "id": "long-2048", "prompt_tokens": 36934, "finish": "stop", "seconds": 29.47364920000109}
+{"arm": "async", "id": "long-8192", "prompt_tokens": 147526, "finish": "stop", "seconds": 93.75126319999981}
+STOP 33976
+STOP 4364
+STOP-ENGINE 4932
+START cfg=baseline-after-config.json pid=22496 rc=0
+{"arm": "baseline-after", "id": "merge", "prompt_tokens": 113, "finish": "stop", "seconds": 5.967928600002779}
+{"arm": "baseline-after", "id": "lru", "prompt_tokens": 139, "finish": "stop", "seconds": 4.991710200003581}
+{"arm": "baseline-after", "id": "topo", "prompt_tokens": 125, "finish": "stop", "seconds": 5.807697900003404}
+{"arm": "baseline-after", "id": "lower_bound", "prompt_tokens": 110, "finish": "stop", "seconds": 2.9952634000001126}
+{"arm": "baseline-after", "id": "flow", "prompt_tokens": 52, "finish": "stop", "seconds": 1.3305466000019806}
+{"arm": "baseline-after", "id": "stateflow", "prompt_tokens": 58, "finish": "stop", "seconds": 1.0534704999954556}
+{"arm": "baseline-after", "id": "cancel", "prompt_tokens": 56, "finish": "stop", "seconds": 1.1056762000007438}
+{"arm": "baseline-after", "id": "lifecycle", "prompt_tokens": 79, "finish": "stop", "seconds": 1.4265998999981093}
+{"arm": "baseline-after", "id": "java", "prompt_tokens": 48, "finish": "stop", "seconds": 1.5405916999952751}
+{"arm": "baseline-after", "id": "compose", "prompt_tokens": 59, "finish": "stop", "seconds": 1.2156706000023405}
+{"arm": "baseline-after", "id": "long-2048", "prompt_tokens": 36934, "finish": "stop", "seconds": 29.372607999997854}
+{"arm": "baseline-after", "id": "long-8192", "prompt_tokens": 147526, "finish": "stop", "seconds": 93.48837620000268}
+STOP 22496
+STOP 39492
+STOP-ENGINE 40892
+START cfg=strata-nvfp4.json pid=33268 rc=0
+QUALITY_COLLECTION_COMPLETE_PRODUCTION_RESTORED

@@ -1,0 +1,175 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "rows": [
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 339,
+   "total_tokens": 414,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 117
+   },
+   "seconds": 4.244412124999997,
+   "ttft": 0.2359473329999986,
+   "finish": "stop",
+   "tag": "LOT-71",
+   "text": "1 LOT-71\n2 LOT-71\n3 LOT-71\n4 LOT-71\n5 LOT-71\n6 LOT-71\n7 LOT-71\n8 LOT-71\n9 LOT-71\n10 LOT-71\n11 LOT-71\n12 LOT-71\n13 LOT-71\n14 LOT-71\n15 LOT-71\n16 LOT-71\n17 LOT-71\n18 LOT-71\n19 LOT-71\n20 LOT-71\n21 LOT-71\n22 LOT-71\n23 LOT-71\n24 LOT-71\n25 LOT-71\n26 LOT-71\n27 LOT-71\n28 LOT-71\n29 LOT-71\n30 LOT-71\n31 LOT-71\n32 LOT-71\n33 LOT-71\n34 LOT-71\n35 LOT-71\n36 LOT-71",
+   "valid": true,
+   "wave_seconds": 9.344696083000002
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 326
+   },
+   "seconds": 4.334563000000003,
+   "ttft": 0.11238970799999493,
+   "finish": "length",
+   "tag": "LOT-72",
+   "text": "1 LOT-72\n2 LOT-72\n3 LOT-72\n4 LOT-72\n5 LOT-72",
+   "valid": false,
+   "wave_seconds": 9.344696083000002
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 328
+   },
+   "seconds": 4.358516624999993,
+   "ttft": 0.11247108399999206,
+   "finish": "length",
+   "tag": "LOT-73",
+   "text": "1 LOT-73\n2 LOT-73\n3 LOT-73\n4 LOT-73\n5 LOT",
+   "valid": false,
+   "wave_seconds": 9.344696083000002
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 225
+   },
+   "seconds": 5.009771291000007,
+   "ttft": 0.23817000000001087,
+   "finish": "length",
+   "tag": "LOT-74",
+   "text": "1 LOT-74\n2 LOT-74\n3 LOT-74\n4 LOT-74\n5 LOT-74\n6 LOT-74\n7 LOT-74\n8 LOT-74\n9 LOT-74\n10 LOT-74\n11 LOT-74\n12 LOT-74\n13 LOT-74\n14 LOT-74\n15 LOT-74\n16 LOT-74\n17 LOT-74\n18 LOT-74\n19 LOT-74\n20 LOT-74\n21 LOT-74\n22 LOT-",
+   "valid": false,
+   "wave_seconds": 9.344696083000002
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 233
+   },
+   "seconds": 4.633186707999997,
+   "ttft": 0.11314029099999345,
+   "finish": "length",
+   "tag": "LOT-75",
+   "text": "1 LOT-75\n2 LOT-75\n3 LOT-75\n4 LOT-75\n5 LOT-75\n6 LOT-75\n7 LOT-75\n8 LOT-75\n9 LOT-75\n10 LOT-75\n11 LOT-75\n12 LOT-75\n13 LOT-75\n14 LOT-75\n15 LOT-75\n16 LOT-75\n17 LOT-75\n18 LOT-75\n19 LOT-75\n20 LOT-75\n21 ",
+   "valid": false,
+   "wave_seconds": 9.173090915999992
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 235
+   },
+   "seconds": 4.678752416999998,
+   "ttft": 0.2449212920000008,
+   "finish": "length",
+   "tag": "LOT-76",
+   "text": "1 LOT-76\n2 LOT-76\n3 LOT-76\n4 LOT-76\n5 LOT-76\n6 LOT-76\n7 LOT-76\n8 LOT-76\n9 LOT-76\n10 LOT-76\n11 LOT-76\n12 LOT-76\n13 LOT-76\n14 LOT-76\n15 LOT-76\n16 LOT-76\n17 LOT-76\n18 LOT-76\n19 LOT-76\n20 LOT-76\n",
+   "valid": false,
+   "wave_seconds": 9.173090915999992
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 345,
+   "total_tokens": 420,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 123
+   },
+   "seconds": 4.493904833999991,
+   "ttft": 0.23904570899999555,
+   "finish": "stop",
+   "tag": "LOT-77",
+   "text": "1 LOT-77\n2 LOT-77\n3 LOT-77\n4 LOT-77\n5 LOT-77\n6 LOT-77\n7 LOT-77\n8 LOT-77\n9 LOT-77\n10 LOT-77\n11 LOT-77\n12 LOT-77\n13 LOT-77\n14 LOT-77\n15 LOT-77\n16 LOT-77\n17 LOT-77\n18 LOT-77\n19 LOT-77\n20 LOT-77\n21 LOT-77\n22 LOT-77\n23 LOT-77\n24 LOT-77\n25 LOT-77\n26 LOT-77\n27 LOT-77\n28 LOT-77\n29 LOT-77\n30 LOT-77\n31 LOT-77\n32 LOT-77\n33 LOT-77\n34 LOT-77\n35 LOT-77\n36 LOT-77",
+   "valid": true,
+   "wave_seconds": 9.173090915999992
+  },
+  {
+   "prompt_tokens": 75,
+   "completion_tokens": 360,
+   "total_tokens": 435,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "prefix_tokens": 64,
+    "state_source": "memory",
+    "lost_state": false
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 221
+   },
+   "seconds": 4.440732166000004,
+   "ttft": 0.1114127499999995,
+   "finish": "length",
+   "tag": "LOT-78",
+   "text": "1 LOT-78\n2 LOT-78\n3 LOT-78\n4 LOT-78\n5 LOT-78\n6 LOT-78\n7 LOT-78\n8 LOT-78\n9 LOT-78\n10 LOT-78\n11 LOT-78\n12 LOT-78\n13 LOT-78\n14 LOT-78\n15 LOT-78\n16 LOT-78\n17 LOT-78\n18 LOT-78\n19 LOT-78\n20 LOT-78\n21 LOT-78\n22 LOT-78\n23 ",
+   "valid": false,
+   "wave_seconds": 9.173090915999992
+  }
+ ],
+ "tps": 153.58206680709648,
+ "ttft_median": 0.17454381199999602
+}

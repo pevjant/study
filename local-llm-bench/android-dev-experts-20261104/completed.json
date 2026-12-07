@@ -1,0 +1,11 @@
+{
+  "completed": "2026-11-04T06:27:19.230689+09:00",
+  "arms": [
+    "stock-before",
+    "mixed-coding",
+    "android-development",
+    "stock-after"
+  ],
+  "production_sha256": "310625f71de495b98d650d57bbfdf2f593d41537deb783c4cdd7a8bd119085b7",
+  "promoted": false
+}

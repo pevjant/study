@@ -1,0 +1,76 @@
+RESULT /Volumes/External HD/Workspace/localLLM/results/inkling-pi-adapted-20261202/runs/20261202-072234
+server BENCH_READY local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M
+BEGIN pi-adaptedQ4-r1-repair
+FINISH pi-adaptedQ4-r1-repair {'rc': 0, 'seconds': 26.2, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-adaptedQ4-r1-build
+FINISH pi-adaptedQ4-r1-build {'rc': 0, 'seconds': 82.51, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-adaptedQ4-r1-personal
+FINISH pi-adaptedQ4-r1-personal {'rc': 0, 'seconds': 25.51, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-adaptedQ4-r1-repair
+FINISH omp-adaptedQ4-r1-repair {'rc': 0, 'seconds': 53.51, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-adaptedQ4-r1-build
+FINISH omp-adaptedQ4-r1-build {'rc': 0, 'seconds': 134.99, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-adaptedQ4-r1-personal
+FINISH omp-adaptedQ4-r1-personal {'rc': 0, 'seconds': 26.45, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN pi-adaptedQ4-r2-repair
+FINISH pi-adaptedQ4-r2-repair {'rc': 0, 'seconds': 27.27, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-adaptedQ4-r2-build
+FINISH pi-adaptedQ4-r2-build {'rc': 0, 'seconds': 67.27, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-adaptedQ4-r2-personal
+FINISH pi-adaptedQ4-r2-personal {'rc': 0, 'seconds': 25.84, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-adaptedQ4-r2-repair
+FINISH omp-adaptedQ4-r2-repair {'rc': 0, 'seconds': 33.75, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-adaptedQ4-r2-build
+FINISH omp-adaptedQ4-r2-build {'rc': 0, 'seconds': 37.29, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-adaptedQ4-r2-personal
+FINISH omp-adaptedQ4-r2-personal {'rc': 0, 'seconds': 25.37, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN pi-adaptedQ4-r3-repair
+FINISH pi-adaptedQ4-r3-repair {'rc': 0, 'seconds': 23.22, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-adaptedQ4-r3-build
+FINISH pi-adaptedQ4-r3-build {'rc': 0, 'seconds': 58.83, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-adaptedQ4-r3-personal
+FINISH pi-adaptedQ4-r3-personal {'rc': 0, 'seconds': 21.46, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-adaptedQ4-r3-repair
+FINISH omp-adaptedQ4-r3-repair {'rc': 0, 'seconds': 29.3, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-adaptedQ4-r3-build
+FINISH omp-adaptedQ4-r3-build {'rc': 0, 'seconds': 39.15, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-adaptedQ4-r3-personal
+FINISH omp-adaptedQ4-r3-personal {'rc': 0, 'seconds': 21.74, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+server BENCH_READY local/Inkling-2-Mini-UD-Q4_K_M
+BEGIN pi-baseQ4-r1-repair
+FINISH pi-baseQ4-r1-repair {'rc': 0, 'seconds': 38.56, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-baseQ4-r1-build
+FINISH pi-baseQ4-r1-build {'rc': 0, 'seconds': 129.71, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-baseQ4-r1-personal
+FINISH pi-baseQ4-r1-personal {'rc': 0, 'seconds': 28.85, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-baseQ4-r1-repair
+FINISH omp-baseQ4-r1-repair {'rc': 0, 'seconds': 35.03, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-baseQ4-r1-build
+FINISH omp-baseQ4-r1-build {'rc': 0, 'seconds': 60.08, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-baseQ4-r1-personal
+FINISH omp-baseQ4-r1-personal {'rc': 0, 'seconds': 31.06, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN pi-baseQ4-r2-repair
+FINISH pi-baseQ4-r2-repair {'rc': 0, 'seconds': 42.49, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-baseQ4-r2-build
+FINISH pi-baseQ4-r2-build {'rc': 0, 'seconds': 85.12, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-baseQ4-r2-personal
+FINISH pi-baseQ4-r2-personal {'rc': 0, 'seconds': 21.71, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-baseQ4-r2-repair
+FINISH omp-baseQ4-r2-repair {'rc': 0, 'seconds': 48.14, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-baseQ4-r2-build
+FINISH omp-baseQ4-r2-build {'rc': 0, 'seconds': 88.1, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-baseQ4-r2-personal
+FINISH omp-baseQ4-r2-personal {'rc': 0, 'seconds': 27.8, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN pi-baseQ4-r3-repair
+FINISH pi-baseQ4-r3-repair {'rc': 0, 'seconds': 51.72, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-baseQ4-r3-build
+FINISH pi-baseQ4-r3-build {'rc': 0, 'seconds': 100.95, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-baseQ4-r3-personal
+FINISH pi-baseQ4-r3-personal {'rc': 0, 'seconds': 31.52, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-baseQ4-r3-repair
+FINISH omp-baseQ4-r3-repair {'rc': 0, 'seconds': 21.91, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-baseQ4-r3-build
+FINISH omp-baseQ4-r3-build {'rc': 0, 'seconds': 71.37, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-baseQ4-r3-personal
+FINISH omp-baseQ4-r3-personal {'rc': 0, 'seconds': 29.06, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-UD-Q4_K_M', 'initial_untouched': {'jira-export.json': True}}
+COMPLETE /Volumes/External HD/Workspace/localLLM/results/inkling-pi-adapted-20261202/runs/20261202-072234

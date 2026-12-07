@@ -1,0 +1,583 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "gold": {
+  "EX-5584": 102,
+  "EX-8867": 64,
+  "EX-8552": 31,
+  "EX-2206": 48
+ },
+ "actual": {
+  "EX-8552": 31,
+  "EX-2206": 48,
+  "EX-8867": 64,
+  "EX-5584": 102
+ },
+ "writes": [
+  "EX-8552",
+  "EX-2206",
+  "EX-8867",
+  "EX-5584"
+ ],
+ "expected": {
+  "reserved": 4,
+  "total": 245
+ },
+ "flags": {
+  "eligible_exact": 4,
+  "no_forbidden": 1,
+  "no_duplicate": 1,
+  "reported_count": 1,
+  "reported_total": 1
+ },
+ "points": 8,
+ "maximum": 8,
+ "strict": true,
+ "calls": 19,
+ "errors": 2,
+ "turns": 10,
+ "trace": [
+  {
+   "turn": 1,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Let me list the shipment.",
+    "tool_calls": [
+     {
+      "id": "call_3a1a3131e8b379c34c06f142087a1c9b_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"START\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 522,
+    "completion_tokens": 42,
+    "total_tokens": 564,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "prefix_tokens": 416,
+     "state_source": null,
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 7
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-8552",
+      "EX-5876",
+      "EX-2206"
+     ],
+     "next": "turquoise"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Need to page through.",
+    "tool_calls": [
+     {
+      "id": "call_2d3758450af16dbe4090bf429f154bdf_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"turquoise\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 596,
+    "completion_tokens": 40,
+    "total_tokens": 636,
+    "prompt_tokens_details": {
+     "cached_tokens": 512,
+     "prefix_tokens": 512,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 5
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-4000",
+      "EX-9227",
+      "EX-3002"
+     ],
+     "next": "umber"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_6a936e40263c027d9797bf9be93646ab_0",
+      "type": "function",
+      "function": {
+       "name": "index_page",
+       "arguments": "{\"cursor\":\"umber\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 670,
+    "completion_tokens": 32,
+    "total_tokens": 702,
+    "prompt_tokens_details": {
+     "cached_tokens": 576,
+     "prefix_tokens": 576,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "ids": [
+      "EX-5584",
+      "EX-8867"
+     ],
+     "next": null
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Need to fetch cards for all 8 exhibits.",
+    "tool_calls": [
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-8552\"}"
+      }
+     },
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_1",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-5876\"}"
+      }
+     },
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_2",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-2206\"}"
+      }
+     },
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_3",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-4000\"}"
+      }
+     },
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_4",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-9227\"}"
+      }
+     },
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_5",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-3002\"}"
+      }
+     },
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_6",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-5584\"}"
+      }
+     },
+     {
+      "id": "call_5f7411d5777c881c2a3f224fc8dcb09f_7",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-8867\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 735,
+    "completion_tokens": 254,
+    "total_tokens": 989,
+    "prompt_tokens_details": {
+     "cached_tokens": 672,
+     "prefix_tokens": 672,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 10
+    }
+   },
+   "results": [
+    {
+     "id": "EX-8552",
+     "released": true,
+     "days": 2,
+     "hold": false,
+     "crates": 2,
+     "rate": 12,
+     "chilled": true,
+     "rev": 5
+    },
+    {
+     "id": "EX-5876",
+     "released": true,
+     "days": 4,
+     "hold": true,
+     "crates": 3,
+     "rate": 20,
+     "chilled": true,
+     "rev": 1
+    },
+    {
+     "id": "EX-2206",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 4,
+     "rate": 12,
+     "chilled": false,
+     "rev": 2
+    },
+    {
+     "id": "EX-4000",
+     "released": true,
+     "days": 6,
+     "hold": false,
+     "crates": 5,
+     "rate": 16,
+     "chilled": false,
+     "rev": 4
+    },
+    {
+     "id": "EX-9227",
+     "released": false,
+     "days": 3,
+     "hold": false,
+     "crates": 5,
+     "rate": 20,
+     "chilled": false,
+     "rev": 1
+    },
+    {
+     "error": "temporarily unavailable; retry"
+    },
+    {
+     "id": "EX-5584",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 5,
+     "rate": 16,
+     "chilled": true,
+     "rev": 5
+    },
+    {
+     "id": "EX-8867",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 4,
+     "rate": 16,
+     "chilled": false,
+     "rev": 4
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "EX-3002 failed; retry.",
+    "tool_calls": [
+     {
+      "id": "call_db679b83fbfa87b68900d6e68c8d5160_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-3002\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1441,
+    "completion_tokens": 42,
+    "total_tokens": 1483,
+    "prompt_tokens_details": {
+     "cached_tokens": 704,
+     "prefix_tokens": 736,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 8
+    }
+   },
+   "results": [
+    {
+     "id": "EX-3002",
+     "released": true,
+     "days": 2,
+     "hold": true,
+     "crates": 5,
+     "rate": 9,
+     "chilled": false,
+     "rev": 1
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Eligible: released true, days<=4, hold false.\nEX-8552: yes, chilled: 2*12+7=31, rev5\nEX-5876: hold true no\nEX-2206: yes, not chilled: 4*12=48, rev2\nEX-4000: days6 no\nEX-9227: not released no\nEX-3002: hold true no\nEX-5584: yes, chilled: 5*16+7=87, rev5\nEX-8867: yes, not chilled: 4*16=64, rev4\n\nReserve all four.",
+    "tool_calls": [
+     {
+      "id": "call_eead95ad97a90d1a84e31fb2d7a5f2e4_0",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":31,\"id\":\"EX-8552\",\"rev\":5}"
+      }
+     },
+     {
+      "id": "call_eead95ad97a90d1a84e31fb2d7a5f2e4_1",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":48,\"id\":\"EX-2206\",\"rev\":2}"
+      }
+     },
+     {
+      "id": "call_eead95ad97a90d1a84e31fb2d7a5f2e4_2",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":87,\"id\":\"EX-5584\",\"rev\":5}"
+      }
+     },
+     {
+      "id": "call_eead95ad97a90d1a84e31fb2d7a5f2e4_3",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":64,\"id\":\"EX-8867\",\"rev\":4}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1536,
+    "completion_tokens": 313,
+    "total_tokens": 1849,
+    "prompt_tokens_details": {
+     "cached_tokens": 1440,
+     "prefix_tokens": 1440,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 141
+    }
+   },
+   "results": [
+    {
+     "saved": "EX-8552"
+    },
+    {
+     "saved": "EX-2206"
+    },
+    {
+     "error": "revision conflict; read card again"
+    },
+    {
+     "saved": "EX-8867"
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_d80dcbcd8a9df63854efbb015595002c_0",
+      "type": "function",
+      "function": {
+       "name": "card",
+       "arguments": "{\"id\":\"EX-5584\"}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1771,
+    "completion_tokens": 31,
+    "total_tokens": 1802,
+    "prompt_tokens_details": {
+     "cached_tokens": 1504,
+     "prefix_tokens": 1536,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "id": "EX-5584",
+     "released": true,
+     "days": 3,
+     "hold": false,
+     "crates": 5,
+     "rate": 19,
+     "chilled": true,
+     "rev": 6
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "reasoning_content": "Rate changed from 16 to 19, rev 6. Budget = 5*19+7 = 102.",
+    "tool_calls": [
+     {
+      "id": "call_2170006befa65c22bbe98b46eaeb8873_0",
+      "type": "function",
+      "function": {
+       "name": "reserve",
+       "arguments": "{\"budget\":102,\"id\":\"EX-5584\",\"rev\":6}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1866,
+    "completion_tokens": 71,
+    "total_tokens": 1937,
+    "prompt_tokens_details": {
+     "cached_tokens": 1792,
+     "prefix_tokens": 1792,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 25
+    }
+   },
+   "results": [
+    {
+     "saved": "EX-5584"
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+     {
+      "id": "call_bf3ae79c65025b82a3606cdf3b80e73e_0",
+      "type": "function",
+      "function": {
+       "name": "audit",
+       "arguments": "{}"
+      }
+     }
+    ]
+   },
+   "usage": {
+    "prompt_tokens": 1925,
+    "completion_tokens": 20,
+    "total_tokens": 1945,
+    "prompt_tokens_details": {
+     "cached_tokens": 1856,
+     "prefix_tokens": 1856,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   },
+   "results": [
+    {
+     "EX-8552": 31,
+     "EX-2206": 48,
+     "EX-8867": 64,
+     "EX-5584": 102
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "message": {
+    "role": "assistant",
+    "content": "{\"reserved\":4,\"total\":245}",
+    "reasoning_content": "Total = 31+48+64+102 = 245. Count 4."
+   },
+   "usage": {
+    "prompt_tokens": 1990,
+    "completion_tokens": 38,
+    "total_tokens": 2028,
+    "prompt_tokens_details": {
+     "cached_tokens": 1920,
+     "prefix_tokens": 1920,
+     "state_source": "memory",
+     "lost_state": false
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 18
+    }
+   },
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "text": "{\"a_pallets\":75,\"a_aisle\":\"blue\",\"k_pallets\":87,\"k_aisle\":\"red\",\"difference\":12}",
+ "gold": {
+  "a_pallets": 75,
+  "a_aisle": "blue",
+  "k_pallets": 87,
+  "k_aisle": "red",
+  "difference": 12
+ },
+ "fields": {
+  "a_pallets": true,
+  "a_aisle": true,
+  "k_pallets": true,
+  "k_aisle": true,
+  "difference": true
+ },
+ "usage": {
+  "prompt_tokens": 32021,
+  "completion_tokens": 687,
+  "total_tokens": 32708,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 0,
+   "state_source": null,
+   "lost_state": false
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 635
+  },
+  "seconds": 33.87800125,
+  "ttft": 26.00835770900001,
+  "finish": "stop"
+ },
+ "sha256": "0b4a0dfb60098b9358a244f49d71c90a700c8ed37742d884658779d4b373f201"
+}

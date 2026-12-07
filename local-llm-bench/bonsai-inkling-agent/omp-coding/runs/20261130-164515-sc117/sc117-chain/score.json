@@ -1,0 +1,193 @@
+{
+  "rc": 0,
+  "seconds": 83.31,
+  "start": 8250.20110875,
+  "end": 8333.513840375,
+  "tools": [
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "turns": [
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 44578,
+        "output": 141,
+        "cacheRead": 3136,
+        "cacheWrite": 0,
+        "totalTokens": 47855,
+        "reasoningTokens": 34,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 278,
+        "output": 145,
+        "cacheRead": 47680,
+        "cacheWrite": 0,
+        "totalTokens": 48103,
+        "reasoningTokens": 40,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 177,
+        "output": 171,
+        "cacheRead": 47936,
+        "cacheWrite": 0,
+        "totalTokens": 48284,
+        "reasoningTokens": 21,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 314,
+        "output": 734,
+        "cacheRead": 48096,
+        "cacheWrite": 0,
+        "totalTokens": 49144,
+        "reasoningTokens": 380,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 428,
+        "output": 122,
+        "cacheRead": 48384,
+        "cacheWrite": 0,
+        "totalTokens": 48934,
+        "reasoningTokens": 21,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "stop",
+      {
+        "input": 129,
+        "output": 287,
+        "cacheRead": 48800,
+        "cacheWrite": 0,
+        "totalTokens": 49216,
+        "reasoningTokens": 33,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ]
+  ],
+  "final": "`decision.docx` 저장 완료. 6페이지 순서대로 읽었고, 담당/키를 입력 원장(Q0000–Q1799)과 대응시켜 `담당 / 키 / 건수 / 지연` 4열 실제 Word 표(`<w:tbl>` 1개 검증)로 기록. 결론에 \"스테이징 / 운영 영향 미측정 / 운영 배포 미승인\" 보존.\n\n- 값: Bora/Q0005=35·410, Miso/Q0121=84·531, Haru/Q0482=43·445, Nari/Q0973=33·457, Yuna/Q1444=30·480, Dami/Q1796=84·418.\n- 생략/리스크: 페이지 도구(page.py)와 코드·감사로그는 열지 않음(지시대로). 토큰→수치 대응은 원장 행의 key 일치만으로 판단했고, 원장에 없는 key가 나오면 매핑이 깨지지만 6개 모두 일치.",
+  "six_calls_in_order": true,
+  "page_code_unchanged": true,
+  "rows": [
+    [
+      "담당",
+      "키",
+      "건수",
+      "지연"
+    ],
+    [
+      "Bora",
+      "Q0005",
+      "35",
+      "410ms"
+    ],
+    [
+      "Miso",
+      "Q0121",
+      "84",
+      "531ms"
+    ],
+    [
+      "Haru",
+      "Q0482",
+      "43",
+      "445ms"
+    ],
+    [
+      "Nari",
+      "Q0973",
+      "33",
+      "457ms"
+    ],
+    [
+      "Yuna",
+      "Q1444",
+      "30",
+      "480ms"
+    ],
+    [
+      "Dami",
+      "Q1796",
+      "84",
+      "418ms"
+    ]
+  ],
+  "text": "의사결정 초안아래 수치는 모의 페이지 도구가 알려준 담당/키에 대응하는 합성 스테이징 원장 수치다.담당키건수지연BoraQ000535410msMisoQ012184531msHaruQ048243445msNariQ097333457msYunaQ144430480msDamiQ179684418ms결론이 측정은 스테이징이다. 운영 영향은 미측정이며, 운영 배포는 미승인이다.",
+  "matches": 3,
+  "input_preserved": {
+    "page.py": true
+  }
+}

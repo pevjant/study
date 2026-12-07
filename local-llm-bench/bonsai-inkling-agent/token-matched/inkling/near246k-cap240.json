@@ -1,0 +1,37 @@
+{
+ "sha256": "cedb161260edb782c73cf11d79383f962fcd3ce5ff825abe65d3b907ddce18cb",
+ "expected": {
+  "consignee": "Wren",
+  "price": 23,
+  "crates": 13,
+  "carrier": "Pine",
+  "surcharge": 17,
+  "total": 316
+ },
+ "text": "",
+ "matches": {
+  "consignee": false,
+  "price": false,
+  "crates": false,
+  "carrier": false,
+  "surcharge": false,
+  "total": false
+ },
+ "usage": {
+  "prompt_tokens": 245756,
+  "completion_tokens": 240,
+  "total_tokens": 245996,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 0,
+   "state_source": null,
+   "lost_state": false
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 238
+  },
+  "seconds": 392.89154904099996,
+  "ttft": 388.57425775,
+  "finish": "length"
+ }
+}

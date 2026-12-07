@@ -1,0 +1,86 @@
+STOP 2600
+STOP 30048
+STOP-ENGINE 31512
+START cfg=development-routing-config.json pid=22152 rc=0
+{"phase": "training", "kind": "android-os", "request": 1, "records": 30432, "tokens": 384}
+{"phase": "training", "kind": "java", "request": 2, "records": 23232, "tokens": 384}
+{"phase": "training", "kind": "cpp", "request": 3, "records": 23376, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 4, "records": 23712, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 5, "records": 26064, "tokens": 384}
+{"phase": "training", "kind": "go", "request": 6, "records": 23904, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 7, "records": 26208, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 8, "records": 23232, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 9, "records": 25056, "tokens": 384}
+{"phase": "training", "kind": "java", "request": 10, "records": 26160, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 11, "records": 26592, "tokens": 384}
+{"phase": "training", "kind": "rust", "request": 12, "records": 23808, "tokens": 384}
+{"phase": "training", "kind": "sql", "request": 13, "records": 24720, "tokens": 384}
+{"phase": "training", "kind": "swift", "request": 14, "records": 23424, "tokens": 384}
+{"phase": "training", "kind": "rust", "request": 15, "records": 25200, "tokens": 384}
+{"phase": "training", "kind": "rust", "request": 16, "records": 25728, "tokens": 384}
+{"phase": "training", "kind": "rust", "request": 17, "records": 23088, "tokens": 384}
+{"phase": "training", "kind": "kotlin", "request": 18, "records": 24768, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 19, "records": 24672, "tokens": 384}
+{"phase": "training", "kind": "java", "request": 20, "records": 24000, "tokens": 384}
+{"phase": "training", "kind": "typescript", "request": 21, "records": 12000, "tokens": 197}
+{"phase": "training", "kind": "java", "request": 22, "records": 24768, "tokens": 384}
+{"phase": "training", "kind": "java", "request": 23, "records": 23424, "tokens": 384}
+{"phase": "training", "kind": "python", "request": 24, "records": 24480, "tokens": 384}
+{"phase": "training", "kind": "kotlin", "request": 25, "records": 25584, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 26, "records": 26304, "tokens": 384}
+{"phase": "training", "kind": "android-os", "request": 27, "records": 25584, "tokens": 384}
+{"phase": "training", "kind": "java", "request": 28, "records": 23376, "tokens": 384}
+{"phase": "training", "kind": "kotlin", "request": 29, "records": 22896, "tokens": 384}
+{"phase": "training", "kind": "kotlin", "request": 30, "records": 23376, "tokens": 384}
+{"phase": "training", "kind": "kotlin", "request": 31, "records": 23088, "tokens": 384}
+{"phase": "training", "kind": "kotlin", "request": 32, "records": 24912, "tokens": 384}
+TRAINING_PROFILE_SAVED
+{"phase": "language-probe", "kind": "Rust", "request": 33, "records": 24432, "tokens": 384}
+{"phase": "language-probe", "kind": "Python", "request": 34, "records": 25104, "tokens": 384}
+{"phase": "language-probe", "kind": "Python", "request": 35, "records": 23472, "tokens": 384}
+{"phase": "language-probe", "kind": "Kotlin", "request": 36, "records": 25440, "tokens": 384}
+{"phase": "language-probe", "kind": "Java", "request": 37, "records": 23424, "tokens": 384}
+{"phase": "language-probe", "kind": "C++", "request": 38, "records": 23952, "tokens": 384}
+{"phase": "language-probe", "kind": "TypeScript", "request": 39, "records": 24576, "tokens": 384}
+{"phase": "language-probe", "kind": "TypeScript", "request": 40, "records": 24096, "tokens": 384}
+{"phase": "language-probe", "kind": "Java", "request": 41, "records": 24144, "tokens": 384}
+{"phase": "language-probe", "kind": "Rust", "request": 42, "records": 25392, "tokens": 384}
+{"phase": "language-probe", "kind": "C++", "request": 43, "records": 24528, "tokens": 384}
+{"phase": "language-probe", "kind": "Kotlin", "request": 44, "records": 24240, "tokens": 384}
+{"phase": "language-probe", "kind": "Kotlin", "request": 45, "records": 25248, "tokens": 384}
+{"phase": "language-probe", "kind": "Python", "request": 46, "records": 25488, "tokens": 384}
+{"phase": "language-probe", "kind": "C++", "request": 47, "records": 22608, "tokens": 384}
+{"phase": "language-probe", "kind": "TypeScript", "request": 48, "records": 24864, "tokens": 384}
+{"phase": "language-probe", "kind": "Python", "request": 49, "records": 23616, "tokens": 384}
+{"phase": "language-probe", "kind": "Rust", "request": 50, "records": 24432, "tokens": 384}
+{"phase": "language-probe", "kind": "Rust", "request": 51, "records": 25008, "tokens": 384}
+{"phase": "language-probe", "kind": "TypeScript", "request": 52, "records": 23952, "tokens": 384}
+{"phase": "language-probe", "kind": "Java", "request": 53, "records": 24288, "tokens": 384}
+{"phase": "language-probe", "kind": "Java", "request": 54, "records": 24816, "tokens": 384}
+{"phase": "language-probe", "kind": "Kotlin", "request": 55, "records": 24240, "tokens": 384}
+{"phase": "language-probe", "kind": "C++", "request": 56, "records": 23328, "tokens": 384}
+STOP 22152
+STOP 32404
+STOP-ENGINE 33988
+START cfg=stock-before-config.json pid=39240 rc=0
+{"arm": "stock-before", "runs": 12, "mean_e2e": 40.01336450551529, "median_e2e": 39.25149270993896, "aggregate_e2e": 39.398387073980594, "mean_decode": 44.266666666666666, "mean_prompt_ms": 914.5416666666666, "correct": 14, "total": 14}
+STOP 39240
+STOP 39204
+STOP-ENGINE 29840
+START cfg=mixed-coding-config.json pid=31956 rc=0
+{"arm": "mixed-coding", "runs": 12, "mean_e2e": 60.838222157958214, "median_e2e": 60.57687901578706, "aggregate_e2e": 59.530539991241575, "mean_decode": 67.25833333333334, "mean_prompt_ms": 593.5333333333333, "correct": 14, "total": 14}
+STOP 31956
+STOP 46872
+STOP-ENGINE 21976
+START cfg=android-development-config.json pid=44504 rc=0
+{"arm": "android-development", "runs": 12, "mean_e2e": 63.246928096676996, "median_e2e": 63.78261618931083, "aggregate_e2e": 62.202138754665576, "mean_decode": 69.6, "mean_prompt_ms": 539.5916666666667, "correct": 14, "total": 14}
+STOP 44504
+STOP 45936
+STOP-ENGINE 33888
+START cfg=stock-after-config.json pid=44016 rc=0
+{"arm": "stock-after", "runs": 12, "mean_e2e": 40.38851016632787, "median_e2e": 39.710487473416755, "aggregate_e2e": 39.75163451357926, "mean_decode": 44.80833333333333, "mean_prompt_ms": 921.6416666666667, "correct": 14, "total": 14}
+STOP 44016
+STOP 8876
+STOP-ENGINE 29960
+START cfg=strata-nvfp4.json pid=22860 rc=0
+EXPERIMENT_COMPLETED_AND_RESTORED

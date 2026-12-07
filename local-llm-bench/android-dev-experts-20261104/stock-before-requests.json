@@ -1,0 +1,614 @@
+[
+  {
+    "started": 1793740215.4939225,
+    "wall": 8.642017199999827,
+    "tokens": 384,
+    "e2e": 44.434070323304574,
+    "decode": 49.1,
+    "prompt_ms": 794.2,
+    "prompt_tokens": 57,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client process to a service hosted in `system_server` causes a permanent hang during service reconnection. The root cause is a **lock-ordering inversion** between the `ServiceManager` lock and the `BinderProxy` internal lock, exacerbated by improper handling of `DeathRecipient` callbacks and calling identity propagation.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR-like behavior but at system level).\n- Logcat shows: `\"Waiting for binder thread pool\"` or `\"Deadlock detected\"`.\n- `dumpsys activity services` hangs when querying the affected service.\n- The issue occurs intermittently during **service reconnect** after a client process restarts or crashes.\n\n### Reproduction Conditions\n1. A system service (e.g., `MySystemManagerService`) is registered with `ServiceManager`.\n2. A client app binds to this service via `bindService()`.\n3. The client process crashes or is killed.\n4. The client restarts and attempts to reconnect to the same service.\n5. During reconnection, a synchronous Binder call from the new client instance triggers a deadlock in `system_server`.\n\n---\n\n## 2. Architecture Overview\n\n### Key Components Involved\n\n```\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   Client App    \u2502       \u2502   system_server      \u2502       \u2502   ServiceManager    \u2502\n\u2502                 \u2502       \u2502                      \u2502       \u2502                     \u2502\n\u2502  MyClient.java  \u2502\u25c4\u2500\u2500\u2500\u2500\u2500\u25ba\u2502  MySystemManagerSvc  \u2502",
+    "response": {
+      "id": "chatcmpl-a63551c4ed43498da84580d2",
+      "object": "chat.completion",
+      "created": 1793740215,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client process to a service hosted in `system_server` causes a permanent hang during service reconnection. The root cause is a **lock-ordering inversion** between the `ServiceManager` lock and the `BinderProxy` internal lock, exacerbated by improper handling of `DeathRecipient` callbacks and calling identity propagation.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR-like behavior but at system level).\n- Logcat shows: `\"Waiting for binder thread pool\"` or `\"Deadlock detected\"`.\n- `dumpsys activity services` hangs when querying the affected service.\n- The issue occurs intermittently during **service reconnect** after a client process restarts or crashes.\n\n### Reproduction Conditions\n1. A system service (e.g., `MySystemManagerService`) is registered with `ServiceManager`.\n2. A client app binds to this service via `bindService()`.\n3. The client process crashes or is killed.\n4. The client restarts and attempts to reconnect to the same service.\n5. During reconnection, a synchronous Binder call from the new client instance triggers a deadlock in `system_server`.\n\n---\n\n## 2. Architecture Overview\n\n### Key Components Involved\n\n```\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510       \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502   Client App    \u2502       \u2502   system_server      \u2502       \u2502   ServiceManager    \u2502\n\u2502                 \u2502       \u2502                      \u2502       \u2502                     \u2502\n\u2502  MyClient.java  \u2502\u25c4\u2500\u2500\u2500\u2500\u2500\u25ba\u2502  MySystemManagerSvc  \u2502"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 384,
+        "total_tokens": 441,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 794.2,
+        "prompt_per_token_ms": 13.933,
+        "prompt_per_second": 71.8,
+        "predicted_n": 384,
+        "predicted_ms": 7828.5,
+        "predicted_per_token_ms": 20.387,
+        "predicted_per_second": 49.1,
+        "draft_n": 299,
+        "draft_n_accepted": 207
+      }
+    },
+    "kind": "android-os",
+    "repeat": 0
+  },
+  {
+    "started": 1793740224.1364603,
+    "wall": 8.498988100000133,
+    "tokens": 384,
+    "e2e": 45.18184935451245,
+    "decode": 49.8,
+    "prompt_ms": 761.0,
+    "prompt_tokens": 46,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * by tracking request generations.\n */\nclass PaginatedRepository(\n    private val apiService: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n    // Monotonically increasing generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0)\n\n    // Current active job for the latest fetch operation\n    @Volatile\n    private var currentFetchJob: Job? = null\n\n    // Flow of items from the database (source of truth)\n    val itemsFlow: Flow<List<Item>> = dao.getAllItems()\n\n    /**\n     * Triggers a refresh that combines DB invalidation with network fetch.\n     * Cancels any in-flight request and starts a new one with a new generation ID.\n     */\n    fun refresh() {\n        // Cancel any ongoing fetch to avoid race conditions\n        currentFetchJob?.cancel()\n\n        val generation = generationCounter.incrementAndGet()\n\n        currentFetchJob = scope.launch {\n            try {\n                // Step 1: Invalidate database (clear or mark stale)\n                dao.invalidateAll()\n\n                // Step 2: Fetch paginated data from network\n                var page = 0\n                var hasMore = true\n\n                while (hasMore && isActive) {\n                    val response = apiService.fetchPage(page, PAGE_SIZE)\n\n                    // Check if this generation is still valid before processing\n                    if (generation != generationCounter.get())",
+    "response": {
+      "id": "chatcmpl-f11faac022e2422196a56ad3",
+      "object": "chat.completion",
+      "created": 1793740224,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * by tracking request generations.\n */\nclass PaginatedRepository(\n    private val apiService: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n    // Monotonically increasing generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0)\n\n    // Current active job for the latest fetch operation\n    @Volatile\n    private var currentFetchJob: Job? = null\n\n    // Flow of items from the database (source of truth)\n    val itemsFlow: Flow<List<Item>> = dao.getAllItems()\n\n    /**\n     * Triggers a refresh that combines DB invalidation with network fetch.\n     * Cancels any in-flight request and starts a new one with a new generation ID.\n     */\n    fun refresh() {\n        // Cancel any ongoing fetch to avoid race conditions\n        currentFetchJob?.cancel()\n\n        val generation = generationCounter.incrementAndGet()\n\n        currentFetchJob = scope.launch {\n            try {\n                // Step 1: Invalidate database (clear or mark stale)\n                dao.invalidateAll()\n\n                // Step 2: Fetch paginated data from network\n                var page = 0\n                var hasMore = true\n\n                while (hasMore && isActive) {\n                    val response = apiService.fetchPage(page, PAGE_SIZE)\n\n                    // Check if this generation is still valid before processing\n                    if (generation != generationCounter.get())"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 384,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 761.0,
+        "prompt_per_token_ms": 16.543,
+        "prompt_per_second": 60.4,
+        "predicted_n": 384,
+        "predicted_ms": 7712.9,
+        "predicted_per_token_ms": 20.086,
+        "predicted_per_second": 49.8,
+        "draft_n": 297,
+        "draft_n_accepted": 233
+      }
+    },
+    "kind": "kotlin",
+    "repeat": 0
+  },
+  {
+    "started": 1793740232.6359503,
+    "wall": 11.568325599997479,
+    "tokens": 384,
+    "e2e": 33.194086445845166,
+    "decode": 36.2,
+    "prompt_ms": 934.1,
+    "prompt_tokens": 48,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * A bounded background command processor for an Android service.\n * \n * Features:\n * - Bounded queue with explicit acceptance/rejection semantics\n * - Deduplication of commands by ID\n * - Interruption support for running and queued commands\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BackgroundCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean interrupted = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isInterrupted() {\n            return interrupted;\n        }\n\n        public void setInterrupted(boolean interrupted) {\n            this.interrupted = interrupted;\n        }\n\n        @Override\n        public boolean",
+    "response": {
+      "id": "chatcmpl-d441c292a503492a8f733aaa",
+      "object": "chat.completion",
+      "created": 1793740232,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * A bounded background command processor for an Android service.\n * \n * Features:\n * - Bounded queue with explicit acceptance/rejection semantics\n * - Deduplication of commands by ID\n * - Interruption support for running and queued commands\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BackgroundCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean interrupted = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isInterrupted() {\n            return interrupted;\n        }\n\n        public void setInterrupted(boolean interrupted) {\n            this.interrupted = interrupted;\n        }\n\n        @Override\n        public boolean"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 384,
+        "total_tokens": 432,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 934.1,
+        "prompt_per_token_ms": 19.46,
+        "prompt_per_second": 51.4,
+        "predicted_n": 384,
+        "predicted_ms": 10612.6,
+        "predicted_per_token_ms": 27.637,
+        "predicted_per_second": 36.2,
+        "draft_n": 362,
+        "draft_n_accepted": 279
+      }
+    },
+    "kind": "java",
+    "repeat": 0
+  },
+  {
+    "started": 1793740244.2047544,
+    "wall": 9.662178700004006,
+    "tokens": 384,
+    "e2e": 39.74258931889148,
+    "decode": 44.0,
+    "prompt_ms": 909.1,
+    "prompt_tokens": 41,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies.\n//! - **Bounded Concurrency**: A semaphore limits the number of concurrently running tasks.\n//! - **Deterministic Cycle Errors**: Cycles are detected before execution using Kahn's algorithm,\n//!   producing a deterministic error message listing all nodes involved in cycles.\n//! - **Cooperative Cancellation**: Tasks can be cancelled via a shared `CancellationToken`.\n//!   Running tasks check the token periodically and abort gracefully.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Task closures are boxed\n//!   trait objects (`Box<dyn Fn(...) -> BoxFuture>`) to allow heterogeneous async functions.\n//!   The cancellation token is shared via `Arc`.\n\nuse std::collections::{HashMap, HashSet};\nuse std::fmt;\nuse std::future::Future;\nuse std::pin::Pin;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse std::time::Duration;\n\nuse tokio::sync::{Mutex, Semaphore};\nuse tokio::task::JoinHandle;\n\n// ---------------------------------------------------------------------------\n// Error Types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains a deterministic\n    /// sorted list of node IDs involved in cycles.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled cooperatively.\n    Cancelled,\n    /// A task returned an error. Contains the task ID and the error message.",
+    "response": {
+      "id": "chatcmpl-3b2175b9b3404d46a03dfb40",
+      "object": "chat.completion",
+      "created": 1793740244,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies.\n//! - **Bounded Concurrency**: A semaphore limits the number of concurrently running tasks.\n//! - **Deterministic Cycle Errors**: Cycles are detected before execution using Kahn's algorithm,\n//!   producing a deterministic error message listing all nodes involved in cycles.\n//! - **Cooperative Cancellation**: Tasks can be cancelled via a shared `CancellationToken`.\n//!   Running tasks check the token periodically and abort gracefully.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Task closures are boxed\n//!   trait objects (`Box<dyn Fn(...) -> BoxFuture>`) to allow heterogeneous async functions.\n//!   The cancellation token is shared via `Arc`.\n\nuse std::collections::{HashMap, HashSet};\nuse std::fmt;\nuse std::future::Future;\nuse std::pin::Pin;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse std::time::Duration;\n\nuse tokio::sync::{Mutex, Semaphore};\nuse tokio::task::JoinHandle;\n\n// ---------------------------------------------------------------------------\n// Error Types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains a deterministic\n    /// sorted list of node IDs involved in cycles.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled cooperatively.\n    Cancelled,\n    /// A task returned an error. Contains the task ID and the error message."
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 41,
+        "completion_tokens": 384,
+        "total_tokens": 425,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 41,
+        "prompt_ms": 909.1,
+        "prompt_per_token_ms": 22.173,
+        "prompt_per_second": 45.1,
+        "predicted_n": 384,
+        "predicted_ms": 8730.5,
+        "predicted_per_token_ms": 22.736,
+        "predicted_per_second": 44.0,
+        "draft_n": 331,
+        "draft_n_accepted": 243
+      }
+    },
+    "kind": "rust",
+    "repeat": 0
+  },
+  {
+    "started": 1793740253.867628,
+    "wall": 9.90701949999493,
+    "tokens": 384,
+    "e2e": 38.760396100986426,
+    "decode": 42.0,
+    "prompt_ms": 770.7,
+    "prompt_tokens": 39,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n    \n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n    \n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version:",
+    "response": {
+      "id": "chatcmpl-9211ee815dc74aec92b5b8d0",
+      "object": "chat.completion",
+      "created": 1793740253,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n    \n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n    \n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version:"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 384,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 39,
+        "prompt_ms": 770.7,
+        "prompt_per_token_ms": 19.762,
+        "prompt_per_second": 50.6,
+        "predicted_n": 384,
+        "predicted_ms": 9132.4,
+        "predicted_per_token_ms": 23.782,
+        "predicted_per_second": 42.0,
+        "draft_n": 332,
+        "draft_n_accepted": 272
+      }
+    },
+    "kind": "python",
+    "repeat": 0
+  },
+  {
+    "started": 1793740263.7752569,
+    "wall": 7.867011700000148,
+    "tokens": 384,
+    "e2e": 48.81141844494686,
+    "decode": 54.6,
+    "prompt_ms": 827.8,
+    "prompt_tokens": 39,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  timestamp: number;\n  status: 'ack' | 'nack';\n  message?: string;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetriesPerChunk: number;\n  onStateChange?: (state: UploadState, previousState: UploadState) => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  percentComplete: number;\n}\n\nexport class ResumableUploadStateMachine {\n  private state: UploadState = UploadState.IDLE;\n  private config: UploadConfig;\n  private chunks: ChunkInfo[] = [];\n  private acknowledgedChunks: Set<number> = new Set();\n  private failedChunks: Map<number, number> = new Map(); // chunkIndex -> retryCount\n  private pendingAcks: Map<number, Acknowled",
+    "response": {
+      "id": "chatcmpl-6b110c754a4c4942bf2c14dc",
+      "object": "chat.completion",
+      "created": 1793740263,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  timestamp: number;\n  status: 'ack' | 'nack';\n  message?: string;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetriesPerChunk: number;\n  onStateChange?: (state: UploadState, previousState: UploadState) => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  percentComplete: number;\n}\n\nexport class ResumableUploadStateMachine {\n  private state: UploadState = UploadState.IDLE;\n  private config: UploadConfig;\n  private chunks: ChunkInfo[] = [];\n  private acknowledgedChunks: Set<number> = new Set();\n  private failedChunks: Map<number, number> = new Map(); // chunkIndex -> retryCount\n  private pendingAcks: Map<number, Acknowled"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 384,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 39,
+        "prompt_ms": 827.8,
+        "prompt_per_token_ms": 21.226,
+        "prompt_per_second": 47.1,
+        "predicted_n": 384,
+        "predicted_ms": 7035.3,
+        "predicted_per_token_ms": 18.321,
+        "predicted_per_second": 54.6,
+        "draft_n": 355,
+        "draft_n_accepted": 270
+      }
+    },
+    "kind": "typescript",
+    "repeat": 0
+  },
+  {
+    "started": 1793740271.6429136,
+    "wall": 11.865170400000352,
+    "tokens": 384,
+    "e2e": 32.36363128842959,
+    "decode": 36.5,
+    "prompt_ms": 1310.7,
+    "prompt_tokens": 57,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client application to a system service triggers a circular lock dependency within `system_server`. The issue manifests during service reconnection after a process death, specifically when a `DeathRecipient` callback attempts to acquire locks already held by the thread processing the initial synchronous request. This investigation includes full implementation details, trace analysis, and regression tests.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR) during service reconnection.\n- Logcat shows: `\"Watchdog detected deadlock\"` or `\"Blocked in monitor\"`.\n- Thread dump reveals two threads waiting on each other\u2019s locks.\n\n### Root Cause Hypothesis\nA synchronous Binder call from a client to `system_server` holds Lock A while making another synchronous Binder call back to the same service (or a dependent service) that requires Lock B. Meanwhile, a `DeathRecipient` callback triggered by the original caller\u2019s process death attempts to acquire Lock B while holding Lock C, which is held by a thread waiting for Lock A.\n\n---\n\n## 2. System Architecture Context\n\n### Key Components\n1. **Binder Driver**: Kernel-level IPC mechanism.\n2. **Binder Thread Pool**: `system_server` uses a pool of Binder threads (default ~16\u201332).\n3. **ServiceManager**: Manages service registration and lookup.\n4. **DeathRecipient**: Callback interface for detecting client process death.\n5. **Locks in system_server**:\n   - `mLock`: Global lock in many system services (e.g., `ActivityManagerService`, `PackageManagerService`).\n   - Per-service locks: e.g., `mService",
+    "response": {
+      "id": "chatcmpl-42f6e6d0e87f4e5fa37811ec",
+      "object": "chat.completion",
+      "created": 1793740271,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "# Android Framework Investigation: Synchronous Binder Deadlock in `system_server` During Service Reconnect\n\n## Executive Summary\n\nThis document details a critical deadlock scenario in the Android framework where a synchronous Binder call from a client application to a system service triggers a circular lock dependency within `system_server`. The issue manifests during service reconnection after a process death, specifically when a `DeathRecipient` callback attempts to acquire locks already held by the thread processing the initial synchronous request. This investigation includes full implementation details, trace analysis, and regression tests.\n\n---\n\n## 1. Problem Statement\n\n### Symptom\n- `system_server` becomes unresponsive (ANR) during service reconnection.\n- Logcat shows: `\"Watchdog detected deadlock\"` or `\"Blocked in monitor\"`.\n- Thread dump reveals two threads waiting on each other\u2019s locks.\n\n### Root Cause Hypothesis\nA synchronous Binder call from a client to `system_server` holds Lock A while making another synchronous Binder call back to the same service (or a dependent service) that requires Lock B. Meanwhile, a `DeathRecipient` callback triggered by the original caller\u2019s process death attempts to acquire Lock B while holding Lock C, which is held by a thread waiting for Lock A.\n\n---\n\n## 2. System Architecture Context\n\n### Key Components\n1. **Binder Driver**: Kernel-level IPC mechanism.\n2. **Binder Thread Pool**: `system_server` uses a pool of Binder threads (default ~16\u201332).\n3. **ServiceManager**: Manages service registration and lookup.\n4. **DeathRecipient**: Callback interface for detecting client process death.\n5. **Locks in system_server**:\n   - `mLock`: Global lock in many system services (e.g., `ActivityManagerService`, `PackageManagerService`).\n   - Per-service locks: e.g., `mService"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 384,
+        "total_tokens": 441,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 57,
+        "prompt_ms": 1310.7,
+        "prompt_per_token_ms": 22.995,
+        "prompt_per_second": 43.5,
+        "predicted_n": 384,
+        "predicted_ms": 10530.2,
+        "predicted_per_token_ms": 27.422,
+        "predicted_per_second": 36.5,
+        "draft_n": 300,
+        "draft_n_accepted": 191
+      }
+    },
+    "kind": "android-os",
+    "repeat": 1
+  },
+  {
+    "started": 1793740283.5088558,
+    "wall": 8.940042700000049,
+    "tokens": 384,
+    "e2e": 42.95281497928392,
+    "decode": 47.8,
+    "prompt_ms": 881.2,
+    "prompt_tokens": 46,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * via generation counters.\n */\nclass PaginatedRepository(\n    private val api: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n\n    // Generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0L)\n\n    // Current page state\n    private val currentPage = MutableStateFlow(1)\n    private val pageSize = 20\n\n    // Invalidation signal: when true, triggers a refresh from page 1\n    private val invalidationSignal = MutableSharedFlow<Unit>(extraBufferCapacity = 1)\n\n    // The main flow that emits paginated items\n    val items: Flow<List<Item>> = combine(\n        currentPage,\n        invalidationSignal,\n        dao.observeItems()\n    ) { page, _, dbItems ->\n        Triple(page, dbItems, generationCounter.get())\n    }.flatMapLatest { (page, dbItems, gen) ->\n        // If we have enough items in DB for the current page, emit them\n        val startIndex = (page - 1) * pageSize\n        val endIndex = page * pageSize\n\n        if (dbItems.size >= endIndex) {\n            flowOf(dbItems.take(endIndex))\n        } else {\n            // Need to fetch more from network\n            fetchPage(page, gen)\n        }\n    }.distinctUntilChanged()\n\n    /**\n     * Fetches a page of items from the network",
+    "response": {
+      "id": "chatcmpl-72e1485100f149d3933f220b",
+      "object": "chat.completion",
+      "created": 1793740283,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```kotlin\npackage com.example.repository\n\nimport kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\nimport java.util.concurrent.atomic.AtomicLong\n\n/**\n * A repository that merges database invalidation signals with paginated network updates.\n * It survives lifecycle restarts by using a shared scope and rejects stale responses\n * via generation counters.\n */\nclass PaginatedRepository(\n    private val api: ApiService,\n    private val dao: ItemDao,\n    private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)\n) {\n\n    // Generation counter to reject stale responses\n    private val generationCounter = AtomicLong(0L)\n\n    // Current page state\n    private val currentPage = MutableStateFlow(1)\n    private val pageSize = 20\n\n    // Invalidation signal: when true, triggers a refresh from page 1\n    private val invalidationSignal = MutableSharedFlow<Unit>(extraBufferCapacity = 1)\n\n    // The main flow that emits paginated items\n    val items: Flow<List<Item>> = combine(\n        currentPage,\n        invalidationSignal,\n        dao.observeItems()\n    ) { page, _, dbItems ->\n        Triple(page, dbItems, generationCounter.get())\n    }.flatMapLatest { (page, dbItems, gen) ->\n        // If we have enough items in DB for the current page, emit them\n        val startIndex = (page - 1) * pageSize\n        val endIndex = page * pageSize\n\n        if (dbItems.size >= endIndex) {\n            flowOf(dbItems.take(endIndex))\n        } else {\n            // Need to fetch more from network\n            fetchPage(page, gen)\n        }\n    }.distinctUntilChanged()\n\n    /**\n     * Fetches a page of items from the network"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 384,
+        "total_tokens": 430,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 881.2,
+        "prompt_per_token_ms": 19.157,
+        "prompt_per_second": 52.2,
+        "predicted_n": 384,
+        "predicted_ms": 8039.9,
+        "predicted_per_token_ms": 20.937,
+        "predicted_per_second": 47.8,
+        "draft_n": 320,
+        "draft_n_accepted": 236
+      }
+    },
+    "kind": "kotlin",
+    "repeat": 1
+  },
+  {
+    "started": 1793740292.4495502,
+    "wall": 11.00037169999996,
+    "tokens": 384,
+    "e2e": 34.907911339032424,
+    "decode": 38.9,
+    "prompt_ms": 1124.1,
+    "prompt_tokens": 48,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * Bounded background command processor for an Android service.\n * \n * Features:\n * - Explicit acceptance/rejection of commands based on queue capacity\n * - Deduplication by command ID\n * - Interruption support (cancel pending or running commands)\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BoundedCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean cancelled = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isCancelled() {\n            return cancelled;\n        }\n\n        public void cancel() {\n            this.cancelled = true;\n        }\n    }\n\n    /**\n     * Result",
+    "response": {
+      "id": "chatcmpl-0a35358d15534714b2bcbe4e",
+      "object": "chat.completion",
+      "created": 1793740292,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```java\nimport java.util.*;\nimport java.util.concurrent.*;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.concurrent.atomic.AtomicInteger;\nimport java.util.concurrent.locks.ReentrantLock;\nimport java.util.function.Consumer;\n\n/**\n * Bounded background command processor for an Android service.\n * \n * Features:\n * - Explicit acceptance/rejection of commands based on queue capacity\n * - Deduplication by command ID\n * - Interruption support (cancel pending or running commands)\n * - Result delivery via callbacks\n * - Clean shutdown semantics\n */\npublic class BoundedCommandProcessor {\n\n    /**\n     * Represents a command to be processed.\n     */\n    public static class Command {\n        private final String id;\n        private final Runnable task;\n        private final Consumer<Object> resultCallback;\n        private final Consumer<Throwable> errorCallback;\n        private volatile boolean cancelled = false;\n\n        public Command(String id, Runnable task, Consumer<Object> resultCallback, Consumer<Throwable> errorCallback) {\n            this.id = Objects.requireNonNull(id, \"Command ID cannot be null\");\n            this.task = Objects.requireNonNull(task, \"Task cannot be null\");\n            this.resultCallback = resultCallback;\n            this.errorCallback = errorCallback;\n        }\n\n        public String getId() {\n            return id;\n        }\n\n        public Runnable getTask() {\n            return task;\n        }\n\n        public Consumer<Object> getResultCallback() {\n            return resultCallback;\n        }\n\n        public Consumer<Throwable> getErrorCallback() {\n            return errorCallback;\n        }\n\n        public boolean isCancelled() {\n            return cancelled;\n        }\n\n        public void cancel() {\n            this.cancelled = true;\n        }\n    }\n\n    /**\n     * Result"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 384,
+        "total_tokens": 432,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 1124.1,
+        "prompt_per_token_ms": 23.419,
+        "prompt_per_second": 42.7,
+        "predicted_n": 384,
+        "predicted_ms": 9860.0,
+        "predicted_per_token_ms": 25.677,
+        "predicted_per_second": 38.9,
+        "draft_n": 333,
+        "draft_n_accepted": 277
+      }
+    },
+    "kind": "java",
+    "repeat": 1
+  },
+  {
+    "started": 1793740303.450618,
+    "wall": 10.113576800002193,
+    "tokens": 384,
+    "e2e": 37.96876294051742,
+    "decode": 42.1,
+    "prompt_ms": 963.8,
+    "prompt_tokens": 41,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies:\n//!   if task A depends on task B, then B must complete successfully before A can start.\n//! - **Bounded Concurrency**: At most `max_concurrent` tasks run simultaneously using a semaphore.\n//! - **Deterministic Cycle Errors**: Cycles are detected upfront via topological sort (Kahn's algorithm).\n//!   If a cycle exists, the executor returns an error listing the nodes involved in the cycle(s),\n//!   sorted deterministically.\n//! - **Cooperative Cancellation**: A `CancellationToken` can be triggered externally. Running tasks\n//!   check for cancellation between steps and abort gracefully. Pending tasks are not started.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Tasks are closures that receive a\n//!   shared reference to the cancellation token and return a `Result`. Results are collected into a\n//!   map keyed by task ID.\n\nuse std::collections::{HashMap, HashSet, VecDeque};\nuse std::fmt;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse tokio::sync::Semaphore;\n\n// ---------------------------------------------------------------------------\n// Error types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains the sorted list of node IDs\n    /// involved in at least one cycle.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled before completion.\n    Cancelled,\n   ",
+    "response": {
+      "id": "chatcmpl-7ff67653690d4b7a8664d519",
+      "object": "chat.completion",
+      "created": 1793740303,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```rust\n//! Dependency-aware build executor with bounded concurrency, deterministic cycle errors,\n//! and cooperative cancellation.\n//!\n//! # Design Overview\n//!\n//! - **Dependency Graph**: Tasks are nodes in a DAG (or general graph). Edges represent dependencies:\n//!   if task A depends on task B, then B must complete successfully before A can start.\n//! - **Bounded Concurrency**: At most `max_concurrent` tasks run simultaneously using a semaphore.\n//! - **Deterministic Cycle Errors**: Cycles are detected upfront via topological sort (Kahn's algorithm).\n//!   If a cycle exists, the executor returns an error listing the nodes involved in the cycle(s),\n//!   sorted deterministically.\n//! - **Cooperative Cancellation**: A `CancellationToken` can be triggered externally. Running tasks\n//!   check for cancellation between steps and abort gracefully. Pending tasks are not started.\n//! - **Ownership & Lifetimes**: The executor owns the task graph. Tasks are closures that receive a\n//!   shared reference to the cancellation token and return a `Result`. Results are collected into a\n//!   map keyed by task ID.\n\nuse std::collections::{HashMap, HashSet, VecDeque};\nuse std::fmt;\nuse std::sync::atomic::{AtomicBool, Ordering};\nuse std::sync::Arc;\nuse tokio::sync::Semaphore;\n\n// ---------------------------------------------------------------------------\n// Error types\n// ---------------------------------------------------------------------------\n\n/// Errors that can occur during build execution.\n#[derive(Debug, Clone, PartialEq, Eq)]\npub enum BuildError {\n    /// A cycle was detected in the dependency graph. Contains the sorted list of node IDs\n    /// involved in at least one cycle.\n    CycleDetected(Vec<String>),\n    /// The build was cancelled before completion.\n    Cancelled,\n   "
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 41,
+        "completion_tokens": 384,
+        "total_tokens": 425,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 41,
+        "prompt_ms": 963.8,
+        "prompt_per_token_ms": 23.507,
+        "prompt_per_second": 42.5,
+        "predicted_n": 384,
+        "predicted_ms": 9127.3,
+        "predicted_per_token_ms": 23.769,
+        "predicted_per_second": 42.1,
+        "draft_n": 317,
+        "draft_n_accepted": 232
+      }
+    },
+    "kind": "rust",
+    "repeat": 1
+  },
+  {
+    "started": 1793740313.5649002,
+    "wall": 10.220888199997717,
+    "tokens": 384,
+    "e2e": 37.57012037369568,
+    "decode": 40.9,
+    "prompt_ms": 826.8,
+    "prompt_tokens": 39,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n\n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n\n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version: int",
+    "response": {
+      "id": "chatcmpl-d33ef13186314e53a2662e35",
+      "object": "chat.completion",
+      "created": 1793740313,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```python\n\"\"\"\nIncremental Source-Index Updater with File Rename Handling, Immutable Snapshots, and Concurrent Readers.\n\nThis module provides a thread-safe source index that supports:\n1. Incremental updates (add, remove, rename files)\n2. Immutable snapshots for consistent reads during concurrent writes\n3. File rename handling (preserving metadata across renames)\n4. Recovery logic from corrupted or incomplete states\n5. Concurrent readers with lock-free snapshot access\n\nThe index maps file paths to their metadata (size, mtime, hash, etc.).\n\"\"\"\n\nimport os\nimport hashlib\nimport threading\nimport time\nimport json\nimport copy\nfrom typing import Dict, Optional, Tuple, List, Any\nfrom dataclasses import dataclass, field\nfrom pathlib import Path\n\n\n@dataclass(frozen=True)\nclass FileMetadata:\n    \"\"\"Immutable metadata for a file in the index.\"\"\"\n    path: str\n    size: int\n    mtime: float\n    content_hash: str\n    inode: Optional[int] = None\n\n    def to_dict(self) -> Dict[str, Any]:\n        return {\n            \"path\": self.path,\n            \"size\": self.size,\n            \"mtime\": self.mtime,\n            \"content_hash\": self.content_hash,\n            \"inode\": self.inode,\n        }\n\n    @classmethod\n    def from_dict(cls, data: Dict[str, Any]) -> \"FileMetadata\":\n        return cls(\n            path=data[\"path\"],\n            size=data[\"size\"],\n            mtime=data[\"mtime\"],\n            content_hash=data[\"content_hash\"],\n            inode=data.get(\"inode\"),\n        )\n\n\n@dataclass(frozen=True)\nclass IndexSnapshot:\n    \"\"\"Immutable snapshot of the index at a point in time.\"\"\"\n    version: int"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 384,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 39,
+        "prompt_ms": 826.8,
+        "prompt_per_token_ms": 21.2,
+        "prompt_per_second": 47.2,
+        "predicted_n": 384,
+        "predicted_ms": 9390.6,
+        "predicted_per_token_ms": 24.455,
+        "predicted_per_second": 40.9,
+        "draft_n": 342,
+        "draft_n_accepted": 271
+      }
+    },
+    "kind": "python",
+    "repeat": 1
+  },
+  {
+    "started": 1793740323.7865176,
+    "wall": 8.673512100001972,
+    "tokens": 384,
+    "e2e": 44.27272315673748,
+    "decode": 49.3,
+    "prompt_ms": 871.0,
+    "prompt_tokens": 39,
+    "cached_tokens": 0,
+    "finish": "length",
+    "text": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  status: 'ack' | 'nack';\n  timestamp: number;\n  retryCount?: number;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetries: number;\n  onChunkUpload?: (chunk: ChunkInfo) => Promise<Acknowledgement>;\n  onAbort?: () => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  state: UploadState;\n}\n\ntype StateTransition = {\n  from: UploadState;\n  to: UploadState;\n  event: string;\n};\n\nconst VALID_TRANSITIONS: StateTransition[] = [\n  { from: UploadState.IDLE, to: UploadState.UPLOADING, event: 'START' },\n  { from: UploadState.UPLOADING, to: UploadState.PA",
+    "response": {
+      "id": "chatcmpl-089abf2e539f4967b2d430d6",
+      "object": "chat.completion",
+      "created": 1793740323,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```typescript\n// resumable-upload-state-machine.ts\n\n/**\n * Resumable Upload State Machine with abort handling, chunk acknowledgements,\n * and duplicate acknowledgement protection.\n */\n\nexport enum UploadState {\n  IDLE = 'IDLE',\n  UPLOADING = 'UPLOADING',\n  PAUSED = 'PAUSED',\n  COMPLETED = 'COMPLETED',\n  ABORTED = 'ABORTED',\n  ERROR = 'ERROR',\n}\n\nexport interface ChunkInfo {\n  index: number;\n  offset: number;\n  size: number;\n  data?: Uint8Array | string; // optional for state tracking\n}\n\nexport interface Acknowledgement {\n  chunkIndex: number;\n  status: 'ack' | 'nack';\n  timestamp: number;\n  retryCount?: number;\n}\n\nexport interface UploadConfig {\n  totalSize: number;\n  chunkSize: number;\n  maxRetries: number;\n  onChunkUpload?: (chunk: ChunkInfo) => Promise<Acknowledgement>;\n  onAbort?: () => void;\n  onError?: (error: Error) => void;\n}\n\nexport interface UploadProgress {\n  uploadedBytes: number;\n  totalBytes: number;\n  completedChunks: number[];\n  pendingChunks: number[];\n  failedChunks: number[];\n  state: UploadState;\n}\n\ntype StateTransition = {\n  from: UploadState;\n  to: UploadState;\n  event: string;\n};\n\nconst VALID_TRANSITIONS: StateTransition[] = [\n  { from: UploadState.IDLE, to: UploadState.UPLOADING, event: 'START' },\n  { from: UploadState.UPLOADING, to: UploadState.PA"
+          },
+          "finish_reason": "length"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 39,
+        "completion_tokens": 384,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 39,
+        "prompt_ms": 871.0,
+        "prompt_per_token_ms": 22.333,
+        "prompt_per_second": 44.8,
+        "predicted_n": 384,
+        "predicted_ms": 7787.2,
+        "predicted_per_token_ms": 20.279,
+        "predicted_per_second": 49.3,
+        "draft_n": 347,
+        "draft_n_accepted": 272
+      }
+    },
+    "kind": "typescript",
+    "repeat": 1
+  }
+]

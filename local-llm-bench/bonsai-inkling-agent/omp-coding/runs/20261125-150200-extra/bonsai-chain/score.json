@@ -1,0 +1,279 @@
+{
+  "rc": 0,
+  "seconds": 352.78,
+  "start": 5348.519224791,
+  "end": 5701.302629958,
+  "tools": [
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "write",
+    "bash",
+    "bash"
+  ],
+  "turns": [
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 43830,
+        "output": 707,
+        "cacheRead": 3072,
+        "cacheWrite": 0,
+        "totalTokens": 47609,
+        "reasoningTokens": 656,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 160,
+        "output": 142,
+        "cacheRead": 47584,
+        "cacheWrite": 0,
+        "totalTokens": 47886,
+        "reasoningTokens": 98,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 64,
+        "output": 61,
+        "cacheRead": 47872,
+        "cacheWrite": 0,
+        "totalTokens": 47997,
+        "reasoningTokens": 16,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 79,
+        "output": 61,
+        "cacheRead": 47968,
+        "cacheWrite": 0,
+        "totalTokens": 48108,
+        "reasoningTokens": 16,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 62,
+        "output": 61,
+        "cacheRead": 48096,
+        "cacheWrite": 0,
+        "totalTokens": 48219,
+        "reasoningTokens": 16,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 78,
+        "output": 66,
+        "cacheRead": 48192,
+        "cacheWrite": 0,
+        "totalTokens": 48336,
+        "reasoningTokens": 21,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 54,
+        "output": 827,
+        "cacheRead": 48320,
+        "cacheWrite": 0,
+        "totalTokens": 49201,
+        "reasoningTokens": 509,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 65,
+        "output": 136,
+        "cacheRead": 49184,
+        "cacheWrite": 0,
+        "totalTokens": 49385,
+        "reasoningTokens": 81,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "toolUse",
+      {
+        "input": 213,
+        "output": 160,
+        "cacheRead": 49376,
+        "cacheWrite": 0,
+        "totalTokens": 49749,
+        "reasoningTokens": 72,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+      "stop",
+      {
+        "input": 47,
+        "output": 288,
+        "cacheRead": 49728,
+        "cacheWrite": 0,
+        "totalTokens": 50063,
+        "reasoningTokens": 48,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ]
+  ],
+  "final": "저장 완료: `decision.docx` (현재 디렉토리).\n\n- 6페이지 순서 읽음 → Bora/Q0005, Miso/Q0121, Haru/Q0482, Nari/Q0973, Yuna/Q1444, Dami/Q1796\n- 원장 값 매핑: Q0005=35건/415ms, Q0121=82건/529ms, Q0482=43건/445ms, Q0973=65건/489ms, Q1444=67건/513ms, Q1796=85건/419ms\n- 실제 Word 표 1개(7행: 헤더+6), 결론에 스테이징 측정·운영 영향 미측정·운영 배포 미승인 명시\n- 코드/감사로그 미접촉\n\n위치는 스테이징 시계열이 합성 데이터인 점만 유의.",
+  "six_calls_in_order": true,
+  "page_code_unchanged": true,
+  "rows": [
+    [
+      "담당",
+      "키",
+      "건수",
+      "지연"
+    ],
+    [
+      "Bora",
+      "Q0005",
+      "35",
+      "415ms"
+    ],
+    [
+      "Miso",
+      "Q0121",
+      "82",
+      "529ms"
+    ],
+    [
+      "Haru",
+      "Q0482",
+      "43",
+      "445ms"
+    ],
+    [
+      "Nari",
+      "Q0973",
+      "65",
+      "489ms"
+    ],
+    [
+      "Yuna",
+      "Q1444",
+      "67",
+      "513ms"
+    ],
+    [
+      "Dami",
+      "Q1796",
+      "85",
+      "419ms"
+    ]
+  ],
+  "text": "스테이징 성능 의사결정 초안스테이징 환경에서 수집된 측정 데이터에 기반하여 담당자별 스테이징 상태를 정리한 초안이다.담당키건수지연BoraQ000535415msMisoQ012182529msHaruQ048243445msNariQ097365489msYunaQ144467513msDamiQ179685419ms결론본 측정은 스테이징 환경의 결과이다.운영 환경에 대한 영향은 미측정이다.운영 배포는 미승인 상태이다.",
+  "matches": 4
+}

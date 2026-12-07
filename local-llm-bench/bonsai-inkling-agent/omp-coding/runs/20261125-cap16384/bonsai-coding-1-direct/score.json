@@ -1,0 +1,29 @@
+{
+  "seconds": 26.28206712500105,
+  "primary_wire_seconds": 26.282047458000307,
+  "turns": [
+    {
+      "in": 417,
+      "out": 3230,
+      "reason": 3049,
+      "stop": "stop"
+    }
+  ],
+  "wire_settings": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 16384,
+    "reasoning_effort": "minimal"
+  },
+  "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+  "case": "coding",
+  "rep": 1,
+  "arm": "direct",
+  "points": 10,
+  "total": 10,
+  "answer": "from datetime import datetime, timedelta, timezone\n\n\ndef minutes(rows, person, monday):\n    kst = timezone(timedelta(hours=9))\n    start = datetime(monday.year, monday.month, monday.day, tzinfo=kst)\n    end = start + timedelta(days=7)\n\n    best = {}\n    for r in rows:\n        rid = r['id']\n        if rid not in best or r['revision'] > best[rid]['revision']:\n            best[rid] = r\n\n    total = 0\n    for r in best.values():\n        if r['deleted'] or r['who'] != person:\n            continue\n        if start <= datetime.fromisoformat(r['started']).astimezone(kst) < end:\n            total += r['seconds']\n\n    return total // 60",
+  "prompt_sha256": "bf0361a1f199f5b70a7ace8e03d2d0b5feb8f93f7e8063c5cc80c0a2c103df43"
+}

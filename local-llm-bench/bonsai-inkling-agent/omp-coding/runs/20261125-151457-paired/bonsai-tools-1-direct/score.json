@@ -1,0 +1,53 @@
+{
+  "seconds": 9.905286958000033,
+  "primary_wire_seconds": 9.731989166000858,
+  "turns": [
+    {
+      "in": 1204,
+      "out": 148,
+      "reason": 116,
+      "stop": "tool_calls"
+    },
+    {
+      "in": 1388,
+      "out": 57,
+      "reason": 24,
+      "stop": "tool_calls"
+    },
+    {
+      "in": 1481,
+      "out": 132,
+      "reason": 99,
+      "stop": "tool_calls"
+    },
+    {
+      "in": 1648,
+      "out": 88,
+      "reason": 56,
+      "stop": "tool_calls"
+    },
+    {
+      "in": 1916,
+      "out": 154,
+      "reason": 134,
+      "stop": "stop"
+    }
+  ],
+  "wire_settings": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 8192,
+    "reasoning_effort": "minimal"
+  },
+  "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+  "case": "tools",
+  "rep": 1,
+  "arm": "direct",
+  "points": 2,
+  "total": 2,
+  "answer": "{\"ids\":[\"a1\",\"b9\",\"c4\"],\"minutes\":86}",
+  "prompt_sha256": "1832b5e90ae0d6e450a23cc18e2f468d0b283d9bb7059faa8d36210896070a6e"
+}

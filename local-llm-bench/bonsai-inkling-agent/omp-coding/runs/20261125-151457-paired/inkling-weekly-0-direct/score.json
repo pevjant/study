@@ -1,0 +1,29 @@
+{
+  "seconds": 16.149169290999453,
+  "primary_wire_seconds": 16.14915870799996,
+  "turns": [
+    {
+      "in": 164,
+      "out": 1227,
+      "reason": 1191,
+      "stop": "stop"
+    }
+  ],
+  "wire_settings": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    },
+    "store": false,
+    "max_completion_tokens": 8192,
+    "reasoning_effort": "minimal"
+  },
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "weekly",
+  "rep": 0,
+  "arm": "direct",
+  "points": 1,
+  "total": 1,
+  "answer": "{\"ids\":[\"K1\",\"M1\"],\"minutes\":80,\"deploy\":null}",
+  "prompt_sha256": "4e6b2c924f5421256e0542f8c234a7522aea21e497e4cd3dc1566ab43c01be74"
+}

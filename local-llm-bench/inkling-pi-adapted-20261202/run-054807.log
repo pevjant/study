@@ -1,0 +1,28 @@
+RESULT /Volumes/External HD/Workspace/localLLM/results/inkling-pi-adapted-20261202/runs/20261202-054807
+server BENCH_READY local/Inkling-2-Mini-pi-adapted-Q8_0
+BEGIN pi-adapted-r1-repair
+FINISH pi-adapted-r1-repair {'rc': 0, 'seconds': 26.22, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-Q8_0', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-adapted-r1-build
+FINISH pi-adapted-r1-build {'rc': 0, 'seconds': 90.54, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-Q8_0', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-adapted-r1-personal
+FINISH pi-adapted-r1-personal {'rc': 0, 'seconds': 23.74, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-pi-adapted-Q8_0', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-adapted-r1-repair
+FINISH omp-adapted-r1-repair {'rc': 0, 'seconds': 75.15, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-Q8_0', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-adapted-r1-build
+FINISH omp-adapted-r1-build {'rc': 0, 'seconds': 162.82, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-Q8_0', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-adapted-r1-personal
+FINISH omp-adapted-r1-personal {'rc': 0, 'seconds': 52.95, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-pi-adapted-Q8_0', 'initial_untouched': {'jira-export.json': True}}
+server BENCH_READY local/Inkling-2-Mini-Q8_0
+BEGIN pi-base-r1-repair
+FINISH pi-base-r1-repair {'rc': 0, 'seconds': 41.33, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-Q8_0', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN pi-base-r1-build
+FINISH pi-base-r1-build {'rc': 0, 'seconds': 203.85, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-Q8_0', 'initial_untouched': {'public_check.py': True}}
+BEGIN pi-base-r1-personal
+FINISH pi-base-r1-personal {'rc': 0, 'seconds': 56.25, 'harness': 'pi', 'model': 'local/Inkling-2-Mini-Q8_0', 'initial_untouched': {'jira-export.json': True}}
+BEGIN omp-base-r1-repair
+FINISH omp-base-r1-repair {'rc': 0, 'seconds': 52.33, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-Q8_0', 'initial_untouched': {'worklog.py': False, 'public_check.py': True}}
+BEGIN omp-base-r1-build
+FINISH omp-base-r1-build {'rc': 0, 'seconds': 97.23, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-Q8_0', 'initial_untouched': {'public_check.py': True}}
+BEGIN omp-base-r1-personal
+FINISH omp-base-r1-personal {'rc': 0, 'seconds': 31.1, 'harness': 'omp', 'model': 'local/Inkling-2-Mini-Q8_0', 'initial_untouched': {'jira-export.json': True}}
+COMPLETE /Volumes/External HD/Workspace/localLLM/results/inkling-pi-adapted-20261202/runs/20261202-054807

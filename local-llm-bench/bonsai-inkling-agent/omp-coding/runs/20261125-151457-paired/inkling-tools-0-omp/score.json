@@ -1,0 +1,133 @@
+{
+  "seconds": 7.545164625000325,
+  "primary_wire_seconds": 6.75767070800066,
+  "traffic": [
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 7429.317732208,
+      "end": 7433.202563541,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 7433.387389458,
+      "end": 7434.406937,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 7434.462078416,
+      "end": 7434.886068333,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ]
+    },
+    {
+      "primary": true,
+      "path": "/v1/chat/completions",
+      "start": 7434.9362075,
+      "end": 7436.365509416,
+      "tools": 6,
+      "settings": {
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        },
+        "store": false,
+        "max_completion_tokens": 8192,
+        "reasoning_effort": "minimal"
+      },
+      "roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool",
+        "assistant",
+        "tool"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "in": 7991,
+      "out": 45,
+      "reason": 7,
+      "stop": "toolUse"
+    },
+    {
+      "in": 8071,
+      "out": 72,
+      "reason": 35,
+      "stop": "toolUse"
+    },
+    {
+      "in": 8174,
+      "out": 34,
+      "reason": 0,
+      "stop": "toolUse"
+    },
+    {
+      "in": 8238,
+      "out": 91,
+      "reason": 56,
+      "stop": "stop"
+    }
+  ],
+  "rc": 0,
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "case": "tools",
+  "rep": 0,
+  "arm": "omp",
+  "points": 2,
+  "total": 2,
+  "answer": "{\"ids\":[\"a1\",\"b9\",\"c4\"],\"minutes\":86}",
+  "prompt_sha256": "1832b5e90ae0d6e450a23cc18e2f468d0b283d9bb7059faa8d36210896070a6e"
+}

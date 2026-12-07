@@ -1,0 +1,855 @@
+[
+  {
+    "started": 1793741062.69184,
+    "wall": 8.832937899998797,
+    "tokens": 110,
+    "e2e": 12.453387677503652,
+    "decode": 16.9,
+    "prompt_ms": 2288.3,
+    "prompt_tokens": 96,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"total\":37680}",
+    "response": {
+      "id": "chatcmpl-6ef762ad5e65468aac49b762",
+      "object": "chat.completion",
+      "created": 1793741062,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"total\":37680}",
+            "reasoning_content": "We need answer user's request. Need compute: 17 items * 2400 won = 40800. Apply 15% discount to total: 40800 * 0.85 = 34680. Add 3000 shipping = 37680. Return only JSON with integer key total. Need final only {\"total\":37680}. Ensure no extra.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 96,
+        "completion_tokens": 110,
+        "total_tokens": 206,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 96,
+        "prompt_ms": 2288.3,
+        "prompt_per_token_ms": 23.836,
+        "prompt_per_second": 42.0,
+        "predicted_n": 110,
+        "predicted_ms": 6524.6,
+        "predicted_per_token_ms": 59.315,
+        "predicted_per_second": 16.9,
+        "draft_n": 102,
+        "draft_n_accepted": 87
+      }
+    },
+    "pass": true,
+    "kind": "arithmetic",
+    "expected": {
+      "total": 37680
+    }
+  },
+  {
+    "started": 1793741071.5253196,
+    "wall": 17.808847799999057,
+    "tokens": 350,
+    "e2e": 19.653152406637926,
+    "decode": 21.7,
+    "prompt_ms": 1672.5,
+    "prompt_tokens": 106,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\n  \"a\": [[0, 7], [0, 7], [0, 7]],\n  \"b\": [[0, 7], [9, 7], [0, 7]]\n}",
+    "response": {
+      "id": "chatcmpl-d8bcc2f0fb1340d88b391407",
+      "object": "chat.completion",
+      "created": 1793741071,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"a\": [[0, 7], [0, 7], [0, 7]],\n  \"b\": [[0, 7], [9, 7], [0, 7]]\n}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON with keys a and b holding two lists. Need determine Python output.\n\nCode:\na=[[0]*2]*3; a[0][1]=7; b=[row[:] for row in a]; b[1][0]=9; print(a,b)\n\nImportant: [[0]*2]*3 creates list of 3 references to same inner list [0,0]. a[0][1]=7 modifies shared inner list, so a = [[0,7],[0,7],[0,7]]. b=[row[:] for row in a] creates shallow copies of each row, so b = [[0,7],[0,7],[0,7]] independent rows. b[1][0]=9 modifies second row only: b = [[0,7],[9,7],[0,7]]. a unchanged: [[0,7],[0,7],[0,7]]. print(a,b) would print [[0, 7], [0, 7], [0, 7]] [[0, 7], [9, 7], [0, 7]]. User asks Return only JSON with keys a and b holding the two lists. So final JSON: {\"a\": [[0,7],[0,7],[0,7]], \"b\": [[0,7],[9,7],[0,7]]}. Ensure only JSON no markdown.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 106,
+        "completion_tokens": 350,
+        "total_tokens": 456,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 106,
+        "prompt_ms": 1672.5,
+        "prompt_per_token_ms": 15.778,
+        "prompt_per_second": 63.4,
+        "predicted_n": 350,
+        "predicted_ms": 16121.4,
+        "predicted_per_token_ms": 46.061,
+        "predicted_per_second": 21.7,
+        "draft_n": 300,
+        "draft_n_accepted": 241
+      }
+    },
+    "pass": true,
+    "kind": "python_alias",
+    "expected": {
+      "a": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "b": [
+        [
+          0,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "started": 1793741089.334651,
+    "wall": 14.207729399997334,
+    "tokens": 315,
+    "e2e": 22.171030368868028,
+    "decode": 25.3,
+    "prompt_ms": 1759.6,
+    "prompt_tokens": 102,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\n  \"intervals\": [\n    [1, 6],\n    [8, 12],\n    [20, 21]\n  ],\n  \"total\": 10\n}",
+    "response": {
+      "id": "chatcmpl-f7515fe0714441e1af468301",
+      "object": "chat.completion",
+      "created": 1793741089,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"intervals\": [\n    [1, 6],\n    [8, 12],\n    [20, 21]\n  ],\n  \"total\": 10\n}",
+            "reasoning_content": "We need answer user: \"Merge overlapping or touching half-open intervals [8,10), [1,4), [3,6), [10,12), [20,21). Return only JSON with intervals as lists and total as union length.\"\n\nNeed produce final only JSON. Need compute merged intervals. Intervals half-open: [8,10), [1,4), [3,6), [10,12), [20,21). Sort: [1,4), [3,6) overlap/touch? overlap [3,4) yes merge to [1,6). [8,10) and [10,12) touch at 10, half-open but touching means merge? User says overlapping or touching, so merge [8,12). [20,21) separate. Union length: [1,6) length 5, [8,12) length 4, [20,21) length 1 total 10. JSON likely {\"intervals\":[[1,6],[8,12],[20,21]],\"total\":10}. Need only JSON no markdown. Ensure half-open maybe lists [start,end].\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 315,
+        "total_tokens": 417,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 102,
+        "prompt_ms": 1759.6,
+        "prompt_per_token_ms": 17.251,
+        "prompt_per_second": 58.0,
+        "predicted_n": 315,
+        "predicted_ms": 12428.7,
+        "predicted_per_token_ms": 39.456,
+        "predicted_per_second": 25.3,
+        "draft_n": 265,
+        "draft_n_accepted": 228
+      }
+    },
+    "pass": true,
+    "kind": "intervals",
+    "expected": {
+      "intervals": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          20,
+          21
+        ]
+      ],
+      "total": 10
+    }
+  },
+  {
+    "started": 1793741103.542903,
+    "wall": 6.509779699998035,
+    "tokens": 125,
+    "e2e": 19.201878674947746,
+    "decode": 26.1,
+    "prompt_ms": 1700.6,
+    "prompt_tokens": 89,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\n  \"order\": [\"D\", \"C\", \"B\", \"A\", \"E\"]\n}",
+    "response": {
+      "id": "chatcmpl-8eaa36b150a34c888ea28554",
+      "object": "chat.completion",
+      "created": 1793741103,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"order\": [\"D\", \"C\", \"B\", \"A\", \"E\"]\n}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON with order array names youngest to oldest. Let's parse: A older than B => B younger than A. C younger than B but older than D => D < C < B (youngest to oldest). E older than A => A < E. Combine: D < C < B < A < E. Return only JSON: {\"order\":[\"D\",\"C\",\"B\",\"A\",\"E\"]}. Ensure no extra text.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 89,
+        "completion_tokens": 125,
+        "total_tokens": 214,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 89,
+        "prompt_ms": 1700.6,
+        "prompt_per_token_ms": 19.108,
+        "prompt_per_second": 52.3,
+        "predicted_n": 125,
+        "predicted_ms": 4789.4,
+        "predicted_per_token_ms": 38.315,
+        "predicted_per_second": 26.1,
+        "draft_n": 119,
+        "draft_n_accepted": 90
+      }
+    },
+    "pass": true,
+    "kind": "logic",
+    "expected": {
+      "order": [
+        "D",
+        "C",
+        "B",
+        "A",
+        "E"
+      ]
+    }
+  },
+  {
+    "started": 1793741110.0532694,
+    "wall": 9.57925680000335,
+    "tokens": 194,
+    "e2e": 20.25209304336973,
+    "decode": 25.0,
+    "prompt_ms": 1810.3,
+    "prompt_tokens": 105,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"result\":[4,3,20,2]}",
+    "response": {
+      "id": "chatcmpl-a557458978a8440e90cf3dd3",
+      "object": "chat.completion",
+      "created": 1793741110,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"result\":[4,3,20,2]}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON with result as four integers in order. Need compute SQL aggregates for rows (id,amount): (1,10),(2,NULL),(3,0),(4,10). SELECT COUNT(*), COUNT(amount), SUM(amount), COUNT(DISTINCT amount).\n\nNeed consider SQL semantics. COUNT(*) counts all rows = 4. COUNT(amount) counts non-null amount values: rows 1,3,4 => 3. SUM(amount) ignores NULLs: 10+0+10=20. COUNT(DISTINCT amount) counts distinct non-null values: 10 and 0 => 2. So result [4,3,20,2]. Return only JSON. Could be {\"result\":[4,3,20,2]}. Ensure only JSON no extra.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 105,
+        "completion_tokens": 194,
+        "total_tokens": 299,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 105,
+        "prompt_ms": 1810.3,
+        "prompt_per_token_ms": 17.241,
+        "prompt_per_second": 58.0,
+        "predicted_n": 194,
+        "predicted_ms": 7745.8,
+        "predicted_per_token_ms": 39.927,
+        "predicted_per_second": 25.0,
+        "draft_n": 172,
+        "draft_n_accepted": 130
+      }
+    },
+    "pass": true,
+    "kind": "sql_null",
+    "expected": {
+      "result": [
+        4,
+        3,
+        20,
+        2
+      ]
+    }
+  },
+  {
+    "started": 1793741119.6331408,
+    "wall": 13.339483000003383,
+    "tokens": 268,
+    "e2e": 20.09073365136655,
+    "decode": 23.4,
+    "prompt_ms": 1867.1,
+    "prompt_tokens": 114,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\n  \"balance\": 115,\n  \"applied\": [\"a\", \"b\", \"c\", \"d\"]\n}",
+    "response": {
+      "id": "chatcmpl-d97b7a2e815f4d969df8ef04",
+      "object": "chat.completion",
+      "created": 1793741119,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"balance\": 115,\n  \"applied\": [\"a\", \"b\", \"c\", \"d\"]\n}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON. Need parse: Balance is 100. Process ordered events, deduplicating by id (first occurrence wins): a +30, b -20, a +30, c -5, b -99, d +10. Return only JSON with balance and applied (list of ids).\n\nNeed compute. Events ordered:\n1 a +30: id a first, apply +30 balance 130, applied [a]\n2 b -20: first b apply balance 110, applied [a,b]\n3 a +30: duplicate a ignore\n4 c -5: first apply balance 105, applied [a,b,c]\n5 b -99: duplicate b ignore (first occurrence wins, even different amount)\n6 d +10: first apply balance 115, applied [a,b,c,d]\nReturn JSON only: {\"balance\":115,\"applied\":[\"a\",\"b\",\"c\",\"d\"]}\nNeed ensure only JSON no markdown.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 268,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 114,
+        "prompt_ms": 1867.1,
+        "prompt_per_token_ms": 16.378,
+        "prompt_per_second": 61.1,
+        "predicted_n": 268,
+        "predicted_ms": 11459.8,
+        "predicted_per_token_ms": 42.76,
+        "predicted_per_second": 23.4,
+        "draft_n": 237,
+        "draft_n_accepted": 190
+      }
+    },
+    "pass": true,
+    "kind": "transactions",
+    "expected": {
+      "balance": 115,
+      "applied": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    }
+  },
+  {
+    "started": 1793741132.9731653,
+    "wall": 6.172672299995611,
+    "tokens": 92,
+    "e2e": 14.904403721555965,
+    "decode": 23.8,
+    "prompt_ms": 2282.2,
+    "prompt_tokens": 98,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}",
+    "response": {
+      "id": "chatcmpl-c20fbe2ba5ef45888e7504ae",
+      "object": "chat.completion",
+      "created": 1793741132,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON object. Input: {\"name\":\"\uc11c\uc6b8\",\"note\":\"\u6771\u4eac\",\"count\":\"007\",\"enabled\":false}. Keep name unchanged, convert count to integer, omit note, preserve enabled as boolean. Result: {\"name\":\"\uc11c\uc6b8\",\"count\":7,\"enabled\":false}. Need ensure only JSON object no markdown.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 98,
+        "completion_tokens": 92,
+        "total_tokens": 190,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 98,
+        "prompt_ms": 2282.2,
+        "prompt_per_token_ms": 23.288,
+        "prompt_per_second": 42.9,
+        "predicted_n": 92,
+        "predicted_ms": 3871.7,
+        "predicted_per_token_ms": 42.084,
+        "predicted_per_second": 23.8,
+        "draft_n": 79,
+        "draft_n_accepted": 67
+      }
+    },
+    "pass": true,
+    "kind": "unicode",
+    "expected": {
+      "name": "\uc11c\uc6b8",
+      "count": 7,
+      "enabled": false
+    }
+  },
+  {
+    "started": 1793741139.146443,
+    "wall": 7.646709200002078,
+    "tokens": 170,
+    "e2e": 22.23178566800393,
+    "decode": 29.2,
+    "prompt_ms": 1810.0,
+    "prompt_tokens": 96,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"mib\":192}",
+    "response": {
+      "id": "chatcmpl-b7a99c182b51447bac69598c",
+      "object": "chat.completion",
+      "created": 1793741139,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"mib\":192}",
+            "reasoning_content": "We need answer user's request. Need compute exact size in MiB. 131072 tokens * 1536 bytes/token = ? 131072 = 2^17. 1536 = 1.5*1024 = 3*512 = 3*2^9? 1536 = 3*512 = 3*2^9. Product = 3*2^26 bytes. MiB = 2^20 bytes. Size = 3*2^6 = 192 MiB. Return only JSON with mib as number. Need final only {\"mib\":192}. Ensure no extra.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 96,
+        "completion_tokens": 170,
+        "total_tokens": 266,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 96,
+        "prompt_ms": 1810.0,
+        "prompt_per_token_ms": 18.854,
+        "prompt_per_second": 53.0,
+        "predicted_n": 170,
+        "predicted_ms": 5820.7,
+        "predicted_per_token_ms": 34.239,
+        "predicted_per_second": 29.2,
+        "draft_n": 155,
+        "draft_n_accepted": 125
+      }
+    },
+    "pass": true,
+    "kind": "units",
+    "expected": {
+      "mib": 192
+    }
+  },
+  {
+    "started": 1793741146.7937455,
+    "wall": 11.707452499998908,
+    "tokens": 223,
+    "e2e": 19.047696328472895,
+    "decode": 22.6,
+    "prompt_ms": 1841.1,
+    "prompt_tokens": 108,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"order\":[\"check_caller_permission\",\"clear_calling_identity\",\"privileged_work\",\"restore_in_finally\"]}",
+    "response": {
+      "id": "chatcmpl-b280096d9c774b55ba2e9c55",
+      "object": "chat.completion",
+      "created": 1793741146,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"order\":[\"check_caller_permission\",\"clear_calling_identity\",\"privileged_work\",\"restore_in_finally\"]}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"order\":[...]} using exact labels in safe order. Need think about Android synchronous Binder transaction, service must authorize original caller and clear identity for privileged internal work. Labels: restore_in_finally, check_caller_permission, clear_calling_identity, privileged_work. Need safe order.\n\nWe need infer correct order. In Android Binder, synchronous transaction: service receives call, should check caller permission before clearing identity? Then clear calling identity (Binder.clearCallingIdentity) to do privileged internal work, then restore identity in finally. So order: check_caller_permission, clear_calling_identity, privileged_work, restore_in_finally. But maybe restore_in_finally should be after privileged_work? The label restore_in_finally likely means restore identity in finally block, so after privileged_work. Safe order: check_caller_permission, clear_calling_identity, privileged_work, restore_in_finally. Need only JSON. Ensure exact labels.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 108,
+        "completion_tokens": 223,
+        "total_tokens": 331,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 108,
+        "prompt_ms": 1841.1,
+        "prompt_per_token_ms": 17.047,
+        "prompt_per_second": 58.7,
+        "predicted_n": 223,
+        "predicted_ms": 9854.5,
+        "predicted_per_token_ms": 44.191,
+        "predicted_per_second": 22.6,
+        "draft_n": 150,
+        "draft_n_accepted": 127
+      }
+    },
+    "pass": true,
+    "kind": "binder-identity",
+    "expected": {
+      "order": [
+        "check_caller_permission",
+        "clear_calling_identity",
+        "privileged_work",
+        "restore_in_finally"
+      ]
+    }
+  },
+  {
+    "started": 1793741158.5017955,
+    "wall": 11.920969199993124,
+    "tokens": 257,
+    "e2e": 21.55864977825362,
+    "decode": 25.5,
+    "prompt_ms": 1805.4,
+    "prompt_tokens": 109,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"deadlock_risk\": true, \"release_before_remote_call\": true}",
+    "response": {
+      "id": "chatcmpl-70829d323e2546be9047dd68",
+      "object": "chat.completion",
+      "created": 1793741158,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"deadlock_risk\": true, \"release_before_remote_call\": true}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON. Need understand prompt: \"Two Android Binder services A and B call each other synchronously. A holds mutex M while calling B; B calls back into A and needs M. Return only JSON {\"deadlock_risk\": boolean, \"release_before_remote_call\": boolean} for this design and its safe fix.\"\n\nWe need infer values. Design: A holds mutex M while calling B synchronously; B calls back into A and needs M. This is classic deadlock risk true. Safe fix: release mutex before remote call, so release_before_remote_call true? The JSON fields likely for this design and its safe fix? Need return only JSON {\"deadlock_risk\": boolean, \"release_before_remote_call\": boolean}. Maybe deadlock_risk true, release_before_remote_call true (safe fix requires release before remote call). But wording: \"for this design and its safe fix.\" Could mean output for design: deadlock_risk true; for safe fix: release_before_remote_call true. So {\"deadlock_risk\": true, \"release_before_remote_call\": true}. Need only JSON no markdown. Ensure valid JSON.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 109,
+        "completion_tokens": 257,
+        "total_tokens": 366,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 109,
+        "prompt_ms": 1805.4,
+        "prompt_per_token_ms": 16.563,
+        "prompt_per_second": 60.4,
+        "predicted_n": 257,
+        "predicted_ms": 10093.0,
+        "predicted_per_token_ms": 39.272,
+        "predicted_per_second": 25.5,
+        "draft_n": 204,
+        "draft_n_accepted": 166
+      }
+    },
+    "pass": true,
+    "kind": "binder-deadlock",
+    "expected": {
+      "deadlock_risk": true,
+      "release_before_remote_call": true
+    }
+  },
+  {
+    "started": 1793741170.423379,
+    "wall": 6.706178100001125,
+    "tokens": 117,
+    "e2e": 17.446598980122577,
+    "decode": 24.1,
+    "prompt_ms": 1825.3,
+    "prompt_tokens": 95,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"a\":[1,2,3],\"c\":[1,2]}",
+    "response": {
+      "id": "chatcmpl-1d0638b907884e128de3b614",
+      "object": "chat.completion",
+      "created": 1793741170,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"a\":[1,2,3],\"c\":[1,2]}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"a\":[...],\"c\":[...]} with final values. Need reason Kotlin: val a=mutableListOf(1,2); val b=a; val c=a.toList(); b.add(3). a and b same mutable list. c is copy at time before add, so c [1,2]. After b.add(3), a [1,2,3]. Return only JSON. Ensure no extra text.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 95,
+        "completion_tokens": 117,
+        "total_tokens": 212,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 95,
+        "prompt_ms": 1825.3,
+        "prompt_per_token_ms": 19.214,
+        "prompt_per_second": 52.0,
+        "predicted_n": 117,
+        "predicted_ms": 4859.9,
+        "predicted_per_token_ms": 41.538,
+        "predicted_per_second": 24.1,
+        "draft_n": 100,
+        "draft_n_accepted": 75
+      }
+    },
+    "pass": true,
+    "kind": "kotlin-alias",
+    "expected": {
+      "a": [
+        1,
+        2,
+        3
+      ],
+      "c": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "started": 1793741177.130253,
+    "wall": 8.23319900000206,
+    "tokens": 164,
+    "e2e": 19.919353340051536,
+    "decode": 25.0,
+    "prompt_ms": 1677.0,
+    "prompt_tokens": 86,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"b\":-2147483648,\"c\":2147483648}",
+    "response": {
+      "id": "chatcmpl-2545db416f604fe688538445",
+      "object": "chat.completion",
+      "created": 1793741177,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"b\":-2147483648,\"c\":2147483648}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"b\":number,\"c\":number}. Need compute Java: int a=Integer.MAX_VALUE; int b=a+1; long c=(long)a+1;\nJava int overflow wraps two's complement. Integer.MAX_VALUE = 2147483647. a+1 as int overflows to Integer.MIN_VALUE = -2147483648. c: cast a to long then +1 => 2147483648. JSON numbers can include negative and large. Return only JSON. Ensure no extra text.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 164,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 86,
+        "prompt_ms": 1677.0,
+        "prompt_per_token_ms": 19.5,
+        "prompt_per_second": 51.3,
+        "predicted_n": 164,
+        "predicted_ms": 6552.8,
+        "predicted_per_token_ms": 39.956,
+        "predicted_per_second": 25.0,
+        "draft_n": 130,
+        "draft_n_accepted": 111
+      }
+    },
+    "pass": true,
+    "kind": "java-overflow",
+    "expected": {
+      "b": -2147483648,
+      "c": 2147483648
+    }
+  },
+  {
+    "started": 1793741185.3641791,
+    "wall": 6.259573999996064,
+    "tokens": 115,
+    "e2e": 18.3718572541953,
+    "decode": 25.5,
+    "prompt_ms": 1722.7,
+    "prompt_tokens": 95,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"compiles\":false,\"reason\":\"moved_value\"}",
+    "response": {
+      "id": "chatcmpl-26ad97c7499a41e6a6f1dbe7",
+      "object": "chat.completion",
+      "created": 1793741185,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"compiles\":false,\"reason\":\"moved_value\"}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"compiles\":boolean,\"reason\":\"moved_value\"}. Need determine Rust code: let s=String::from(\"hi\"); let t=s; println!(\"{}\",s); Does this compile without cloning or borrowing? In Rust, String moved to t, s no longer valid. println!(\"{}\", s) uses s after move, compile error. So compiles false. reason exactly \"moved_value\". Need output only JSON. Ensure boolean lowercase false.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 95,
+        "completion_tokens": 115,
+        "total_tokens": 210,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 95,
+        "prompt_ms": 1722.7,
+        "prompt_per_token_ms": 18.134,
+        "prompt_per_second": 55.1,
+        "predicted_n": 115,
+        "predicted_ms": 4509.9,
+        "predicted_per_token_ms": 39.217,
+        "predicted_per_second": 25.5,
+        "draft_n": 79,
+        "draft_n_accepted": 67
+      }
+    },
+    "pass": true,
+    "kind": "rust-ownership",
+    "expected": {
+      "compiles": false,
+      "reason": "moved_value"
+    }
+  },
+  {
+    "started": 1793741191.6244009,
+    "wall": 6.258724799998163,
+    "tokens": 118,
+    "e2e": 18.85368086483602,
+    "decode": 25.8,
+    "prompt_ms": 1671.8,
+    "prompt_tokens": 91,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"a\":[7,2],\"c\":[1,2]}",
+    "response": {
+      "id": "chatcmpl-86d9ced8974b4317b6004193",
+      "object": "chat.completion",
+      "created": 1793741191,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"a\":[7,2],\"c\":[1,2]}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON. Need reason: Java int[] a={1,2}; int[] b=a; int[] c=a.clone(); b[0]=7; Since b references same array as a, modifying b[0] changes a[0] to 7. c is clone made before modification, so c remains [1,2]. Return only JSON {\"a\":[7,2],\"c\":[1,2]}. Ensure no extra text.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 91,
+        "completion_tokens": 118,
+        "total_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 91,
+        "prompt_ms": 1671.8,
+        "prompt_per_token_ms": 18.371,
+        "prompt_per_second": 54.4,
+        "predicted_n": 118,
+        "predicted_ms": 4567.2,
+        "predicted_per_token_ms": 38.705,
+        "predicted_per_second": 25.8,
+        "draft_n": 107,
+        "draft_n_accepted": 84
+      }
+    },
+    "pass": true,
+    "kind": "java-reference",
+    "expected": {
+      "a": [
+        7,
+        2
+      ],
+      "c": [
+        1,
+        2
+      ]
+    }
+  }
+]

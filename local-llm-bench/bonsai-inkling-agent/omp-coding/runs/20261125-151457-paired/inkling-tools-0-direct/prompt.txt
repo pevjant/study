@@ -1,0 +1,1 @@
+모의 원장이다. bash 도구로 `python3 page.py start`를 실행하고 출력 next를 사용해 end까지 진행하라. 소스·파일 읽기 금지. 각 페이지를 반드시 호출하라. 답은 JSON 객체 {"ids":[페이지의 id들 순서대로],"minutes":합계}만 출력하라.

@@ -1,0 +1,36 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "text": "",
+ "gold": {
+  "a_pallets": 75,
+  "a_aisle": "blue",
+  "k_pallets": 87,
+  "k_aisle": "red",
+  "difference": 12
+ },
+ "fields": {
+  "a_pallets": false,
+  "a_aisle": false,
+  "k_pallets": false,
+  "k_aisle": false,
+  "difference": false
+ },
+ "usage": {
+  "prompt_tokens": 32063,
+  "completion_tokens": 240,
+  "total_tokens": 32303,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 0,
+   "state_source": null,
+   "lost_state": false
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 238
+  },
+  "seconds": 28.87267508299999,
+  "ttft": 25.841093333000003,
+  "finish": "length"
+ },
+ "sha256": "0b4a0dfb60098b9358a244f49d71c90a700c8ed37742d884658779d4b373f201"
+}

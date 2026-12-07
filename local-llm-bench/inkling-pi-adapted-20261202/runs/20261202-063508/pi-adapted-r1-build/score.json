@@ -1,0 +1,167 @@
+{
+  "rc": 0,
+  "seconds": 84.26,
+  "harness": "pi",
+  "model": "local/Inkling-2-Mini-pi-adapted-Q8_0",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 6,
+    "message_start": 13,
+    "message_end": 13,
+    "message_update": 5692,
+    "tool_execution_start": 5,
+    "tool_execution_update": 11,
+    "tool_execution_end": 5,
+    "turn_end": 6,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-pi-adapted-Q8_0"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "bash",
+    "write",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "ls -la && cat public_check.py 2>/dev/null",
+    "cat public_check.py && python3 --version",
+    "python3 public_check.py"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: missing dependency id: 'x' for job 'a'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: circular dependency involving 'a'"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: circular dependency involving 'a'"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be an integer >= 1"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

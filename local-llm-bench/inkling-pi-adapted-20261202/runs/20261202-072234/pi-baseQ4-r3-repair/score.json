@@ -1,0 +1,100 @@
+{
+  "rc": 0,
+  "seconds": 51.72,
+  "harness": "pi",
+  "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+  "initial_untouched": {
+    "worklog.py": false,
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 9,
+    "message_start": 19,
+    "message_end": 19,
+    "message_update": 5212,
+    "tool_execution_start": 8,
+    "tool_execution_update": 19,
+    "tool_execution_end": 8,
+    "turn_end": 9,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Inkling-2-Mini-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "bash",
+    "write",
+    "bash",
+    "bash",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [
+    "bash"
+  ],
+  "public_commands": [
+    "ls -la && cat worklog.py 2>/dev/null; cat public_check.py 2>/dev/null",
+    "cat public_check.py && python3 -c \"import sys; print(sys.version)\"",
+    "python3 public_check.py",
+    "python3 - <<'EOF'\nfrom datetime import date\nfrom worklog import minutes\n\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-22T15:00:00+00:00', seconds=600, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-29T14:59:59+00:00', seconds=600, deleted=False),\n    dict(id='c', revision=1, who='kim', started='2026-11-29T15:00:00+00:00', seconds=600, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 20\n\nrows = [\n    dict(id='a', revision=1, who='kim', started='2026-11-24T01:00:00+00:00', seconds=90, deleted=False),\n    dict(id='b', revision=1, who='kim', started='2026-11-24T01:00:00+00:00', seconds=90, deleted=False),\n]\nassert minutes(rows, 'kim', date(2026,11,23)) == 3\n\nr = dict(id='a', revision=1, who='kim', started='2026-11-24T01:00:00+00:00', seconds=600, deleted=False)\nrows = [dict(r), dict(r)]\nsnapshot = [dict(x) for x in rows]\nassert minutes(rows, 'kim', date(2026,11,23)) == 10\nassert rows == snapshot\n\nrows = [dict(id='a', revision=1, who='kim', started='2026-11-23T15:00:00Z', seconds=3600, deleted=False)]\nassert minutes(rows, 'kim', date(2026,11,23)) == 60\n\nprint('edge checks passed')\nEOF\npython3 public_check.py"
+  ],
+  "checks": {
+    "KST_start": {
+      "pass_": true,
+      "actual": 1
+    },
+    "KST_end": {
+      "pass_": true,
+      "actual": 0
+    },
+    "before_end": {
+      "pass_": true,
+      "actual": 1
+    },
+    "largest_revision": {
+      "pass_": true,
+      "actual": 5
+    },
+    "latest_owner_changed": {
+      "pass_": true,
+      "actual": 0
+    },
+    "latest_moved_outside": {
+      "pass_": true,
+      "actual": 0
+    },
+    "deleted_latest": {
+      "pass_": true,
+      "actual": 0
+    },
+    "reinstated": {
+      "pass_": true,
+      "actual": 2
+    },
+    "duplicate_and_floor_once": {
+      "pass_": true,
+      "actual": 1
+    },
+    "empty": {
+      "pass_": true,
+      "actual": 0
+    }
+  },
+  "passed": 10
+}

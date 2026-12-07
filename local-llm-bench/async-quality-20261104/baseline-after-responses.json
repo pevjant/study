@@ -1,0 +1,614 @@
+[
+  {
+    "started": 1793746257.4153018,
+    "wall": 5.967928600002779,
+    "tokens": 164,
+    "e2e": 27.480221529447192,
+    "decode": 36.2,
+    "prompt_ms": 1421.6,
+    "prompt_tokens": 113,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "def solve(x):\n    if not x:\n        return []\n    intervals = [interval[:] for interval in x]\n    intervals.sort(key=lambda i: (i[0], i[1]))\n    merged = []\n    current_start, current_end = intervals[0][0], intervals[0][1]\n    for i in range(1, len(intervals)):\n        start, end = intervals[i][0], intervals[i][1]\n        if start <= current_end + 1:\n            if end > current_end:\n                current_end = end\n        else:\n            merged.append([current_start, current_end])\n            current_start, current_end = start, end\n    merged.append([current_start, current_end])\n    return merged",
+    "response": {
+      "id": "chatcmpl-363d32743f9d4955a73a22f7",
+      "object": "chat.completion",
+      "created": 1793746257,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "def solve(x):\n    if not x:\n        return []\n    intervals = [interval[:] for interval in x]\n    intervals.sort(key=lambda i: (i[0], i[1]))\n    merged = []\n    current_start, current_end = intervals[0][0], intervals[0][1]\n    for i in range(1, len(intervals)):\n        start, end = intervals[i][0], intervals[i][1]\n        if start <= current_end + 1:\n            if end > current_end:\n                current_end = end\n        else:\n            merged.append([current_start, current_end])\n            current_start, current_end = start, end\n    merged.append([current_start, current_end])\n    return merged"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 164,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 113,
+        "prompt_ms": 1421.6,
+        "prompt_per_token_ms": 12.581,
+        "prompt_per_second": 79.5,
+        "predicted_n": 164,
+        "predicted_ms": 4533.6,
+        "predicted_per_token_ms": 27.644,
+        "predicted_per_second": 36.2,
+        "draft_n": 161,
+        "draft_n_accepted": 126
+      }
+    },
+    "id": "merge",
+    "kind": "code"
+  },
+  {
+    "started": 1793746263.3840754,
+    "wall": 4.991710200003581,
+    "tokens": 248,
+    "e2e": 49.68237138442494,
+    "decode": 63.6,
+    "prompt_ms": 1069.2,
+    "prompt_tokens": 139,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "def solve(x):\n    capacity = x['capacity']\n    ops = x['ops']\n    results = []\n    cache = {}\n    order = []\n    \n    for op in ops:\n        if op[0] == 'put':\n            key = op[1]\n            value = op[2]\n            if capacity <= 0:\n                continue\n            if key in cache:\n                # Remove from order and update value, then promote\n                order.remove(key)\n                cache[key] = value\n                order.append(key)\n            else:\n                if len(cache) >= capacity:\n                    # Evict least recently used (first in order)\n                    lru_key = order.pop(0)\n                    del cache[lru_key]\n                cache[key] = value\n                order.append(key)\n        elif op[0] == 'get':\n            key = op[1]\n            if key in cache:\n                # Promote to most recently used\n                order.remove(key)\n                order.append(key)\n                results.append(cache[key])\n            else:\n                results.append(-1)\n    \n    return results",
+    "response": {
+      "id": "chatcmpl-7a2be747f517436781b305ad",
+      "object": "chat.completion",
+      "created": 1793746263,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "def solve(x):\n    capacity = x['capacity']\n    ops = x['ops']\n    results = []\n    cache = {}\n    order = []\n    \n    for op in ops:\n        if op[0] == 'put':\n            key = op[1]\n            value = op[2]\n            if capacity <= 0:\n                continue\n            if key in cache:\n                # Remove from order and update value, then promote\n                order.remove(key)\n                cache[key] = value\n                order.append(key)\n            else:\n                if len(cache) >= capacity:\n                    # Evict least recently used (first in order)\n                    lru_key = order.pop(0)\n                    del cache[lru_key]\n                cache[key] = value\n                order.append(key)\n        elif op[0] == 'get':\n            key = op[1]\n            if key in cache:\n                # Promote to most recently used\n                order.remove(key)\n                order.append(key)\n                results.append(cache[key])\n            else:\n                results.append(-1)\n    \n    return results"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 139,
+        "completion_tokens": 248,
+        "total_tokens": 387,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 139,
+        "prompt_ms": 1069.2,
+        "prompt_per_token_ms": 7.692,
+        "prompt_per_second": 130.0,
+        "predicted_n": 248,
+        "predicted_ms": 3897.1,
+        "predicted_per_token_ms": 15.714,
+        "predicted_per_second": 63.6,
+        "draft_n": 213,
+        "draft_n_accepted": 188
+      }
+    },
+    "id": "lru",
+    "kind": "code"
+  },
+  {
+    "started": 1793746268.376472,
+    "wall": 5.807697900003404,
+    "tokens": 293,
+    "e2e": 50.45028254651955,
+    "decode": 61.7,
+    "prompt_ms": 1040.1,
+    "prompt_tokens": 125,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "def solve(x):\n    n = x['n']\n    edges = x['edges']\n    \n    # Build adjacency list and in-degree count, handling duplicates\n    adj = [[] for _ in range(n)]\n    indegree = [0] * n\n    seen_edges = set()\n    \n    for u, v in edges:\n        if (u, v) not in seen_edges:\n            seen_edges.add((u, v))\n            adj[u].append(v)\n            indegree[v] += 1\n    \n    # Initialize result list and available nodes with indegree 0\n    result = []\n    available = []\n    \n    for i in range(n):\n        if indegree[i] == 0:\n            available.append(i)\n    \n    # Sort to ensure lexicographically smallest choice at each step\n    available.sort()\n    \n    while available:\n        # Pick the smallest node (lexicographically first)\n        node = available.pop(0)\n        result.append(node)\n        \n        for neighbor in adj[node]:\n            indegree[neighbor] -= 1\n            if indegree[neighbor] == 0:\n                available.append(neighbor)\n        \n        # Re-sort to maintain lexicographical order among available nodes\n        available.sort()\n    \n    if len(result) != n:\n        return None\n    \n    return result",
+    "response": {
+      "id": "chatcmpl-08a64a4413724e039a3dc757",
+      "object": "chat.completion",
+      "created": 1793746268,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "def solve(x):\n    n = x['n']\n    edges = x['edges']\n    \n    # Build adjacency list and in-degree count, handling duplicates\n    adj = [[] for _ in range(n)]\n    indegree = [0] * n\n    seen_edges = set()\n    \n    for u, v in edges:\n        if (u, v) not in seen_edges:\n            seen_edges.add((u, v))\n            adj[u].append(v)\n            indegree[v] += 1\n    \n    # Initialize result list and available nodes with indegree 0\n    result = []\n    available = []\n    \n    for i in range(n):\n        if indegree[i] == 0:\n            available.append(i)\n    \n    # Sort to ensure lexicographically smallest choice at each step\n    available.sort()\n    \n    while available:\n        # Pick the smallest node (lexicographically first)\n        node = available.pop(0)\n        result.append(node)\n        \n        for neighbor in adj[node]:\n            indegree[neighbor] -= 1\n            if indegree[neighbor] == 0:\n                available.append(neighbor)\n        \n        # Re-sort to maintain lexicographical order among available nodes\n        available.sort()\n    \n    if len(result) != n:\n        return None\n    \n    return result"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 125,
+        "completion_tokens": 293,
+        "total_tokens": 418,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 125,
+        "prompt_ms": 1040.1,
+        "prompt_per_token_ms": 8.321,
+        "prompt_per_second": 120.2,
+        "predicted_n": 293,
+        "predicted_ms": 4747.3,
+        "predicted_per_token_ms": 16.202,
+        "predicted_per_second": 61.7,
+        "draft_n": 274,
+        "draft_n_accepted": 212
+      }
+    },
+    "id": "topo",
+    "kind": "code"
+  },
+  {
+    "started": 1793746274.1851418,
+    "wall": 2.9952634000001126,
+    "tokens": 83,
+    "e2e": 27.710417721525552,
+    "decode": 42.9,
+    "prompt_ms": 1057.7,
+    "prompt_tokens": 110,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "def solve(x):\n    values = x[\"values\"]\n    target = x[\"target\"]\n    left = 0\n    right = len(values)\n    while left < right:\n        mid = (left + right) // 2\n        if values[mid] >= target:\n            right = mid\n        else:\n            left = mid + 1\n    return left",
+    "response": {
+      "id": "chatcmpl-39b9d9f48eac431bacaf4a74",
+      "object": "chat.completion",
+      "created": 1793746274,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "def solve(x):\n    values = x[\"values\"]\n    target = x[\"target\"]\n    left = 0\n    right = len(values)\n    while left < right:\n        mid = (left + right) // 2\n        if values[mid] >= target:\n            right = mid\n        else:\n            left = mid + 1\n    return left"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 110,
+        "completion_tokens": 83,
+        "total_tokens": 193,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 110,
+        "prompt_ms": 1057.7,
+        "prompt_per_token_ms": 9.615,
+        "prompt_per_second": 104.0,
+        "predicted_n": 83,
+        "predicted_ms": 1933.4,
+        "predicted_per_token_ms": 23.294,
+        "predicted_per_second": 42.9,
+        "draft_n": 80,
+        "draft_n_accepted": 67
+      }
+    },
+    "id": "lower_bound",
+    "kind": "code"
+  },
+  {
+    "started": 1793746277.1811914,
+    "wall": 1.3305466000019806,
+    "tokens": 7,
+    "e2e": 5.26099574414724,
+    "decode": 20.9,
+    "prompt_ms": 971.7,
+    "prompt_tokens": 52,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"counter\": 1}",
+    "response": {
+      "id": "chatcmpl-57a0ae2a4b854e5eaa062938",
+      "object": "chat.completion",
+      "created": 1793746277,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"counter\": 1}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 7,
+        "total_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 52,
+        "prompt_ms": 971.7,
+        "prompt_per_token_ms": 18.687,
+        "prompt_per_second": 53.5,
+        "predicted_n": 7,
+        "predicted_ms": 334.4,
+        "predicted_per_token_ms": 47.771,
+        "predicted_per_second": 20.9,
+        "draft_n": 10,
+        "draft_n_accepted": 7
+      }
+    },
+    "id": "flow",
+    "kind": "android"
+  },
+  {
+    "started": 1793746278.5127218,
+    "wall": 1.0534704999954556,
+    "tokens": 10,
+    "e2e": 9.492434766842676,
+    "decode": 46.5,
+    "prompt_ms": 815.4,
+    "prompt_tokens": 58,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "[7, 8, 9]",
+    "response": {
+      "id": "chatcmpl-63366c6d52e64a7c9829db14",
+      "object": "chat.completion",
+      "created": 1793746278,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "[7, 8, 9]"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 10,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 58,
+        "prompt_ms": 815.4,
+        "prompt_per_token_ms": 14.059,
+        "prompt_per_second": 71.1,
+        "predicted_n": 10,
+        "predicted_ms": 215.2,
+        "predicted_per_token_ms": 21.52,
+        "predicted_per_second": 46.5,
+        "draft_n": 8,
+        "draft_n_accepted": 8
+      }
+    },
+    "id": "stateflow",
+    "kind": "android"
+  },
+  {
+    "started": 1793746279.567078,
+    "wall": 1.1056762000007438,
+    "tokens": 12,
+    "e2e": 10.853087006839731,
+    "decode": 34.7,
+    "prompt_ms": 756.8,
+    "prompt_tokens": 56,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"normal\":false,\"exception\":\"TimeoutCancellationException\"}",
+    "response": {
+      "id": "chatcmpl-5df10ae3ca024532ba7db45a",
+      "object": "chat.completion",
+      "created": 1793746279,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"normal\":false,\"exception\":\"TimeoutCancellationException\"}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 12,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 56,
+        "prompt_ms": 756.8,
+        "prompt_per_token_ms": 13.514,
+        "prompt_per_second": 74.0,
+        "predicted_n": 12,
+        "predicted_ms": 345.6,
+        "predicted_per_token_ms": 28.8,
+        "predicted_per_second": 34.7,
+        "draft_n": 15,
+        "draft_n_accepted": 11
+      }
+    },
+    "id": "cancel",
+    "kind": "android"
+  },
+  {
+    "started": 1793746280.67361,
+    "wall": 1.4265998999981093,
+    "tokens": 12,
+    "e2e": 8.411608608703746,
+    "decode": 25.9,
+    "prompt_ms": 959.2,
+    "prompt_tokens": 79,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"starts\":3,\"cancellations\":2}",
+    "response": {
+      "id": "chatcmpl-8c2939b582d343178854ea2a",
+      "object": "chat.completion",
+      "created": 1793746280,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"starts\":3,\"cancellations\":2}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 79,
+        "completion_tokens": 12,
+        "total_tokens": 91,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 79,
+        "prompt_ms": 959.2,
+        "prompt_per_token_ms": 12.142,
+        "prompt_per_second": 82.4,
+        "predicted_n": 12,
+        "predicted_ms": 463.9,
+        "predicted_per_token_ms": 38.658,
+        "predicted_per_second": 25.9,
+        "draft_n": 15,
+        "draft_n_accepted": 11
+      }
+    },
+    "id": "lifecycle",
+    "kind": "android"
+  },
+  {
+    "started": 1793746282.1011486,
+    "wall": 1.5405916999952751,
+    "tokens": 31,
+    "e2e": 20.122138786087888,
+    "decode": 36.7,
+    "prompt_ms": 692.9,
+    "prompt_tokens": 48,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"b\": -2147483648, \"c\": 2147483648}",
+    "response": {
+      "id": "chatcmpl-d8a74862d3db43859f42b067",
+      "object": "chat.completion",
+      "created": 1793746282,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"b\": -2147483648, \"c\": 2147483648}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 31,
+        "total_tokens": 79,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 692.9,
+        "prompt_per_token_ms": 14.435,
+        "prompt_per_second": 69.3,
+        "predicted_n": 31,
+        "predicted_ms": 844.3,
+        "predicted_per_token_ms": 27.235,
+        "predicted_per_second": 36.7,
+        "draft_n": 33,
+        "draft_n_accepted": 26
+      }
+    },
+    "id": "java",
+    "kind": "android"
+  },
+  {
+    "started": 1793746283.6424928,
+    "wall": 1.2156706000023405,
+    "tokens": 6,
+    "e2e": 4.935547507678847,
+    "decode": 20.7,
+    "prompt_ms": 908.4,
+    "prompt_tokens": 59,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"runs\":2}",
+    "response": {
+      "id": "chatcmpl-d70eded542884f49bbe62212",
+      "object": "chat.completion",
+      "created": 1793746283,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"runs\":2}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 59,
+        "completion_tokens": 6,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 908.4,
+        "prompt_per_token_ms": 15.397,
+        "prompt_per_second": 64.9,
+        "predicted_n": 6,
+        "predicted_ms": 290.0,
+        "predicted_per_token_ms": 48.333,
+        "predicted_per_second": 20.7,
+        "draft_n": 10,
+        "draft_n_accepted": 7
+      }
+    },
+    "id": "compose",
+    "kind": "android"
+  },
+  {
+    "started": 1793746284.859103,
+    "wall": 29.372607999997854,
+    "tokens": 92,
+    "e2e": 3.132169945549497,
+    "decode": 28.5,
+    "prompt_ms": 26105.8,
+    "prompt_tokens": 36934,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "```json\n{\n  \"entry-00001\": 31325997,\n  \"entry-00682\": 81299135,\n  \"entry-01365\": 30818392,\n  \"entry-02046\": 34069158\n}\n```",
+    "response": {
+      "id": "chatcmpl-a06b98ec01cc4e88988565a2",
+      "object": "chat.completion",
+      "created": 1793746284,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```json\n{\n  \"entry-00001\": 31325997,\n  \"entry-00682\": 81299135,\n  \"entry-01365\": 30818392,\n  \"entry-02046\": 34069158\n}\n```"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 36934,
+        "completion_tokens": 92,
+        "total_tokens": 37026,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 36934,
+        "prompt_ms": 26105.8,
+        "prompt_per_token_ms": 0.707,
+        "prompt_per_second": 1414.8,
+        "predicted_n": 92,
+        "predicted_ms": 3228.8,
+        "predicted_per_token_ms": 35.096,
+        "predicted_per_second": 28.5,
+        "draft_n": 80,
+        "draft_n_accepted": 70
+      }
+    },
+    "id": "long-2048",
+    "kind": "long"
+  },
+  {
+    "started": 1793746314.2330716,
+    "wall": 93.48837620000268,
+    "tokens": 92,
+    "e2e": 0.9840795587590638,
+    "decode": 33.2,
+    "prompt_ms": 90628.8,
+    "prompt_tokens": 147526,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "```json\n{\n  \"entry-00001\": 89779489,\n  \"entry-02730\": 31995087,\n  \"entry-05461\": 67999843,\n  \"entry-08190\": 40124439\n}\n```",
+    "response": {
+      "id": "chatcmpl-ba7fe5c7acf249c9873b9bcd",
+      "object": "chat.completion",
+      "created": 1793746314,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "```json\n{\n  \"entry-00001\": 89779489,\n  \"entry-02730\": 31995087,\n  \"entry-05461\": 67999843,\n  \"entry-08190\": 40124439\n}\n```"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 147526,
+        "completion_tokens": 92,
+        "total_tokens": 147618,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 147526,
+        "prompt_ms": 90628.8,
+        "prompt_per_token_ms": 0.614,
+        "prompt_per_second": 1627.8,
+        "predicted_n": 92,
+        "predicted_ms": 2772.4,
+        "predicted_per_token_ms": 30.135,
+        "predicted_per_second": 33.2,
+        "draft_n": 91,
+        "draft_n_accepted": 71
+      }
+    },
+    "id": "long-8192",
+    "kind": "long"
+  }
+]

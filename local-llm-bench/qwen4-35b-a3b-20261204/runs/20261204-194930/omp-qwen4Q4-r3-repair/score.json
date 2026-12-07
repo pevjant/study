@@ -1,0 +1,88 @@
+{
+  "rc": 0,
+  "seconds": 26.05,
+  "harness": "omp",
+  "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+  "initial_untouched": {
+    "worklog.py": false,
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 5,
+    "message_start": 12,
+    "message_end": 12,
+    "message_update": 3080,
+    "tool_execution_start": 6,
+    "tool_execution_end": 6,
+    "turn_end": 5,
+    "tool_execution_update": 6,
+    "agent_end": 1
+  },
+  "selected": [
+    "splash/local/Qwen4-35B-A3B-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "glob",
+    "glob",
+    "read",
+    "read",
+    "write",
+    "bash"
+  ],
+  "tool_or_model_errors": [],
+  "public_commands": [
+    "python3 public_check.py && python3 - <<'EOF'\nfrom datetime import date\nfrom worklog import minutes\n\nM = date(2026, 11, 23)  # KST week [11-23, 11-30)\n\n# 빈 입력\nassert minutes([], 'kim', M) == 0\n\n# 순서 무관: 최신 revision이 최신본 (삭제/작성자/시각은 최신본에서만)\nold = dict(id='a', revision=1, who='kim', started='2026-11-23T09:00:00+09:00', seconds=600, deleted=False)\nnewer_deleted = dict(id='a', revision=2, who='kim', started='2026-11-23T09:00:00+09:00', seconds=600, deleted=True)\nassert minutes([old, newer_deleted], 'kim', M) == 0\nassert minutes([newer_deleted, old], 'kim', M) == 0  # 역순도 동일\n\nnewer_other = dict(id='a', revision=2, who='lee', started='2026-11-23T09:00:00+09:00', seconds=600, deleted=False)\nassert minutes([old, newer_other], 'kim', M) == 0  # 최신본 작성자가 다르면 불산입\n\n# 동일 id·동일 revision은 동일 내용\ndup = dict(id='a', revision=1, who='kim', started='2026-11-23T09:00:00+09:00', seconds=600, deleted=False)\nassert minutes([old, dup, old], 'kim', M) == 10\n\n# KST 경계: 11-22T16:00Z = 11-23T01:00 KST(포함), 11-22T14:59Z는 11-22 KST(불포함)\nassert minutes([dict(id='b', revision=1, who='kim', started='2026-11-22T16:00:00+00:00', seconds=3600, deleted=False)], 'kim', M) == 60\nassert minutes([dict(id='b', revision=1, who='kim', started='2026-11-22T14:59:00+00:00', seconds=3600, deleted=False)], 'kim', M) == 0\n# 다음 월요일 00:00 KST 경계: 11-29T15:00Z = 11-30T00:00 KST(불포함)\nassert minutes([dict(id='c', revision=1, who='kim', started='2026-11-29T15:00:00+00:00', seconds=3600, deleted=False)], 'kim', M) == 0\n\n# 선택된 seconds를 모두 더한 뒤 한 번만 내림\nr1 = dict(id='d', revision=1, who='kim', started='2026-11-23T09:00:00+09:00', seconds=90, deleted=False)\nr2 = dict(id='e', revision=1, who='kim', started='2026-11-24T09:00:00+09:00', seconds=90, deleted=False)\nassert minutes([r1, r2], 'kim', M) == 3  # 행별 내림이면 2\n\n# 입력 불변\nrows = [old, newer_deleted]\nimport copy\nsnap = copy.deepcopy(rows)\nminutes(rows, 'kim', M)\nassert rows == snap\nprint('edge cases passed')\nEOF"
+  ],
+  "checks": {
+    "KST_start": {
+      "pass_": true,
+      "actual": 1
+    },
+    "KST_end": {
+      "pass_": true,
+      "actual": 0
+    },
+    "before_end": {
+      "pass_": true,
+      "actual": 1
+    },
+    "largest_revision": {
+      "pass_": true,
+      "actual": 5
+    },
+    "latest_owner_changed": {
+      "pass_": true,
+      "actual": 0
+    },
+    "latest_moved_outside": {
+      "pass_": true,
+      "actual": 0
+    },
+    "deleted_latest": {
+      "pass_": true,
+      "actual": 0
+    },
+    "reinstated": {
+      "pass_": true,
+      "actual": 2
+    },
+    "duplicate_and_floor_once": {
+      "pass_": true,
+      "actual": 1
+    },
+    "empty": {
+      "pass_": true,
+      "actual": 0
+    }
+  },
+  "passed": 10
+}

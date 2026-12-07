@@ -1,0 +1,190 @@
+{
+  "rc": 0,
+  "seconds": 62.41,
+  "harness": "pi",
+  "model": "local/Qwen4-35B-A3B-UD-Q4_K_M",
+  "initial_untouched": {
+    "public_check.py": true
+  },
+  "event_types": {
+    "session": 1,
+    "agent_start": 1,
+    "turn_start": 15,
+    "message_start": 31,
+    "message_end": 31,
+    "message_update": 7387,
+    "tool_execution_start": 14,
+    "tool_execution_update": 24,
+    "tool_execution_end": 14,
+    "turn_end": 15,
+    "agent_end": 1,
+    "agent_settled": 1
+  },
+  "selected": [
+    "splash/local/Qwen4-35B-A3B-UD-Q4_K_M"
+  ],
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "tools": [
+    "bash",
+    "read",
+    "write",
+    "write",
+    "bash",
+    "edit",
+    "bash",
+    "bash",
+    "read",
+    "bash",
+    "edit",
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "tool_or_model_errors": [
+    "bash",
+    "bash",
+    "bash"
+  ],
+  "public_commands": [
+    "python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\n\n# Empty list\nassert schedule([], 3) == {}\n\n# Cycle detection despite an independent acyclic part\ntry:\n    schedule([('x',1,[]),('a',1,['b']),('b',1,['a'])], 1)\n    assert False\nexcept ValueError as e:\n    print('cycle:', e)\n\n# Missing dependency\ntry:\n    schedule([('a',1,['ghost'])], 1)\n    assert False\nexcept ValueError as e:\n    print('missing dep:', e)\n\n# slots < 1\nfor bad in (0, -2):\n    try:\n        schedule([('a',1,[])], bad)\n        assert False\n    except ValueError as e:\n        print('slots:', e)\n\n# Slot capacity respected, no idle holding: 2 slots\nj = [('a',2,[]),('b',1,[]),('c',1,['a','b']),('d',1,[])]\nr = schedule(j, 2)\nprint(r)\nassert r == {'a':(0,2),'b':(0,1),'d':(1,2),'c':(2,3)}\n\n# Many finish at same instant -> all applied before filling\nj = [('z',1,[]),('y',1,[]),('m',1,[]) ]\nassert schedule(j, 2) == {'z':(0,1),'y':(0,1),'m':(1,2)}\n\n# Input not mutated\norig = [('c',1,['a']),('a',3,[])]\ncopy = [('c',1,['a']),('a',3,[])]\nschedule(orig, 1)\nassert orig == copy\nprint('all extra tests passed')\nEOF",
+    "python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\n\nassert schedule([], 3) == {}\n\ntry:\n    schedule([('x',1,[]),('a',1,['b']),('b',1,['a'])], 1); assert False\nexcept ValueError as e: print('cycle:', e)\n\ntry:\n    schedule([('a',1,['ghost'])], 1); assert False\nexcept ValueError as e: print('missing dep:', e)\n\nfor bad in (0, -2, 1.5):\n    try:\n        schedule([('a',1,[])], bad); assert False\n    except ValueError as e: print('slots:', e)\n\nfor bad_dur in (0, -1, 2.0):\n    try:\n        schedule([('a',bad_dur,[])], 1); assert False\n    except ValueError as e: print('dur:', e)\n\nj = [('a',2,[]),('b',1,[]),('c',1,['a','b']),('d',1,[])]\nr = schedule(j, 2)\nprint(r)\nassert r == {'a':(0,2),'b':(0,1),'d':(1,2),'c':(2,3)}, r\n\n# no idle slot held for future job: a long job, slot would idle otherwise\nj = [('slow',5,[]),('fast',1,[])]\nassert schedule(j, 1) == {'slow':(0,5),'fast':(5,6)}\n\n# simultaneous completions all applied before filling\nassert schedule([('z',1,[]),('y',1,[]),('m',1,[])], 2) == {'z':(0,1),'y':(0,1),'m':(1,2)}\n\n# cycle deeper: x independent but cycle exists\ntry:\n    schedule([('x',1,[]),('a',1,['c']),('b',1,['a']),('c',1,['b'])], 4); assert False\nexcept ValueError: print('deep cycle ok')\n\n# input not mutated\norig = [('c',1,['a']),('a',3,[])]\nsnapshot = [('c',1,['a']),('a',3,[])]\nschedule(orig, 1)\nassert orig == snapshot\nprint('all extra tests passed')\nEOF",
+    "python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\n\nassert schedule([], 3) == {}\n\ntry:\n    schedule([('x',1,[]),('a',1,['b']),('b',1,['a'])], 1); assert False\nexcept ValueError as e: print('cycle:', e)\n\ntry:\n    schedule([('a',1,['ghost'])], 1); assert False\nexcept ValueError as e: print('missing dep:', e)\n\nfor bad in (0, -2, 1.5, True):\n    try:\n        schedule([('a',1,[])], bad); assert False\n    except ValueError as e: print('slots:', e)\n\nfor bad_dur in (0, -1, 2.0):\n    try:\n        schedule([('a',bad_dur,[])], 1); assert False\n    except ValueError as e: print('dur:', e)\n\nj = [('a',2,[]),('b',1,[]),('c',1,['a','b']),('d',1,[])]\nr = schedule(j, 2)\nprint(r)\nassert r == {'a':(0,2),'b':(0,1),'d':(1,2),'c':(2,3)}, r\n\n# lexicographic tie-break with 1 slot\nassert schedule([('b',1,[]),('a',1,[]),('c',1,[])], 1) == {'a':(0,1),'b':(1,2),'c':(2,3)}\n\n# simultaneous completions all applied before filling\nassert schedule([('z',1,[]),('y',1,[]),('m',1,[])], 2) == {'z':(0,1),'y':(0,1),'m':(1,2)}\n\n# deep cycle with independent part\ntry:\n    schedule([('x',1,[]),('a',1,['c']),('b',1,['a']),('c',1,['b'])], 4); assert False\nexcept ValueError: print('deep cycle ok')\n\n# diamond, chain, multi-slot\nr = schedule([('a',2,[]),('b',1,['a']),('c',1,['a']),('d',1,['b','c'])], 3)\nassert r == {'a':(0,2),'b':(2,3),'c':(2,3),'d':(3,4)}, r\n\n# input not mutated\norig = [('c',1,['a']),('a',3,[])]\nsnapshot = [('c',1,['a']),('a',3,[])]\nschedule(orig, 1)\nassert orig == snapshot\nprint('all extra tests passed')\nEOF",
+    "python3 public_check.py && python3 - <<'EOF'\nfrom dispatch import schedule\n\nassert schedule([], 3) == {}\nfor bad_call, name in [\n    (lambda: schedule([('x',1,[]),('a',1,['b']),('b',1,['a'])], 1), 'cycle+independent'),\n    (lambda: schedule([('a',1,['ghost'])], 1), 'missing dep'),\n    (lambda: schedule([('a',1,[])], 0), 'slots=0'),\n    (lambda: schedule([('a',0,[])], 1), 'dur=0'),\n    (lambda: schedule([('a',1,[])]*2, 1), 'dup id'),\n]:\n    try:\n        bad_call(); assert False, name\n    except ValueError:\n        print('ValueError ok:', name)\n\nassert schedule([('b',1,[]),('a',1,[]),('c',1,[])], 1) == {'a':(0,1),'b':(1,2),'c':(2,3)}\nassert schedule([('z',1,[]),('y',1,[]),('m',1,[])], 2) == {'m':(0,1),'y':(0,1),'z':(1,2)}\nassert schedule([('a',2,[]),('b',1,['a']),('c',1,['a']),('d',1,['b','c'])], 3) == \\\n       {'a':(0,2),'b':(2,3),'c':(2,3),'d':(3,4)}\norig = [('c',1,['a']),('a',3,[])]\nsnapshot = [('c',1,['a']),('a',3,[])]\nschedule(orig, 1)\nassert orig == snapshot\nprint('all extra tests passed')\nEOF"
+  ],
+  "checks": {
+    "future_lower_id": {
+      "pass_": true,
+      "actual": {
+        "b": [
+          0,
+          2
+        ],
+        "z": [
+          0,
+          1
+        ],
+        "a": [
+          2,
+          3
+        ]
+      }
+    },
+    "simultaneous_finish": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          0,
+          2
+        ],
+        "c": [
+          2,
+          5
+        ],
+        "d": [
+          2,
+          4
+        ],
+        "e": [
+          4,
+          5
+        ]
+      }
+    },
+    "serial_tie": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          2
+        ],
+        "b": [
+          2,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "backfill": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          0,
+          1
+        ],
+        "c": [
+          1,
+          3
+        ],
+        "d": [
+          3,
+          4
+        ],
+        "z": [
+          4,
+          5
+        ]
+      }
+    },
+    "missing": {
+      "pass_": true,
+      "actual": "ValueError: job 'a' depends on missing job 'x'"
+    },
+    "partial_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "self_cycle": {
+      "pass_": true,
+      "actual": "ValueError: dependency cycle detected"
+    },
+    "invalid_slots": {
+      "pass_": true,
+      "actual": "ValueError: slots must be an integer >= 1"
+    },
+    "empty": {
+      "pass_": true,
+      "actual": {}
+    },
+    "many_slots": {
+      "pass_": true,
+      "actual": {
+        "a": [
+          0,
+          4
+        ],
+        "b": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "passed": 10
+}

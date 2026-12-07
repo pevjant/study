@@ -1,0 +1,355 @@
+[
+  {
+    "started": 1793741419.1221476,
+    "wall": 10.468212199994014,
+    "tokens": 298,
+    "e2e": 28.4671340537184,
+    "decode": 34.5,
+    "prompt_ms": 1796.8,
+    "prompt_tokens": 108,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"order\":[\"check_caller_permission\",\"clear_calling_identity\",\"privileged_work\",\"restore_in_finally\"]}",
+    "response": {
+      "id": "chatcmpl-45e273760f4844dd87cc2c0e",
+      "object": "chat.completion",
+      "created": 1793741419,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"order\":[\"check_caller_permission\",\"clear_calling_identity\",\"privileged_work\",\"restore_in_finally\"]}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"order\":[...]} using exact labels in safe order. Need think about Android synchronous Binder transaction: service must authorize original caller and clear identity for privileged internal work. Labels: restore_in_finally, check_caller_permission, clear_calling_identity, privileged_work. Need safe order.\n\nWe need infer correct order. In Android Binder synchronous transaction, service receives call. Need authorize original caller before clearing identity? Typically: check caller permission/identity first (Binder.getCallingUid/Pid, checkPermission). Then clear calling identity (Binder.clearCallingIdentity()) to do privileged internal work. Then restore identity in finally (Binder.restoreCallingIdentity(token)). So order: check_caller_permission, clear_calling_identity, privileged_work, restore_in_finally. But phrase \"must authorize the original caller and clear identity for privileged internal work\" safe order likely check permission, clear identity, privileged work, restore in finally. Need only JSON. Ensure exact labels. {\"order\":[\"check_caller_permission\",\"clear_calling_identity\",\"privileged_work\",\"restore_in_finally\"]}\n\nDouble-check: Could restore_in_finally be before privileged_work? No, finally after work. Could clear_calling_identity before check_caller_permission? No, need original caller to authorize. Could privileged_work before clear? No. So final.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 108,
+        "completion_tokens": 298,
+        "total_tokens": 406,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 108,
+        "prompt_ms": 1796.8,
+        "prompt_per_token_ms": 16.637,
+        "prompt_per_second": 60.1,
+        "predicted_n": 298,
+        "predicted_ms": 8645.0,
+        "predicted_per_token_ms": 29.01,
+        "predicted_per_second": 34.5,
+        "draft_n": 213,
+        "draft_n_accepted": 162
+      }
+    },
+    "kind": "binder-identity",
+    "expected": {
+      "order": [
+        "check_caller_permission",
+        "clear_calling_identity",
+        "privileged_work",
+        "restore_in_finally"
+      ]
+    },
+    "pass": true
+  },
+  {
+    "started": 1793741429.5911,
+    "wall": 8.03312420000293,
+    "tokens": 257,
+    "e2e": 31.99253411268137,
+    "decode": 38.3,
+    "prompt_ms": 1296.5,
+    "prompt_tokens": 109,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"deadlock_risk\": true, \"release_before_remote_call\": true}",
+    "response": {
+      "id": "chatcmpl-f4275b86f93944c094693215",
+      "object": "chat.completion",
+      "created": 1793741429,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"deadlock_risk\": true, \"release_before_remote_call\": true}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON. Need understand prompt: \"Two Android Binder services A and B call each other synchronously. A holds mutex M while calling B; B calls back into A and needs M. Return only JSON {\"deadlock_risk\": boolean, \"release_before_remote_call\": boolean} for this design and its safe fix.\"\n\nWe need infer values. Design: A holds mutex M while calling B synchronously; B calls back into A and needs M. This is classic deadlock risk true. Safe fix: release mutex before remote call, so release_before_remote_call true? The JSON fields likely for this design and its safe fix? Need return only JSON {\"deadlock_risk\": boolean, \"release_before_remote_call\": boolean}. Maybe deadlock_risk true, release_before_remote_call true (safe fix requires release before remote call). But wording: \"for this design and its safe fix.\" Could mean output for design: deadlock_risk true; for safe fix: release_before_remote_call true. So {\"deadlock_risk\": true, \"release_before_remote_call\": true}. Need only JSON no markdown. Ensure valid JSON.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 109,
+        "completion_tokens": 257,
+        "total_tokens": 366,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 109,
+        "prompt_ms": 1296.5,
+        "prompt_per_token_ms": 11.894,
+        "prompt_per_second": 84.1,
+        "predicted_n": 257,
+        "predicted_ms": 6718.2,
+        "predicted_per_token_ms": 26.141,
+        "predicted_per_second": 38.3,
+        "draft_n": 266,
+        "draft_n_accepted": 182
+      }
+    },
+    "kind": "binder-deadlock",
+    "expected": {
+      "deadlock_risk": true,
+      "release_before_remote_call": true
+    },
+    "pass": true
+  },
+  {
+    "started": 1793741437.624704,
+    "wall": 4.521100599995407,
+    "tokens": 116,
+    "e2e": 25.65746933393118,
+    "decode": 35.4,
+    "prompt_ms": 1220.9,
+    "prompt_tokens": 95,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"a\":[1,2,3],\"c\":[1,2]}",
+    "response": {
+      "id": "chatcmpl-d516744793774259a10092b3",
+      "object": "chat.completion",
+      "created": 1793741437,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"a\":[1,2,3],\"c\":[1,2]}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"a\":[...],\"c\":[...]} with final values. Need reason Kotlin: val a=mutableListOf(1,2); val b=a; val c=a.toList(); b.add(3). a and b same mutable list. c is copy at time before add, so c [1,2]. After b.add(3), a [1,2,3]. Return only JSON. Ensure no extra.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 95,
+        "completion_tokens": 116,
+        "total_tokens": 211,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 95,
+        "prompt_ms": 1220.9,
+        "prompt_per_token_ms": 12.852,
+        "prompt_per_second": 77.8,
+        "predicted_n": 116,
+        "predicted_ms": 3275.7,
+        "predicted_per_token_ms": 28.239,
+        "predicted_per_second": 35.4,
+        "draft_n": 101,
+        "draft_n_accepted": 75
+      }
+    },
+    "kind": "kotlin-alias",
+    "expected": {
+      "a": [
+        1,
+        2,
+        3
+      ],
+      "c": [
+        1,
+        2
+      ]
+    },
+    "pass": true
+  },
+  {
+    "started": 1793741442.1463552,
+    "wall": 6.676016500001424,
+    "tokens": 164,
+    "e2e": 24.565547433857454,
+    "decode": 30.0,
+    "prompt_ms": 1183.4,
+    "prompt_tokens": 86,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"b\":-2147483648,\"c\":2147483648}",
+    "response": {
+      "id": "chatcmpl-3bf6f9836ca7416098f08a94",
+      "object": "chat.completion",
+      "created": 1793741442,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"b\":-2147483648,\"c\":2147483648}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"b\":number,\"c\":number}. Need compute Java: int a=Integer.MAX_VALUE; int b=a+1; long c=(long)a+1;\nJava int overflow wraps two's complement. Integer.MAX_VALUE = 2147483647. a+1 as int overflows to Integer.MIN_VALUE = -2147483648. c: cast a to long then +1 => 2147483648. JSON numbers can include negative and large. Return only JSON. Ensure no extra text.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 164,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 86,
+        "prompt_ms": 1183.4,
+        "prompt_per_token_ms": 13.76,
+        "prompt_per_second": 72.7,
+        "predicted_n": 164,
+        "predicted_ms": 5467.6,
+        "predicted_per_token_ms": 33.339,
+        "predicted_per_second": 30.0,
+        "draft_n": 132,
+        "draft_n_accepted": 106
+      }
+    },
+    "kind": "java-overflow",
+    "expected": {
+      "b": -2147483648,
+      "c": 2147483648
+    },
+    "pass": true
+  },
+  {
+    "started": 1793741448.8230329,
+    "wall": 3.9237513999978546,
+    "tokens": 118,
+    "e2e": 30.07326101242411,
+    "decode": 44.1,
+    "prompt_ms": 1235.2,
+    "prompt_tokens": 95,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"compiles\":false,\"reason\":\"moved_value\"}",
+    "response": {
+      "id": "chatcmpl-92f29160f68c4cea95802725",
+      "object": "chat.completion",
+      "created": 1793741448,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"compiles\":false,\"reason\":\"moved_value\"}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON {\"compiles\":boolean,\"reason\":\"moved_value\"}. Need determine Rust code: let s=String::from(\"hi\"); let t=s; println!(\"{}\",s); Does this compile without cloning or borrowing? In Rust, String moved to t, s no longer valid. println!(\"{}\", s) uses s after move, compile error. So compiles false. reason exactly \"moved_value\". Need only JSON. Ensure boolean lowercase false. final only JSON.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 95,
+        "completion_tokens": 118,
+        "total_tokens": 213,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 95,
+        "prompt_ms": 1235.2,
+        "prompt_per_token_ms": 13.002,
+        "prompt_per_second": 76.9,
+        "predicted_n": 118,
+        "predicted_ms": 2673.2,
+        "predicted_per_token_ms": 22.654,
+        "predicted_per_second": 44.1,
+        "draft_n": 88,
+        "draft_n_accepted": 77
+      }
+    },
+    "kind": "rust-ownership",
+    "expected": {
+      "compiles": false,
+      "reason": "moved_value"
+    },
+    "pass": true
+  },
+  {
+    "started": 1793741452.7472837,
+    "wall": 4.709099800005788,
+    "tokens": 118,
+    "e2e": 25.057867747855962,
+    "decode": 34.0,
+    "prompt_ms": 1213.5,
+    "prompt_tokens": 91,
+    "cached_tokens": 0,
+    "finish": "stop",
+    "text": "{\"a\":[7,2],\"c\":[1,2]}",
+    "response": {
+      "id": "chatcmpl-403448f529c54df8aab8a2aa",
+      "object": "chat.completion",
+      "created": 1793741452,
+      "model": "qwen3.8-flash-next-nvfp4-gptq",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"a\":[7,2],\"c\":[1,2]}",
+            "reasoning_content": "We need answer user's request. Need produce final only JSON. Need reason: Java int[] a={1,2}; int[] b=a; int[] c=a.clone(); b[0]=7; Since b references same array as a, modifying b[0] changes a[0] to 7. c is clone made before modification, so c remains [1,2]. Return only JSON {\"a\":[7,2],\"c\":[1,2]}. Ensure no extra text.\n"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 91,
+        "completion_tokens": 118,
+        "total_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 91,
+        "prompt_ms": 1213.5,
+        "prompt_per_token_ms": 13.335,
+        "prompt_per_second": 75.0,
+        "predicted_n": 118,
+        "predicted_ms": 3471.1,
+        "predicted_per_token_ms": 29.416,
+        "predicted_per_second": 34.0,
+        "draft_n": 110,
+        "draft_n_accepted": 86
+      }
+    },
+    "kind": "java-reference",
+    "expected": {
+      "a": [
+        7,
+        2
+      ],
+      "c": [
+        1,
+        2
+      ]
+    },
+    "pass": true
+  }
+]

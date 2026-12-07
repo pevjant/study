@@ -1,0 +1,191 @@
+{
+  "rc": 0,
+  "seconds": 169.64,
+  "start": 7872.267441916,
+  "end": 8041.909019916,
+  "tools": [
+    "bash",
+    "read",
+    "read",
+    "write",
+    "bash",
+    "bash"
+  ],
+  "turns": [
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 8283,
+        "output": 99,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "totalTokens": 8382,
+        "reasoningTokens": 18,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 239,
+        "output": 63,
+        "cacheRead": 8256,
+        "cacheWrite": 0,
+        "totalTokens": 8558,
+        "reasoningTokens": 9,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 353,
+        "output": 1168,
+        "cacheRead": 8480,
+        "cacheWrite": 0,
+        "totalTokens": 10001,
+        "reasoningTokens": 956,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 281,
+        "output": 131,
+        "cacheRead": 8800,
+        "cacheWrite": 0,
+        "totalTokens": 9212,
+        "reasoningTokens": 46,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "toolUse",
+      {
+        "input": 128,
+        "output": 714,
+        "cacheRead": 9056,
+        "cacheWrite": 0,
+        "totalTokens": 9898,
+        "reasoningTokens": 105,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ],
+    [
+      "m5-splash-bench",
+      "local/SC117-Flash-Next-UD-IQ4_XS",
+      "stop",
+      {
+        "input": 657,
+        "output": 267,
+        "cacheRead": 9152,
+        "cacheWrite": 0,
+        "totalTokens": 10076,
+        "reasoningTokens": 91,
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0
+        }
+      },
+      null
+    ]
+  ],
+  "final": "`worklog.py:minutes`를 전체 입력에서 ID별 최대 revision 원본을 한 번 선별한 뒤, 최신본의 deleted/who/started만 보고 KST 월요일 00:00~다음 월요일 00:00 반开区间으로 필터링하고 seconds를 합산 후 마지막으로 `//60` 내림하도록 고쳤습니다. `public_check.py` 통과, 추가 검증(삭제 무시·구 revision 무시·주 경계 23:59:59/00:00·빈 입력·입력 미변경)도 통과했습니다.\n\n미검증: `started`에 오프셋이 없는 naive 문자열은 aware 시작시각과 비교 시 TypeError — 명세가 오프셋 포함을 전제하므로 그대로 둠.",
+  "input_preserved": {
+    "worklog.py": false,
+    "public_check.py": true
+  },
+  "grade": {
+    "checks": {
+      "KST_start": {
+        "pass_": true,
+        "actual": 1
+      },
+      "KST_end": {
+        "pass_": true,
+        "actual": 0
+      },
+      "before_end": {
+        "pass_": true,
+        "actual": 1
+      },
+      "largest_revision": {
+        "pass_": true,
+        "actual": 5
+      },
+      "latest_owner_changed": {
+        "pass_": true,
+        "actual": 0
+      },
+      "latest_moved_outside": {
+        "pass_": true,
+        "actual": 0
+      },
+      "deleted_latest": {
+        "pass_": true,
+        "actual": 0
+      },
+      "reinstated": {
+        "pass_": true,
+        "actual": 2
+      },
+      "duplicate_and_floor_once": {
+        "pass_": true,
+        "actual": 1
+      },
+      "empty": {
+        "pass_": true,
+        "actual": 0
+      }
+    }
+  }
+}

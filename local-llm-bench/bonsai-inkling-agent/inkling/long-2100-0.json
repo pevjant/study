@@ -1,0 +1,38 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "sha256": "54b24a33953cef39f71d24ed582fd3407a62e97521d9d17b37cbd83172341c5a",
+ "expected": {
+  "consignee": "Wren",
+  "price": 23,
+  "crates": 13,
+  "carrier": "Pine",
+  "surcharge": 17,
+  "total": 316
+ },
+ "text": "",
+ "matches": {
+  "consignee": false,
+  "price": false,
+  "crates": false,
+  "carrier": false,
+  "surcharge": false,
+  "total": false
+ },
+ "usage": {
+  "prompt_tokens": 35806,
+  "completion_tokens": 240,
+  "total_tokens": 36046,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "prefix_tokens": 32,
+   "state_source": null,
+   "lost_state": false
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 238
+  },
+  "seconds": 31.815890291000002,
+  "ttft": 29.10349858299999,
+  "finish": "length"
+ }
+}

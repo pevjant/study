@@ -1,0 +1,24 @@
+{
+ "model": "local/Inkling-2-Mini-UD-Q4_K_M",
+ "ok": true,
+ "expected": 16,
+ "text": "16",
+ "history": [
+  [
+   "card",
+   {
+    "id": "EX-8867"
+   },
+   {
+    "id": "EX-8867",
+    "released": true,
+    "days": 3,
+    "hold": false,
+    "crates": 4,
+    "rate": 16,
+    "chilled": false,
+    "rev": 4
+   }
+  ]
+ ]
+}

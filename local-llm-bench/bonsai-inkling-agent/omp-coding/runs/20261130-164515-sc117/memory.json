@@ -1,0 +1,37 @@
+{
+  "timestamp": 1796025147.473999,
+  "maximum_context_tokens": 524288,
+  "model": "/Users/me/Models/SC117-Flash-Next-UD-IQ4_XS",
+  "fixed_runtime_bytes": 51963364112,
+  "hard_budget_bytes": 54549532836,
+  "kv_page_bytes": 423936,
+  "kv_page_tokens": 32,
+  "kv_spill": {
+    "dense_pages": 64,
+    "window_pages": 64,
+    "group_pages": 256,
+    "slot_bytes": 425984,
+    "lane_slots": 8192,
+    "hot_floor_bytes": 613416960,
+    "hot_target_bytes": 613416960,
+    "hot_limit_bytes": 1840250880,
+    "staging_buffers": 1,
+    "staging_bytes": 553779200,
+    "index_runway_bytes": 6291456,
+    "floor_tokens": 524288,
+    "floor_bytes": 1324967223
+  },
+  "context_bounds": {
+    "window": 524288,
+    "resident": 172017,
+    "spilled": 524288,
+    "disk": 524288,
+    "bound": "model"
+  },
+  "memory_actual": {
+    "allocated_bytes": 51843498768,
+    "current_bytes": 51849445376,
+    "peak_bytes": 52168933376
+  },
+  "memory_pressure": "warning"
+}

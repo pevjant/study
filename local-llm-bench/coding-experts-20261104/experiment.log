@@ -1,0 +1,36 @@
+PREFLIGHT_OK: production unchanged; no restart or generation
+STOP 46356
+STOP 41520
+STOP-ENGINE 42676
+START cfg=nvfp4-stock-config.json pid=32780 rc=0
+{"arm": "nvfp4-stock", "runs": 9, "mean_e2e": 44.54534661334467, "median_e2e": 44.88089504567623, "aggregate_e2e": 44.16201303703839, "mean_decode": 46.74444444444445, "mean_prompt_ms": 392.24444444444447, "correct": 8, "total": 8}
+STOP 32780
+STOP 38628
+STOP-ENGINE 31704
+START cfg=nvfp4-training-config.json pid=33720 rc=0
+STOP 33720
+STOP 38300
+STOP-ENGINE 40328
+START cfg=nvfp4-coding-profile-config.json pid=42284 rc=0
+{"arm": "nvfp4-coding-profile", "runs": 9, "mean_e2e": 69.8351140615373, "median_e2e": 69.64402237830751, "aggregate_e2e": 68.56391701340704, "mean_decode": 73.42222222222222, "mean_prompt_ms": 254.42222222222222, "correct": 8, "total": 8}
+STOP 42284
+STOP 23004
+STOP-ENGINE 38344
+START cfg=nvfp4-stock-repeat-config.json pid=23608 rc=0
+{"arm": "nvfp4-stock-repeat", "runs": 9, "mean_e2e": 45.00619749837698, "median_e2e": 45.12486632197962, "aggregate_e2e": 44.62808845451268, "mean_decode": 47.21111111111111, "mean_prompt_ms": 380.34444444444443, "correct": 8, "total": 8}
+STOP 23608
+STOP 12968
+STOP-ENGINE 46204
+START cfg=strata-nvfp4.json pid=676 rc=0
+tokenizer/: vocab 248320, merges 247587, pre qwen35, specials {'tokenizer.ggml.eos_token_id': 248046, 'tokenizer.ggml.padding_token_id': 248044, 'tokenizer.ggml.bos_token_id': 248044}
+model shards: Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf, Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00002-of-00002.gguf
+index.txt: 1079 tensors, 302 served natively, 0 in extra.bin, arena 1.37 GiB
+STOP 676
+STOP 19020
+STOP-ENGINE 38068
+START cfg=coder-iq1_m-config.json pid=31916 rc=0
+{"arm": "coder-iq1_m", "runs": 9, "mean_e2e": 118.14669440859174, "median_e2e": 120.14335730658735, "aggregate_e2e": 116.20307071659214, "mean_decode": 125.33333333333334, "mean_prompt_ms": 170.11111111111111, "correct": 8, "total": 8}
+STOP 31916
+STOP 41784
+STOP-ENGINE 38100
+START cfg=strata-nvfp4.json pid=2600 rc=0

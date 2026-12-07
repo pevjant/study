@@ -1,0 +1,91 @@
+[
+  {
+    "id": "merge",
+    "kind": "code",
+    "prompt": "Write Python 3 code only, no markdown. Define exactly one function solve(x). No imports, classes, decorators, annotations, nested functions, IO or reflection. Use builtin containers and loops; permitted methods: append, pop, get, keys, values, items, remove, sort, add, discard, copy. Input x is a list of closed integer intervals [start,end], start<=end. Return their sorted union, merging overlap or equal endpoints. Empty input returns []. Do not mutate x. These are real-line intervals with integer endpoints, NOT sets of integer points. Intervals separated by a positive gap must stay separate: [[1,1],[2,2]] stays [[1,1],[2,2]].",
+    "tests": [
+      [
+        [],
+        []
+      ],
+      [
+        [
+          [
+            4,
+            7
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            7
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -5,
+            -2
+          ],
+          [
+            -3,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        [
+          [
+            -5,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "flow",
+    "kind": "android",
+    "prompt": "A cold Kotlin Flow increments counter once in its builder and emits one value. counter starts at 0. In one runBlocking coroutine, collect the same flow once to completion, then collect it again to completion, sequentially, with no concurrency and no sharing operators. Return only JSON {\"counter\": integer}.",
+    "expected": {
+      "counter": 2
+    }
+  }
+]
