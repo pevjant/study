@@ -19,6 +19,7 @@
 
 ## M5 Pro · 에이전트 하네스별 모델 비교 (2026-11 ~ 12)
 
+- [Flash Next·Phai·ToolSpace·Inkling 다섯 구성 비교](m5-q8-model-comparison-20261120/) - 사내 과제는 점수만 공개
 - [Bonsai 2.5 27B와 Inkling 2 Mini 도구 사용 비교](bonsai-inkling-agent/)
 - [Inkling 2 Mini pi-adapted와 순정 비교 (pi / OMP)](inkling-pi-adapted-20261202/)
 - [Qwen4-35B-A3B와 Inkling 2 Mini 비교 (pi / OMP)](qwen4-35b-a3b-20261204/)
