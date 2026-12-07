@@ -1,0 +1,415 @@
+{
+  "model": {
+    "name": "Qwen4-35B-A3B",
+    "architecture": "35B MoE, 3B active, 40 layers x 256 routed experts, GDN + QSA hybrid attention",
+    "ple_ngram_table_gib": 11,
+    "quantization": "Q4_K_M + LPF LoRA merged (CJK=0), Q6_K output head",
+    "drafter": "Qwen4-35B-A3B-Dflash2"
+  },
+  "machines": {
+    "mac": {
+      "hardware": "Apple M5 Pro (18 CPU cores, 20 GPU cores, Metal 4, 64GB Unified Memory)",
+      "os": "macOS 27.2.1",
+      "engine": "Splash 1.7.6"
+    },
+    "windows": {
+      "hardware": "NVIDIA RTX 4090 24GB (sm_89 Ada), 64GB RAM (~48 GiB free), 16-core/32-thread CPU",
+      "os": "Windows (CUDA 13.4, WDDM)",
+      "engine": "Strata v0.2.27 (q4_lite, sm_89 custom build)"
+    }
+  },
+  "output_head_restoration": {
+    "q8_0_mb": 540,
+    "q6_k_mb": 417,
+    "vram_freed_mib": 117,
+    "niah_473k": "3/3 exact recall",
+    "cjk_count": 0
+  },
+  "dflash2_distillation_and_nvfp4": {
+    "stock_code_tok_s": {
+      "rtx_4090": "400+",
+      "m5_pro": "220+"
+    },
+    "windows_strata_ko_s2proj": {
+      "expert_cache": 9600,
+      "vram_residency": "10,240/10,240 zero-doorbell",
+      "quantization": "Q4_0 + Q4_0 selector codebooks",
+      "eval_docs": 72,
+      "eval_design": "untouched_test ABBA",
+      "categories_ci95_gt_1": "4/4",
+      "greedy_byte_exact_parity": "159/159",
+      "decode_tok_s_range": [190, 466],
+      "verdict": "adopted_verified"
+    },
+    "mac_splash_soft_kl": {
+      "train_docs": 3042,
+      "checkpoints": "3 BF16",
+      "draft_tok_per_cycle_delta_pct": [2, 4],
+      "net_decode_delta_pct": 0,
+      "reason": "absorbed by --verify-rows auto dynamic cost scheduler",
+      "verdict": "rejected_keep_original"
+    },
+    "nvfp4_on_rtx_4090": {
+      "native_w4a4_arch": "sm_120a (Blackwell / RTX 5090)",
+      "sm_89_fallback": "w4a8",
+      "prefill_slowdown_x": [1.35, 1.6],
+      "verdict": "rejected"
+    }
+  },
+  "rtx_4090_cold_prefill_ec8400_512k": {
+    "profile": {
+      "ec": 8400,
+      "kv_resident": 20480,
+      "max_context": "512K",
+      "adopted_flags": "--prefill auto:16384 --conversation-cache-mib 8192 --prompt-cache 4 --prompt-cache-tail",
+      "adopted_env": {
+        "STRATA_KV_PREFETCH": 1,
+        "STRATA_PREFILL_WARM": 1
+      },
+      "free_vram_loaded_mib": 2146,
+      "free_vram_min_mib": 2061
+    },
+    "prefill_comparison": [
+      {
+        "case": "47 tok",
+        "baseline_ms": 109,
+        "baseline_tok_s": 431,
+        "adopted_ms": 87,
+        "adopted_tok_s": 542,
+        "latency_delta_pct": -20.2
+      },
+      {
+        "case": "87 tok (first batched)",
+        "baseline_ms": 279,
+        "baseline_tok_s": 312,
+        "adopted_ms": 141,
+        "adopted_tok_s": 617,
+        "latency_delta_pct": -49.5
+      },
+      {
+        "case": "146 tok",
+        "baseline_ms": 185,
+        "baseline_tok_s": 789,
+        "adopted_ms": 142,
+        "adopted_tok_s": 1031,
+        "latency_delta_pct": -23.2
+      },
+      {
+        "case": "1,024 tok",
+        "baseline_ms": 289,
+        "baseline_tok_s": 3538,
+        "adopted_ms": 239,
+        "adopted_tok_s": 4276,
+        "latency_delta_pct": -17.3
+      },
+      {
+        "case": "31.8K",
+        "baseline_s": 5.23,
+        "baseline_tok_s": 6082,
+        "adopted_s": 3.96,
+        "adopted_tok_s": 8035,
+        "throughput_delta_pct": 32.1
+      },
+      {
+        "case": "247K NIAH",
+        "baseline_s": 56.1,
+        "baseline_tok_s": 4411,
+        "baseline_decode_tok_s": 241.7,
+        "adopted_s": 33.1,
+        "adopted_tok_s": 7462,
+        "adopted_decode_tok_s": 285.2,
+        "throughput_delta_pct": 69.2,
+        "time_saved_s": 23.0,
+        "niah": "3/3 PASS"
+      },
+      {
+        "case": "247K Code",
+        "baseline_s": 57.5,
+        "baseline_tok_s": 4303,
+        "baseline_decode_tok_s": 254.9,
+        "adopted_s": 33.1,
+        "adopted_tok_s": 7472,
+        "adopted_decode_tok_s": 300.6,
+        "throughput_delta_pct": 73.7,
+        "time_saved_s": 24.4
+      },
+      {
+        "case": "473K NIAH",
+        "baseline_s": 127.5,
+        "baseline_tok_s": 3711,
+        "baseline_decode_tok_s": 223.3,
+        "adopted_s": 71.5,
+        "adopted_tok_s": 6618,
+        "adopted_decode_tok_s": 248.4,
+        "throughput_delta_pct": 78.3,
+        "time_saved_s": 56.0,
+        "niah": "3/3 PASS"
+      }
+    ],
+    "short_decode_anchors_tok_s": {
+      "baseline": {
+        "ko_essay": 144.4,
+        "ko_tech": 217.7,
+        "en_tech": 210.2,
+        "code_py": 331.7,
+        "cjk": 0
+      },
+      "adopted": {
+        "ko_essay": 164.2,
+        "ko_tech": 255.9,
+        "en_tech": 227.2,
+        "code_py": 399.8,
+        "cjk": 0
+      }
+    },
+    "rejected_experiments": [
+      {
+        "option": "--no-prefill-borrow (2048 & 4096)",
+        "free_vram_mib": [440, 514],
+        "prefill_32k_s": [17.5, 67.5],
+        "ko_essay_decode_tok_s": [63, 85],
+        "reason": "Below 1024 MiB WDDM threshold -> system-RAM paging"
+      },
+      {
+        "option": "--prefill auto:8192",
+        "prefill_247k_s": 36.3,
+        "prefill_473k_s": 80.0,
+        "reason": "Missed Q3 on both 247K and 473K NIAH"
+      },
+      {
+        "option": "--prefill auto:32768",
+        "prefill_247k_s": 32.6,
+        "prefill_473k_s": 70.2,
+        "speedup_vs_16384_pct": [1.8, 1.9],
+        "borrowed_slots": 5589,
+        "borrowed_slots_16384": 3195,
+        "reason": "Diminishing returns (1.75x borrowed expert slots)"
+      },
+      {
+        "option": "--ple-io ram",
+        "ple_ssd_ms": 28,
+        "total_32k_prefill_ms": 6228,
+        "ple_share_pct": 0.45,
+        "ram_lock_gib": 10.7,
+        "reason": "0.45% time share does not justify locking 10.7 GiB RAM"
+      },
+      {
+        "option": "STRATA_KVA=1",
+        "reason": "Auto-declined with DFlash2 taps; unmeasured on 40-layer Qwen4"
+      }
+    ],
+    "multi_tab_switch_16k": {
+      "conv_0": {
+        "tab_a_return_s": 2.13,
+        "tab_a_reused": 0,
+        "tab_b_return_s": 2.17,
+        "tab_b_reused": 0
+      },
+      "conv_8192": {
+        "tab_a_return_s": 0.27,
+        "tab_a_reused": "15,979 / 16,017 (99.8%)",
+        "tab_a_speedup_x": 8.0,
+        "tab_b_return_s": 0.17,
+        "tab_b_reused": "16,124 / 16,158 (99.8%)",
+        "tab_b_speedup_x": 12.6,
+        "extra_vram_mib": 0,
+        "host_ram_per_16k_tab_mb": 320
+      }
+    }
+  },
+  "m5_pro_64gb_splash_1_7_6": {
+    "weights_auto_16row_step_ms": {
+      "original": 26.9,
+      "auto_q8_0_projections": 22.5,
+      "improvement_pct": 19
+    },
+    "activations_auto_rejected": {
+      "ttft_17_7k_bf16_s": 6.88,
+      "ttft_17_7k_auto_s": 7.44,
+      "metallib_int8_kernels": ["moe_expert_int8_af4g64_*", "moe_expert_int8_af5g64_*"],
+      "gguf_q4_k_int8_kernel_present": false,
+      "quality_issue": "Simplified Chinese mixing"
+    },
+    "cold_prefill_curve_cached_0": [
+      {"prompt_tokens": "98 (out 256)", "engine_ttft": "94.2 ms", "client_ttft": "95.3 ms", "prefill_tok_s": 1040, "decode_tok_s": 125.0, "cjk": 0},
+      {"prompt_tokens": "179 (out 16)", "engine_ttft": "123.2 ms", "client_ttft": "124.5 ms", "prefill_tok_s": 1453, "decode_tok_s": 219.5, "cjk": 0},
+      {"prompt_tokens": "1,066-1,074 (out 16 vs 256)", "engine_ttft": "391.0 ms vs 393.2 ms", "prefill_tok_s": "2,727-2,731", "cjk": 0},
+      {"prompt_tokens": "4,113", "engine_ttft": "1.47s", "prefill_tok_s": 2803, "decode_tok_s": 132.2, "note": "peak throughput", "cjk": 0},
+      {"prompt_tokens": "17,663-17,673 (out 16 vs 256)", "engine_ttft": "6.61s vs 6.62s", "prefill_tok_s": "2,670-2,672", "decode_tok_s": "105-110", "cjk": 0},
+      {"prompt_tokens": "65,322", "engine_ttft": "26.04s", "prefill_tok_s": 2508, "decode_tok_s": 116.9, "cjk": 0},
+      {"prompt_tokens": "130,594", "engine_ttft": "55.43s", "prefill_tok_s": 2356, "decode_tok_s": 102.3, "cjk": 0},
+      {"prompt_tokens": "246,045 NIAH", "engine_ttft": "112.69s", "prefill_tok_s": 2183, "decode_tok_s": 99.2, "niah": "PASS", "cjk": 0}
+    ],
+    "client_overhead_ms_range": [1, 209],
+    "pure_gpu_prefill_share_pct": 99.8,
+    "cache_boundary_disk_0_vs_16g": {
+      "cold_16_6k_s": {"disk_0": 6.28, "disk_16g": 6.26},
+      "append_16_8k_ms": {"disk_0": 145, "disk_16g": 145, "cached": "16,608 / 16,814", "speedup_x": 43},
+      "tab_a_b_a_return_ms": {"disk_0": 108, "disk_16g": 108, "cached": "16,608 / 16,728 (99.3%)", "speedup_x": 55},
+      "disk_16g_status": {"kv_spill_requests_spill": 0, "disk_used": 0},
+      "mid_prompt_branch_12k_cold": {"disk_0": "miss (cac=0)", "disk_16g": "miss (cac=0)"}
+    },
+    "concurrent_multi_agent_lockstep_256tok": {
+      "max_context": 262144,
+      "max_concurrent_requests": 6,
+      "ctx_per_agent": "15.2K",
+      "total_kv_pool_ram": "~1M",
+      "per_agent_floor_tok_s": 70,
+      "results": [
+        {"c": 1, "ko_min": 122.5, "ko_avg": 122.5, "ko_agg": 122.5, "code_min": 230.5, "code_avg": 230.5, "code_agg": 230.5},
+        {"c": 2, "ko_min": 95.4, "ko_avg": 96.7, "ko_agg": 193.4, "code_min": 179.6, "code_avg": 179.6, "code_agg": 359.2},
+        {"c": 3, "ko_min": 83.4, "ko_avg": 91.5, "ko_agg": 274.4, "code_min": 152.8, "code_avg": 158.3, "code_agg": 475.0},
+        {"c": 4, "ko_min": 73.4, "ko_avg": 77.8, "ko_agg": 311.2, "code_min": 137.3, "code_avg": 140.7, "code_agg": 562.8},
+        {"c": 5, "lanes": 6, "ko_min": 63.3, "ko_avg": 68.6, "ko_agg": 343.1, "code_min": 112.4, "code_avg": 115.3, "code_agg": 576.6},
+        {"c": 6, "lanes": 6, "ko_min": 57.8, "ko_avg": 62.8, "ko_agg": 376.5, "code_min": 103.5, "code_avg": 105.0, "code_agg": 630.3}
+      ],
+      "prefill_contention_caveat": {
+        "trigger": "16K cold prefill (~6s) concurrent with active decoders",
+        "scheduler": "--decode-share 0.5",
+        "throttled_decode_tok_s": [35, 57]
+      },
+      "verdict": {
+        "korean_max_agents": 4,
+        "code_max_agents": "6+",
+        "mixed_fanout": "1 Korean main + 4-6 English/Code subagents"
+      }
+    }
+  },
+  "rtx_4090_concurrent_multi_agent": {
+    "stack": "Strata v0.2.27 q4_lite, ko-s2proj DFlash2, Q6_K head, --kv int8 --kv-resident 20480, --expert-cache auto",
+    "per_slot_context_allocation": [
+      {
+        "profile": "p4_512k",
+        "slots": 4,
+        "max_context_per_slot": "512K",
+        "vram_per_slot_gib": 1.03,
+        "total_slot_vram_gib": 4.11,
+        "pinned_ram_per_slot_gib": 5.16,
+        "expert_cache_auto": 6807,
+        "expert_cache_total": 10240,
+        "expert_cache_pct": 66.5,
+        "decode_hit_pct": 67.1
+      },
+      {
+        "profile": "p3_128k",
+        "slots": 3,
+        "max_context_per_slot": "128K",
+        "vram_per_slot_gib": 0.46,
+        "pinned_ram_per_slot_gib": 1.29,
+        "expert_cache_auto": 8826,
+        "expert_cache_total": 10240,
+        "expert_cache_pct": 86.2,
+        "decode_hit_pct": 83.4,
+        "min_free_vram_mib": 1099
+      },
+      {
+        "profile": "p4_128k",
+        "slots": 4,
+        "max_context_per_slot": "128K",
+        "vram_per_slot_gib": 0.46,
+        "pinned_ram_per_slot_gib": 1.29,
+        "expert_cache_auto": 8571,
+        "expert_cache_total": 10240,
+        "expert_cache_pct": 83.7,
+        "decode_hit_pct": 79.7
+      },
+      {
+        "profile": "p4_64k",
+        "slots": 4,
+        "max_context_per_slot": "64K",
+        "vram_per_slot_gib": 0.37,
+        "pinned_ram_per_slot_gib": 0.64,
+        "expert_cache_auto": 8811,
+        "expert_cache_total": 10240,
+        "min_free_vram_mib": 1392
+      },
+      {
+        "profile": "p6_384k",
+        "slots": 6,
+        "total_context": "384K",
+        "expert_cache_auto": 6338,
+        "expert_cache_total": 10240,
+        "note": "cudaHostRegister pinned RAM partial fallback"
+      }
+    ],
+    "shared_8row_verify_window_strata_batch_df2": {
+      "private_dflash2_kv_ring_mib_per_slot": 23,
+      "shared_verify_rows_per_gpu": 8,
+      "results": [
+        {
+          "c": 1,
+          "rows_per_slot": 8,
+          "ko_tok_s": 197.2,
+          "code_tok_s": 340.9
+        },
+        {
+          "c": 2,
+          "profile": "p3_128k",
+          "rows_per_slot": 4,
+          "ko_min": 89.4,
+          "ko_avg": 97.7,
+          "ko_agg": 195.4,
+          "code_min": 120.6,
+          "code_avg": 134.4,
+          "code_agg": 268.8,
+          "mixed_slots_tok_s": [105.0, 129.5],
+          "mixed_agg": 234.5
+        },
+        {
+          "c": 3,
+          "profile": "p3_128k",
+          "rows_per_slot": 2.7,
+          "ko_min": 65.8,
+          "ko_avg": 75.0,
+          "ko_agg": 224.9,
+          "ko_slots_tok_s": [84.1, 75.0, 65.8],
+          "code_min": 86.8,
+          "code_avg": 96.3,
+          "code_agg": 288.8,
+          "mixed_min": 82.9,
+          "mixed_avg": 94.2,
+          "mixed_agg": 282.5,
+          "mixed_slots_tok_s": [82.9, 95.1, 104.5]
+        },
+        {
+          "c": 4,
+          "profile": "p4_128k / p4_64k",
+          "rows_per_slot": 2,
+          "max_draft_per_slot": 1,
+          "ko_min_range": [51.3, 51.8],
+          "ko_avg_range": [59.6, 59.9],
+          "code_min": 57.9,
+          "code_avg_range": [68.6, 68.8],
+          "mixed_min_range": [55.2, 56.9],
+          "mixed_avg_range": [66.7, 67.8]
+        },
+        {
+          "c": 6,
+          "profile": "p6_384k",
+          "ko_min": 29.7,
+          "ko_avg": 40.3,
+          "code_min": 32.6,
+          "code_avg": 48.5,
+          "mixed_min": 29.9,
+          "mixed_avg": 42.4
+        }
+      ]
+    },
+    "prefill_contention_p4_512k": {
+      "scenario": "3 active decoders + 1 cold 15K prefill",
+      "cold_15k_prefill_s": 4.8,
+      "active_decoders_tok_s": [30.7, 102.4, 84.4],
+      "min_dipped_slot_tok_s": 30.7
+    }
+  },
+  "dual_machine_verdict_70_tok_s_floor": {
+    "windows_rtx_4090_strata": {
+      "best_for": "Single ultra-fast long-context work (c=1: 197-400 tok/s, 512K, 3.4x faster 247K prefill) or up to 3 concurrent mixed agents (1 Korean main + 2 English/Code subagents, 82.9-104.5 tok/s)",
+      "multi_agent_flags": "parallel=3, --max-context 131072 (384K total), --expert-cache auto, --vram-reserve-mib 1536"
+    },
+    "apple_m5_pro_64gb_splash": {
+      "best_for": "Multi-agent parallel fan-out: 4 concurrent Korean agents (73.4-77.8 tok/s), 6+ concurrent Code agents (103.5-105.0 tok/s, 630 tok/s agg), or 1 Korean main + 4-6 English/Code subagents",
+      "multi_agent_flags": "--max-concurrent-requests 6, --max-context 262144 (~1M RAM KV pool), --max-cache-disk 0"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "profile": "macos-m5pro-64gb-splash-256k-c6",
+  "role": "Multi-agent parallel fan-out (4 Korean agents, 6+ Code agents, or 1 Korean main + 4-6 English/Code subagents)",
+  "hardware": {
+    "soc": "Apple M5 Pro (18 CPU cores, 20 GPU cores, Metal 4)",
+    "memory": "64GB Unified Memory",
+    "os": "macOS 27.2.1"
+  },
+  "runtime": {
+    "engine": "Splash 1.7.6"
+  },
+  "model": {
+    "main_gguf": "/path/to/models/Qwen4-35B-A3B-Q4_K_M-LPF-Q6K-head.gguf",
+    "drafter": "/path/to/models/Qwen4-35B-A3B-Dflash2 (original; Korean Soft-KL rejected due to --verify-rows auto offset)"
+  },
+  "flags": {
+    "weights": "auto",
+    "kv_format": "int8",
+    "state_format": "bf16",
+    "activations": "bf16",
+    "ple_memory": "off",
+    "expert_memory": "off",
+    "max_context": 262144,
+    "max_cache_disk": "0",
+    "max_concurrent_requests": 6,
+    "decode_share_default": 0.5
+  },
+  "capacity_notes": {
+    "total_kv_pool_ram": "~1M tokens in unified RAM (256K ctx/slot)",
+    "korean_agent_floor_70_tok_s": "up to 4 concurrent Korean agents (min 73.4 / avg 77.8 / agg 311.2 tok/s at c=4; drops to min 63.3 at c=5)",
+    "code_agent_floor_70_tok_s": "6+ concurrent Code agents (min 103.5 / avg 105.0 / agg 630.3 tok/s at c=6)",
+    "mixed_fanout": "1 Korean main + 4-6 English/Code subagents",
+    "prefill_contention_caveat": "16K cold prefill (~6s) temporarily throttles active decoders to 35-57 tok/s under --decode-share 0.5"
+  },
+  "rejected_options": [
+    "--activations auto (splash.metallib INT8 MoE prefill kernels only exist for MLX af4g64/af5g64, not GGUF Q4_K; slows 17.7K TTFT 6.88s -> 7.44s and causes Simplified Chinese mixing)",
+    "--max-cache-disk 16G (64GB unified RAM already holds dual 16K sessions with spill=0, disk_used=0)",
+    "Korean Soft-KL distilled DFlash2 (+2-4% tok/cycle offset by --verify-rows auto, ~0% net decode delta)"
+  ]
+}

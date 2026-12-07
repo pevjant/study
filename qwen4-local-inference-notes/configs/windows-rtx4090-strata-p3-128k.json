@@ -1,0 +1,53 @@
+{
+  "profile": "windows-rtx4090-strata-p3-128k",
+  "role": "Up to 3 concurrent agents (1 Korean main + 2 English/Code subagents, >= 70 tok/s per-agent floor)",
+  "hardware": {
+    "gpu": "NVIDIA RTX 4090 24GB (sm_89 Ada)",
+    "ram": "64GB (~48 GiB free)",
+    "cpu": "16-core / 32-thread",
+    "os": "Windows (CUDA 13.4, WDDM)"
+  },
+  "runtime": {
+    "engine": "Strata v0.2.27",
+    "build": "q4_lite, sm_89 custom build"
+  },
+  "model": {
+    "main_gguf": "<MODEL_DIR>/Qwen4-35B-A3B-Q4_K_M-LPF-Q6K-head.gguf",
+    "drafter": "<MODEL_DIR>/Qwen4-35B-A3B-Dflash2-ko-s2proj",
+    "output_head_quant": "Q6_K (417 MB, +117 MiB VRAM freed vs Q8_0)"
+  },
+  "env": {
+    "STRATA_KV_PREFETCH": "1",
+    "STRATA_PREFILL_WARM": "1"
+  },
+  "flags": {
+    "parallel": 3,
+    "max_context": 131072,
+    "total_context_across_slots": "384K (3 x 128K per slot)",
+    "kv": "int8",
+    "kv_resident": 20480,
+    "expert_cache": "auto",
+    "vram_reserve_mib": 1536,
+    "prefill": "auto:16384",
+    "conversation_cache_mib": 8192,
+    "prompt_cache": 4,
+    "prompt_cache_tail": true
+  },
+  "verified_metrics": {
+    "per_slot_vram_gib": 0.46,
+    "per_slot_pinned_ram_gib": 1.29,
+    "expert_cache_auto_slots": "8,826 / 10,240 (86.2%, decode hit 83.4%)",
+    "min_free_vram_mib": 1099,
+    "batch_verify_window": "8 rows shared across active slots (STRATA_BATCH_DF2, ~2.7 rows/slot at c=3)",
+    "c2_korean_tok_s": "min 89.4 / avg 97.7 / agg 195.4",
+    "c2_code_tok_s": "min 120.6 / avg 134.4 / agg 268.8",
+    "c2_mixed_tok_s": "105.0 / 129.5 (agg 234.5)",
+    "c3_korean_tok_s": "min 65.8 / avg 75.0 / agg 224.9 ([84.1, 75.0, 65.8])",
+    "c3_code_tok_s": "min 86.8 / avg 96.3 / agg 288.8",
+    "c3_mixed_tok_s": "min 82.9 / avg 94.2 / agg 282.5 ([82.9, 95.1, 104.5])"
+  },
+  "why_not_p4_or_512k_per_slot": [
+    "512K per slot consumes 1.03 GiB VRAM and 5.16 GiB pinned RAM per slot (4.11 GiB VRAM at p=4 -> ec drops to 6,807 / 66.5%)",
+    "At c=4 (p4_128k / p4_64k), the shared 8-row verify window yields only 2 rows/slot (max 1 draft/slot), dropping all categories below 70 tok/s (ko avg 59.6-59.9, code avg 68.6-68.8, mixed avg 66.7-67.8)"
+  ]
+}

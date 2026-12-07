@@ -1,0 +1,46 @@
+{
+  "profile": "windows-rtx4090-strata-ec8400-512k",
+  "hardware": {
+    "gpu": "NVIDIA RTX 4090 24GB (sm_89 Ada)",
+    "ram": "64GB (~48 GiB free)",
+    "cpu": "16-core / 32-thread",
+    "os": "Windows (CUDA 13.4, WDDM)"
+  },
+  "runtime": {
+    "engine": "Strata v0.2.27",
+    "build": "q4_lite, sm_89 custom build"
+  },
+  "model": {
+    "main_gguf": "<MODEL_DIR>/Qwen4-35B-A3B-Q4_K_M-LPF-Q6K-head.gguf",
+    "drafter": "<MODEL_DIR>/Qwen4-35B-A3B-Dflash2",
+    "output_head_quant": "Q6_K (417 MB, +117 MiB VRAM freed vs Q8_0)"
+  },
+  "env": {
+    "STRATA_KV_PREFETCH": "1",
+    "STRATA_PREFILL_WARM": "1"
+  },
+  "flags": {
+    "expert_cache": 8400,
+    "kv_resident": 20480,
+    "max_context": 524288,
+    "prefill": "auto:16384",
+    "conversation_cache_mib": 8192,
+    "prompt_cache": 4,
+    "prompt_cache_tail": true,
+    "ple_io": "ssd (default; --ple-io ram rejected at 0.45% of 32K prefill time)"
+  },
+  "verified_vram": {
+    "loaded_free_mib": 2146,
+    "min_free_mib": 2061,
+    "wddm_threshold_mib": 1024,
+    "wddm_paging": false
+  },
+  "rejected_options": [
+    "--no-prefill-borrow (triggers WDDM paging below 1024 MiB free VRAM)",
+    "--prefill auto:8192 (misses NIAH Q3 at 247K and 473K)",
+    "--prefill auto:32768 (+1.8-1.9% speed for 1.75x borrowed expert slots)",
+    "--ple-io ram (28 ms / 6228 ms = 0.45% at 32K, not worth 10.7 GiB RAM)",
+    "STRATA_KVA=1 (auto-declined with DFlash2 taps)",
+    "NVFP4 (falls back to w4a8 on sm_89, 1.35-1.6x slower prefill)"
+  ]
+}
